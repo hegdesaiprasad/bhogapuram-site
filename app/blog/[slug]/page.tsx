@@ -1,0 +1,216 @@
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { CalendarDaysIcon, ClockIcon, ExternalLinkIcon, TagIcon } from "lucide-react";
+
+import { CtaBand, KeyTakeaways, QuickAnswer } from "@/components/content-blocks";
+import { FaqSection } from "@/components/faq-section";
+import { JsonLd } from "@/components/json-ld";
+import { PageHeader } from "@/components/page-header";
+import { PostCard } from "@/components/post-card";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import { allPosts, formatPostDate, getPost, getRelatedPosts } from "@/lib/blog";
+import {
+  absoluteUrl,
+  articleSchema,
+  breadcrumbSchema,
+  buildMetadata,
+  faqSchema,
+  graph,
+} from "@/lib/seo";
+
+type Params = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return allPosts.map((post) => ({ slug: post.slug }));
+}
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getPost(slug);
+  if (!post) return { title: "Article not found" };
+
+  return buildMetadata({
+    title: post.metaTitle ?? post.title,
+    description: post.description,
+    path: `/blog/${post.slug}`,
+    keywords: post.keywords,
+    absoluteTitle: true,
+    image: absoluteUrl(`/blog/${post.slug}/opengraph-image`),
+    type: "article",
+    publishedTime: post.datePublished,
+    modifiedTime: post.dateModified ?? post.datePublished,
+  });
+}
+
+export default async function BlogPostPage({ params }: Params) {
+  const { slug } = await params;
+  const post = getPost(slug);
+  if (!post) notFound();
+
+  const related = getRelatedPosts(post);
+  const crumbs = [
+    { name: "Home", href: "/" },
+    { name: "Blog", href: "/blog" },
+    { name: post.title, href: `/blog/${post.slug}` },
+  ];
+
+  return (
+    <>
+      <PageHeader
+        eyebrow={post.category}
+        title={post.title}
+        crumbs={crumbs}
+        description={post.description}
+      >
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-foreground/70">
+          <span className="inline-flex items-center gap-1.5">
+            <CalendarDaysIcon className="size-4" />
+            <time dateTime={post.datePublished}>{formatPostDate(post.datePublished)}</time>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <ClockIcon className="size-4" />
+            {post.readingMinutes} min read
+          </span>
+          <span className="inline-flex flex-wrap items-center gap-1.5">
+            <TagIcon className="size-4" />
+            {post.tags.slice(0, 4).join(" · ")}
+          </span>
+        </div>
+      </PageHeader>
+
+      <article className="container-page py-12 sm:py-16">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_260px]">
+          <div className="min-w-0">
+            <QuickAnswer className="mb-8">
+              <p>{post.quickAnswer}</p>
+            </QuickAnswer>
+
+            {post.keyTakeaways?.length ? (
+              <KeyTakeaways items={post.keyTakeaways} />
+            ) : null}
+
+            <div className="article mt-10">
+              <post.Body />
+            </div>
+
+            {post.sources?.length ? (
+              <section aria-labelledby="sources" className="mt-12 rounded-2xl border bg-muted/40 p-5 sm:p-6">
+                <h2 id="sources" className="mb-3 font-heading text-base font-bold">
+                  Sources &amp; further reading
+                </h2>
+                <ul className="flex flex-col gap-2">
+                  {post.sources.map((source) => (
+                    <li key={source.url}>
+                      <a
+                        href={source.url}
+                        target="_blank"
+                        rel="noopener noreferrer nofollow"
+                        className="inline-flex items-start gap-1.5 text-sm text-primary hover:underline"
+                      >
+                        <ExternalLinkIcon className="mt-0.5 size-3.5 shrink-0" />
+                        <span>
+                          {source.title}
+                          <span className="text-muted-foreground"> — {source.publisher}</span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+
+            {post.faqs.length ? (
+              <FaqSection
+                items={post.faqs}
+                className="mt-14"
+                description={`Common questions about ${post.tags[0] ?? "Bhogapuram"}, answered concisely.`}
+              />
+            ) : null}
+          </div>
+
+          {/* Sticky rail: table of contents + tag cloud */}
+          <aside className="hidden lg:block">
+            <div className="sticky top-24 flex flex-col gap-8">
+              {post.toc?.length ? (
+                <nav aria-labelledby="toc" className="flex flex-col gap-3">
+                  <h2
+                    id="toc"
+                    className="text-xs font-bold tracking-[0.14em] text-muted-foreground uppercase"
+                  >
+                    On this page
+                  </h2>
+                  <ul className="flex flex-col gap-2 border-l">
+                    {post.toc.map((entry) => (
+                      <li key={entry.id}>
+                        <a
+                          href={`#${entry.id}`}
+                          className="-ml-px block border-l-2 border-transparent pl-3 text-sm text-muted-foreground transition-colors hover:border-gold hover:text-foreground"
+                        >
+                          {entry.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              ) : null}
+
+              <div className="flex flex-col gap-3">
+                <h2 className="text-xs font-bold tracking-[0.14em] text-muted-foreground uppercase">
+                  Topics
+                </h2>
+                <div className="flex flex-wrap gap-1.5">
+                  {post.tags.map((tag) => (
+                    <Badge key={tag} variant="secondary" className="font-normal">
+                      {tag}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <Separator className="my-14" />
+
+        {related.length ? (
+          <section aria-labelledby="related">
+            <h2 id="related" className="mb-8 text-2xl font-bold sm:text-3xl">
+              Keep reading
+            </h2>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((item) => (
+                <PostCard key={item.slug} post={item} />
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        <div className="mt-16">
+          <CtaBand
+            title="Planning a move, a trip or an investment in Bhogapuram?"
+            description="Tell us what you need — property, a place to stay, or airport travel help — and we'll point you to the right local contacts."
+            primary={{ label: "Get in touch", href: "/contact" }}
+            secondary={{ label: "Browse all guides", href: "/blog" }}
+          />
+        </div>
+      </article>
+
+      <JsonLd
+        data={graph(
+          articleSchema({
+            title: post.title,
+            description: post.description,
+            path: `/blog/${post.slug}`,
+            datePublished: post.datePublished,
+            dateModified: post.dateModified,
+            keywords: post.keywords,
+            section: post.category,
+          }),
+          breadcrumbSchema(crumbs),
+          ...(post.faqs.length ? [faqSchema(post.faqs)] : [])
+        )}
+      />
+    </>
+  );
+}

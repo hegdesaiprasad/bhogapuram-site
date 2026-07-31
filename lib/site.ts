@@ -1,0 +1,267 @@
+/**
+ * Central source of truth for Bhogapuram.com.
+ * Every page, sitemap entry and structured-data block reads from here so that
+ * facts, URLs and keyword targeting never drift between routes.
+ */
+
+export const siteConfig = {
+  name: "Bhogapuram.com",
+  shortName: "Bhogapuram",
+  url: "https://www.bhogapuram.com",
+  locale: "en_IN",
+  tagline: "Bhogapuram & ASR International Airport — News, Real Estate, Hotels & Travel",
+  description:
+    "Bhogapuram.com is the complete guide to Bhogapuram, Andhra Pradesh — Alluri Sitarama Raju (ASR) International Airport news, flight updates, real estate and land prices, hotels and stays near the airport, tourist places and investment opportunities.",
+  publisher: "Bhogapuram.com",
+  email: "hello@bhogapuram.com",
+  phone: "+91-00000-00000",
+  twitter: "@bhogapuram",
+  socials: {
+    facebook: "https://www.facebook.com/bhogapuram",
+    twitter: "https://twitter.com/bhogapuram",
+    instagram: "https://www.instagram.com/bhogapuram",
+    youtube: "https://www.youtube.com/@bhogapuram",
+  },
+  /**
+   * Google Search Console verification token.
+   * Replace with the token from Search Console → HTML tag method.
+   */
+  googleSiteVerification: "REPLACE_WITH_GOOGLE_SEARCH_CONSOLE_TOKEN",
+  bingSiteVerification: "REPLACE_WITH_BING_TOKEN",
+} as const;
+
+export const geo = {
+  region: "IN-AP",
+  placename: "Bhogapuram, Vizianagaram District, Andhra Pradesh",
+  latitude: 18.1167,
+  longitude: 83.5167,
+  pincode: "535216",
+} as const;
+
+/* -------------------------------------------------------------------------- */
+/*  Verified airport facts (sourced from Ministry of Civil Aviation gazette     */
+/*  notifications and national press coverage, July 2026).                      */
+/* -------------------------------------------------------------------------- */
+
+export const airport = {
+  officialName: "Alluri Sitarama Raju International Airport",
+  shortName: "ASR International Airport",
+  aliases: [
+    "Bhogapuram International Airport",
+    "Bhogapuram Airport",
+    "ASR Airport",
+    "Visakhapatnam's new international airport",
+  ],
+  iata: "VTZ",
+  iataEffectiveFrom: "2026-08-17",
+  location: "Bhogapuram, Vizianagaram District, Andhra Pradesh, India",
+  district: "Vizianagaram",
+  state: "Andhra Pradesh",
+  inaugurationDate: "2026-08-01",
+  inaugurationDateLabel: "Saturday, 1 August 2026",
+  inauguratedBy: "Prime Minister Narendra Modi",
+  commercialOpsDate: "2026-08-17",
+  commercialOpsLabel: "Sunday, 17 August 2026",
+  developer: "GMR Visakhapatnam International Airport Limited (GVIAL)",
+  developerParent: "GMR Airports (GMR Group)",
+  model: "Public-Private Partnership (PPP), DBFOT basis",
+  cost: "₹5,640 crore",
+  area: "2,203 acres (with ~500 acres reserved for future expansion)",
+  runway: "3,800 m Code 4E runway — among the longest in India",
+  runwayCapability:
+    "Wide-body ready: Boeing 777, Boeing 787 Dreamliner, Airbus A350 and Airbus A330",
+  terminal: "78,000 sq m integrated passenger terminal (Phase 1)",
+  cargoTerminal: "5,000 sq m cargo terminal",
+  capacityPhase1: "6 million passengers per annum",
+  capacityUltimate: "40+ million passengers per annum",
+  distanceFromVizag: "approximately 40–45 km from Visakhapatnam city",
+  replaces: "Visakhapatnam Airport civil enclave at INS Dega",
+  namedAfter: "Alluri Sitarama Raju, the tribal freedom fighter of Andhra Pradesh",
+} as const;
+
+/** Key-fact rows reused on the airport page and in AI-extractable tables. */
+export const airportFactRows: { label: string; value: string }[] = [
+  { label: "Official name", value: airport.officialName },
+  { label: "Also known as", value: "Bhogapuram International Airport, ASR Airport" },
+  { label: "IATA code", value: `${airport.iata} (transferred from Visakhapatnam on 17 August 2026)` },
+  { label: "Location", value: airport.location },
+  { label: "Inaugurated by", value: `${airport.inauguratedBy} on ${airport.inaugurationDateLabel}` },
+  { label: "Commercial flights begin", value: airport.commercialOpsLabel },
+  { label: "Developer / operator", value: airport.developer },
+  { label: "Development model", value: airport.model },
+  { label: "Project cost", value: airport.cost },
+  { label: "Total area", value: airport.area },
+  { label: "Runway", value: airport.runway },
+  { label: "Aircraft handled", value: airport.runwayCapability },
+  { label: "Passenger terminal", value: airport.terminal },
+  { label: "Cargo terminal", value: airport.cargoTerminal },
+  { label: "Phase 1 capacity", value: airport.capacityPhase1 },
+  { label: "Ultimate capacity", value: airport.capacityUltimate },
+  { label: "Distance from Visakhapatnam", value: airport.distanceFromVizag },
+  { label: "Named after", value: airport.namedAfter },
+];
+
+/* -------------------------------------------------------------------------- */
+/*  Navigation                                                                 */
+/* -------------------------------------------------------------------------- */
+
+export type NavItem = {
+  title: string;
+  href: string;
+  description?: string;
+};
+
+export const mainNav: NavItem[] = [
+  { title: "Airport", href: "/airport", description: "ASR International Airport guide, flights & facilities" },
+  { title: "Real Estate", href: "/real-estate", description: "Land prices, plots, apartments & investment" },
+  { title: "Hotels & Stays", href: "/hotels", description: "Hotels, resorts, OYO & Airbnb near the airport" },
+  { title: "Tourist Places", href: "/tourist-places", description: "Beaches, temples, hills & caves nearby" },
+  { title: "Blog", href: "/blog", description: "In-depth guides and analysis" },
+  { title: "News", href: "/news", description: "Latest Bhogapuram airport news" },
+  { title: "FAQ", href: "/faq", description: "Every question about Bhogapuram, answered" },
+];
+
+export const footerNav: { title: string; items: NavItem[] }[] = [
+  {
+    title: "Airport",
+    items: [
+      { title: "ASR International Airport", href: "/airport" },
+      { title: "Flights & VTZ Code Shift", href: "/blog/bhogapuram-airport-flights-vtz-code-shift" },
+      { title: "How to Reach the Airport", href: "/blog/how-to-reach-bhogapuram-airport-from-visakhapatnam" },
+      { title: "Airport Inauguration", href: "/blog/bhogapuram-airport-inauguration-pm-modi" },
+      { title: "Latest News", href: "/news" },
+    ],
+  },
+  {
+    title: "Property",
+    items: [
+      { title: "Bhogapuram Real Estate", href: "/real-estate" },
+      { title: "Land & Plot Prices", href: "/blog/bhogapuram-land-plot-prices-investment-guide" },
+      { title: "Legal Checklist", href: "/blog/buying-plots-in-bhogapuram-legal-checklist" },
+      { title: "Aerotropolis & Jobs", href: "/blog/bhogapuram-aerotropolis-jobs-economic-impact" },
+    ],
+  },
+  {
+    title: "Travel",
+    items: [
+      { title: "Hotels & Stays", href: "/hotels" },
+      { title: "Tourist Places", href: "/tourist-places" },
+      { title: "Places Near the Airport", href: "/blog/tourist-places-near-bhogapuram-airport" },
+      { title: "Who Was Alluri Sitarama Raju?", href: "/blog/who-was-alluri-sitarama-raju" },
+    ],
+  },
+  {
+    title: "Company",
+    items: [
+      { title: "About Us", href: "/about" },
+      { title: "Contact", href: "/contact" },
+      { title: "FAQ", href: "/faq" },
+      { title: "Blog", href: "/blog" },
+    ],
+  },
+];
+
+/* -------------------------------------------------------------------------- */
+/*  Keyword clusters — used for meta keywords and internal-linking anchors.    */
+/* -------------------------------------------------------------------------- */
+
+export const keywordClusters = {
+  airport: [
+    "Bhogapuram airport",
+    "Bhogapuram International Airport",
+    "Alluri Sitarama Raju International Airport",
+    "ASR International Airport",
+    "ASR airport Bhogapuram",
+    "Bhogapuram airport inauguration",
+    "Bhogapuram airport opening date",
+    "Bhogapuram airport flights",
+    "Bhogapuram airport news",
+    "Visakhapatnam new airport",
+    "Vizag new international airport",
+    "VTZ airport code",
+    "GMR Bhogapuram airport",
+    "Bhogapuram airport terminal",
+    "Bhogapuram airport runway",
+    "Narendra Modi Bhogapuram airport",
+    "Bhogapuram airport flight schedule",
+    "Bhogapuram airport contact",
+  ],
+  realEstate: [
+    "Bhogapuram real estate",
+    "real estate in Bhogapuram",
+    "Bhogapuram land prices",
+    "Bhogapuram plots for sale",
+    "plots near Bhogapuram airport",
+    "Bhogapuram land rate per square yard",
+    "Bhogapuram property investment",
+    "flats in Bhogapuram",
+    "apartments near Bhogapuram airport",
+    "Bhogapuram villas",
+    "VMRDA approved layouts Bhogapuram",
+    "RERA approved plots Bhogapuram",
+    "Denkada land price",
+    "Tagarapuvalasa real estate",
+    "Anandapuram plots",
+    "Bhogapuram investment opportunities",
+    "NRI investment Bhogapuram",
+  ],
+  stay: [
+    "hotels near Bhogapuram airport",
+    "Bhogapuram hotels",
+    "hotel near Bhogapuram",
+    "stay near Bhogapuram airport",
+    "OYO near Bhogapuram airport",
+    "OYO rooms Bhogapuram",
+    "Airbnb near Bhogapuram",
+    "Airbnb Bhogapuram airport",
+    "resorts near Bhogapuram",
+    "beach resorts near Bhogapuram airport",
+    "budget hotels near Bhogapuram airport",
+    "luxury hotels Vizag airport",
+    "homestays near Bhogapuram",
+    "service apartments Bhogapuram",
+    "where to stay near Bhogapuram airport",
+    "Bhimili resorts",
+    "Rushikonda resorts",
+  ],
+  travel: [
+    "Bhogapuram surroundings",
+    "places near Bhogapuram",
+    "tourist places near Bhogapuram airport",
+    "things to do in Bhogapuram",
+    "Bhogapuram beach",
+    "distance from Visakhapatnam to Bhogapuram airport",
+    "how to reach Bhogapuram airport",
+    "Bhogapuram to Vizag taxi",
+    "Araku Valley from Bhogapuram",
+    "Borra Caves",
+    "Simhachalam temple",
+    "Srikurmam temple",
+    "Arasavalli Sun Temple",
+    "Vizianagaram tourist places",
+    "Srikakulam beaches",
+    "Lambasingi",
+  ],
+  local: [
+    "Bhogapuram",
+    "Bhogapuram Andhra Pradesh",
+    "Bhogapuram Vizianagaram",
+    "Bhogapuram pin code 535216",
+    "Bhogapuram mandal",
+    "North Andhra",
+    "Uttarandhra",
+    "Vizianagaram district",
+    "Visakhapatnam",
+    "Vizag",
+  ],
+} as const;
+
+export const allKeywords: string[] = Object.values(keywordClusters).flatMap(
+  (cluster) => [...cluster]
+);
+
+/** Trimmed keyword list for a page's `keywords` meta field. */
+export function keywordsFor(...clusters: (keyof typeof keywordClusters)[]): string[] {
+  const picked = clusters.flatMap((c) => [...keywordClusters[c]]);
+  return Array.from(new Set(picked));
+}
