@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local download artefacts served for preview only
+public/bhogapuram-site.zip
+public/bhogapuram-site.bundle
