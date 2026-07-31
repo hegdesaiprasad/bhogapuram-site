@@ -2,6 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 
 import { JsonLd } from "@/components/json-ld";
+import {
+  MotionProvider,
+  motionBootstrapScript,
+} from "@/components/motion/motion-provider";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Toaster } from "@/components/ui/sonner";
@@ -101,6 +105,9 @@ export default function RootLayout({
       lang="en-IN"
       className={`${sans.variable} ${heading.variable} ${mono.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: motionBootstrapScript }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"
@@ -113,6 +120,7 @@ export default function RootLayout({
           {children}
         </main>
         <SiteFooter />
+        <MotionProvider />
         <Toaster />
         <JsonLd data={graph(organizationSchema(), websiteSchema(), airportSchema())} />
       </body>

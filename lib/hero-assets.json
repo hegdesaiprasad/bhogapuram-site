@@ -1,0 +1,74 @@
+{
+  "hero-wide": {
+    "aspectRatio": 1.7778,
+    "sources": [
+      {
+        "file": "hero-wide-2048.avif",
+        "width": 2048,
+        "ext": "avif",
+        "kb": 121.6
+      },
+      {
+        "file": "hero-wide-2048.webp",
+        "width": 2048,
+        "ext": "webp",
+        "kb": 175.1
+      },
+      {
+        "file": "hero-wide-1600.avif",
+        "width": 1600,
+        "ext": "avif",
+        "kb": 92.5
+      },
+      {
+        "file": "hero-wide-1600.webp",
+        "width": 1600,
+        "ext": "webp",
+        "kb": 126.5
+      },
+      {
+        "file": "hero-wide-1200.avif",
+        "width": 1200,
+        "ext": "avif",
+        "kb": 66
+      },
+      {
+        "file": "hero-wide-1200.webp",
+        "width": 1200,
+        "ext": "webp",
+        "kb": 85.1
+      }
+    ],
+    "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAwCdASoYAA4APwlyr0+rpyQiMAgBcCEJYgCdACKLOKP56si/k+pAAP7pOJipaIw8nlFUVehu1g+G/xJVehy3mCwGoIRxMSriDk+/te4oASRAGAAAAA=="
+  },
+  "hero-portrait": {
+    "aspectRatio": 0.75,
+    "sources": [
+      {
+        "file": "hero-portrait-1000.avif",
+        "width": 1000,
+        "ext": "avif",
+        "kb": 63.3
+      },
+      {
+        "file": "hero-portrait-1000.webp",
+        "width": 1000,
+        "ext": "webp",
+        "kb": 89.7
+      },
+      {
+        "file": "hero-portrait-750.avif",
+        "width": 750,
+        "ext": "avif",
+        "kb": 46.9
+      },
+      {
+        "file": "hero-portrait-750.webp",
+        "width": 750,
+        "ext": "webp",
+        "kb": 62.9
+      }
+    ],
+    "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBQCdASoYACAAPwl4s1OrpySiqAqpcCEJYgCdMoABqha0CkOmE30H+VSCWwCa899QAAD+2QqAJtHO+MtROtqwRx758GoeHFH6fBXs8Y+l0IliFAFhPUFqND1I5k5qG3699gfgWcYRnj7oKZGTi5xEBMgojz+sHARmBbgAAAA="
+  }
+}

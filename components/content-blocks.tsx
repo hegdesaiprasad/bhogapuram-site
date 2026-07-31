@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRightIcon, SparklesIcon } from "lucide-react";
 
+import { Reveal, Stagger } from "@/components/motion/reveal";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
@@ -38,7 +39,7 @@ export function SectionHeading({
   as?: "h1" | "h2" | "h3";
 }) {
   return (
-    <div
+    <Reveal
       className={cn(
         "mb-10 flex flex-col gap-3",
         align === "center" && "items-center text-center",
@@ -48,7 +49,7 @@ export function SectionHeading({
       <div className={cn("flex flex-col gap-3", align === "center" && "items-center")}>
         {eyebrow ? (
           <span className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-gold uppercase">
-            <span className="h-px w-6 bg-gold" aria-hidden />
+            <span className="eyebrow-rule h-px w-6 bg-gold" aria-hidden />
             {eyebrow}
           </span>
         ) : null}
@@ -68,7 +69,7 @@ export function SectionHeading({
           <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
         </Link>
       ) : null}
-    </div>
+    </Reveal>
   );
 }
 
@@ -120,9 +121,13 @@ export function KeyTakeaways({ items }: { items: string[] }) {
       <h2 id="key-takeaways" className="mb-3 font-heading text-base font-bold">
         Key takeaways
       </h2>
-      <ul className="flex flex-col gap-2.5">
+      <Stagger as="ul" step={55} className="flex flex-col gap-2.5">
         {items.map((item) => (
-          <li key={item} className="flex gap-3 text-[0.97rem] leading-relaxed">
+          <li
+            key={item}
+            data-reveal="fade-right"
+            className="flex gap-3 text-[0.97rem] leading-relaxed"
+          >
             <span
               aria-hidden
               className="mt-2 size-1.5 shrink-0 rounded-full bg-gold"
@@ -130,7 +135,7 @@ export function KeyTakeaways({ items }: { items: string[] }) {
             <span className="text-foreground/85">{item}</span>
           </li>
         ))}
-      </ul>
+      </Stagger>
     </section>
   );
 }
@@ -154,10 +159,11 @@ export function KeyFacts({
         <caption className="border-b bg-primary px-5 py-3 text-left font-heading text-sm font-bold text-primary-foreground">
           {caption}
         </caption>
-        <tbody>
+        <tbody data-stagger="" style={{ "--stagger-step": "45ms" } as React.CSSProperties}>
           {rows.map((row, index) => (
             <tr
               key={row.label}
+              data-reveal="fade-right"
               className={cn("border-b last:border-b-0", index % 2 === 1 && "bg-muted/40")}
             >
               <th
@@ -183,9 +189,13 @@ export function StatGrid({
   items: { value: string; label: string; hint?: string }[];
 }) {
   return (
-    <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <Stagger as="dl" step={80} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {items.map((item) => (
-        <Card key={item.label} className="border-border/70">
+        <Card
+          key={item.label}
+          data-reveal="fade-up"
+          className="border-border/70 transition-all duration-300 hover:-translate-y-1 hover:border-gold/45 hover:shadow-lg"
+        >
           <CardContent className="flex flex-col gap-1 p-5">
             <dt className="order-2 text-sm font-medium text-muted-foreground">
               {item.label}
@@ -199,7 +209,7 @@ export function StatGrid({
           </CardContent>
         </Card>
       ))}
-    </dl>
+    </Stagger>
   );
 }
 
@@ -219,7 +229,10 @@ export function CtaBand({
   secondary?: { label: string; href: string };
 }) {
   return (
-    <div className="bg-aurora relative overflow-hidden rounded-3xl bg-ink px-6 py-12 text-ink-foreground sm:px-12 sm:py-14">
+    <Reveal
+      variant="scale-in"
+      className="bg-aurora relative overflow-hidden rounded-3xl bg-ink px-6 py-12 text-ink-foreground sm:px-12 sm:py-14"
+    >
       <div className="bg-grid absolute inset-0 opacity-40" aria-hidden />
       <div className="relative flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex max-w-2xl flex-col gap-2.5">
@@ -231,7 +244,7 @@ export function CtaBand({
             href={primary.href}
             className={cn(
               buttonVariants({ size: "lg" }),
-              "bg-gold text-gold-foreground hover:bg-gold/85"
+              "group bg-gold text-gold-foreground shadow-lg shadow-gold/20 transition-all hover:-translate-y-0.5 hover:bg-gold/90 hover:shadow-xl hover:shadow-gold/25"
             )}
           >
             {primary.label}
@@ -242,7 +255,7 @@ export function CtaBand({
               href={secondary.href}
               className={cn(
                 buttonVariants({ variant: "outline", size: "lg" }),
-                "border-white/25 bg-transparent text-ink-foreground hover:bg-white/10 hover:text-ink-foreground"
+                "border-white/25 bg-transparent text-ink-foreground transition-all hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/10 hover:text-ink-foreground"
               )}
             >
               {secondary.label}
@@ -250,6 +263,6 @@ export function CtaBand({
           ) : null}
         </div>
       </div>
-    </div>
+    </Reveal>
   );
 }

@@ -9,7 +9,6 @@ import {
   PlaneTakeoffIcon,
 } from "lucide-react";
 
-import { Countdown } from "@/components/countdown";
 import {
   CtaBand,
   KeyFacts,
@@ -18,9 +17,11 @@ import {
   SectionHeading,
 } from "@/components/content-blocks";
 import { FaqSection } from "@/components/faq-section";
+import { Hero } from "@/components/hero";
 import { JsonLd } from "@/components/json-ld";
+import { CountUp } from "@/components/motion/count-up";
+import { Reveal, Stagger } from "@/components/motion/reveal";
 import { PostCard } from "@/components/post-card";
-import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getFeaturedPosts } from "@/lib/blog";
@@ -106,74 +107,28 @@ export default function HomePage() {
   return (
     <>
       {/* ---------------------------------------------------------------- Hero */}
-      <section className="bg-aurora relative isolate overflow-hidden bg-ink text-ink-foreground">
-        <div className="bg-grid absolute inset-0 opacity-40" aria-hidden />
-        {/* Abstract runway perspective */}
-        <div
-          aria-hidden
-          className="absolute inset-x-0 bottom-0 h-64 opacity-30 [mask-image:linear-gradient(to_top,black,transparent)]"
-        >
-          <svg viewBox="0 0 1200 260" className="size-full" preserveAspectRatio="none">
-            <path d="M600 0 L1080 260 L120 260 Z" fill="none" stroke="currentColor" strokeWidth="1.5" />
-            <path d="M600 0 L860 260 L340 260 Z" fill="none" stroke="currentColor" strokeWidth="1" />
-            <g stroke="currentColor" strokeWidth="3" strokeLinecap="round">
-              <line x1="600" y1="40" x2="600" y2="66" />
-              <line x1="600" y1="96" x2="600" y2="132" />
-              <line x1="600" y1="168" x2="600" y2="220" />
-            </g>
-          </svg>
-        </div>
+      <Hero />
 
-        <div className="relative container-page grid gap-12 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:py-24">
-          <div className="flex flex-col items-start gap-6">
-            <Badge
-              variant="outline"
-              className="border-gold/40 bg-gold/10 text-gold"
-            >
-              Inaugurated by PM Narendra Modi · 1 August 2026
-            </Badge>
+      {/* ------------------------------------------------------- Answer block */}
+      <Section id="overview" className="pb-0">
+        <div className="container-page grid items-start gap-8 lg:grid-cols-[1.25fr_0.75fr]">
+          <Reveal>
+            <QuickAnswer question="What is Bhogapuram known for?">
+              <p>
+                <strong>Bhogapuram</strong> is a coastal mandal in Vizianagaram district,
+                Andhra Pradesh, about 40–45 km from Visakhapatnam. It is best known as the
+                site of the <strong>Alluri Sitarama Raju International Airport</strong>{" "}
+                (IATA: <strong>VTZ</strong>), Andhra Pradesh&apos;s first international
+                airport built after the 2014 bifurcation, inaugurated on 1 August 2026 with
+                commercial flights from 17 August 2026.
+              </p>
+            </QuickAnswer>
+          </Reveal>
 
-            <h1 className="text-4xl leading-[1.05] font-extrabold sm:text-5xl lg:text-6xl">
-              Bhogapuram just became{" "}
-              <span className="text-gradient-gold">Andhra&apos;s gateway</span> to the
-              world.
-            </h1>
-
-            <p className="max-w-xl text-lg leading-relaxed text-ink-foreground/75">
-              The Alluri Sitarama Raju International Airport is open. We track what it
-              means on the ground — flights and travel, land and property prices, places
-              to stay, and everything worth seeing across North Andhra.
-            </p>
-
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/airport"
-                className={cn(
-                  buttonVariants({ size: "lg" }),
-                  "h-11 bg-gold px-5 text-[0.95rem] text-gold-foreground hover:bg-gold/85"
-                )}
-              >
-                Explore the airport guide
-                <ArrowRightIcon data-icon="inline-end" />
-              </Link>
-              <Link
-                href="/real-estate"
-                className={cn(
-                  buttonVariants({ variant: "outline", size: "lg" }),
-                  "h-11 border-white/25 bg-transparent px-5 text-[0.95rem] text-ink-foreground hover:bg-white/10 hover:text-ink-foreground"
-                )}
-              >
-                Land &amp; property prices
-              </Link>
-            </div>
-
-            <Countdown />
-          </div>
-
-          <div className="lg:justify-self-end">
+          <Reveal variant="fade-left" delay={120}>
             <KeyFacts
               caption="ASR International Airport at a glance"
-              className="w-full max-w-md shadow-2xl"
+              className="w-full shadow-xl"
               rows={[
                 { label: "IATA code", value: airport.iata },
                 { label: "Inaugurated", value: airport.inaugurationDateLabel },
@@ -184,23 +139,7 @@ export default function HomePage() {
                 { label: "From Visakhapatnam", value: "≈ 40–45 km" },
               ]}
             />
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------- Answer block */}
-      <Section className="pb-0">
-        <div className="container-page">
-          <QuickAnswer question="What is Bhogapuram known for?">
-            <p>
-              <strong>Bhogapuram</strong> is a coastal mandal in Vizianagaram district,
-              Andhra Pradesh, about 40–45 km from Visakhapatnam. It is best known as the
-              site of the <strong>Alluri Sitarama Raju International Airport</strong> (IATA:{" "}
-              <strong>VTZ</strong>), Andhra Pradesh&apos;s first international airport built
-              after the 2014 bifurcation, inaugurated on 1 August 2026 with commercial
-              flights from 17 August 2026.
-            </p>
-          </QuickAnswer>
+          </Reveal>
         </div>
       </Section>
 
@@ -212,11 +151,15 @@ export default function HomePage() {
             title="Four things people come to Bhogapuram.com for"
             description="Each section is researched, fact-checked and kept current."
           />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <Stagger step={85} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {pillars.map(({ href, Icon, title, description, cta }) => (
-              <Card key={href} className="group relative h-full transition-all hover:-translate-y-1 hover:shadow-lg">
+              <Card
+                key={href}
+                data-reveal="fade-up"
+                className="group relative h-full transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/45 hover:shadow-xl"
+              >
                 <CardHeader>
-                  <div className="mb-2 grid size-11 place-items-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-gold/20 group-hover:text-gold">
+                  <div className="icon-spring mb-2 grid size-11 place-items-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-gold/20 group-hover:text-gold">
                     <Icon className="size-5" />
                   </div>
                   <CardTitle className="text-lg">
@@ -234,7 +177,7 @@ export default function HomePage() {
                 </CardContent>
               </Card>
             ))}
-          </div>
+          </Stagger>
         </div>
       </Section>
 
@@ -282,16 +225,23 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <Stagger step={90} className="grid gap-4 sm:grid-cols-2">
             {[
-              { value: "₹5,640 cr", label: "Airport project cost" },
-              { value: "₹17,900 cr+", label: "Projects dedicated on inauguration day" },
+              {
+                value: <CountUp value={5640} prefix="₹" suffix=" cr" />,
+                label: "Airport project cost",
+              },
+              {
+                value: <CountUp value={17900} prefix="₹" suffix=" cr+" />,
+                label: "Projects dedicated on inauguration day",
+              },
               { value: "20–30%", label: "Land price rise in key corridor pockets" },
               { value: "18–22%", label: "Projected property CAGR to 2028" },
             ].map((stat) => (
               <div
                 key={stat.label}
-                className="flex flex-col gap-1 rounded-2xl border bg-card p-6"
+                data-reveal="fade-up"
+                className="flex flex-col gap-1 rounded-2xl border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-gold/45 hover:shadow-lg"
               >
                 <span className="font-heading text-2xl font-extrabold text-primary">
                   {stat.value}
@@ -299,11 +249,14 @@ export default function HomePage() {
                 <span className="text-sm text-muted-foreground">{stat.label}</span>
               </div>
             ))}
-            <p className="text-xs text-muted-foreground/80 sm:col-span-2">
+            <p
+              data-reveal="fade-up"
+              className="text-xs text-muted-foreground/80 sm:col-span-2"
+            >
               Property figures are market estimates as of mid-2026 and should be verified
               locally before any transaction.
             </p>
-          </div>
+          </Stagger>
         </div>
       </Section>
 
@@ -315,11 +268,11 @@ export default function HomePage() {
             title="Read before you fly, buy or book"
             action={{ label: "All guides", href: "/blog" }}
           />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <Stagger step={75} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {posts.map((post) => (
               <PostCard key={post.slug} post={post} />
             ))}
-          </div>
+          </Stagger>
         </div>
       </Section>
 

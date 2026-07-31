@@ -25,9 +25,16 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <header className="sticky top-0 z-50 border-b bg-background/85 backdrop-blur-md">
+      <header
+        data-site-header
+        className="site-header sticky top-0 z-50 border-b border-transparent bg-background/70 backdrop-blur-md data-[scrolled]:border-border data-[scrolled]:bg-background/92 data-[scrolled]:shadow-sm"
+      >
         <div className="container-page flex h-16 items-center justify-between gap-4">
-          <Link href="/" aria-label={`${airport.shortName} and Bhogapuram guide — home`}>
+          <Link
+            href="/"
+            aria-label={`${airport.shortName} and Bhogapuram guide — home`}
+            className="group transition-transform hover:scale-[1.02]"
+          >
             <BrandWordmark />
           </Link>
 
@@ -36,7 +43,7 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-foreground/75 transition-colors hover:bg-muted hover:text-foreground"
+                className="relative rounded-lg px-3 py-2 text-sm font-medium text-foreground/75 transition-colors after:absolute after:inset-x-3 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100"
               >
                 {item.title}
               </Link>
@@ -46,7 +53,10 @@ export function SiteHeader() {
           <div className="flex items-center gap-2">
             <Link
               href="/contact"
-              className={cn(buttonVariants({ size: "lg" }), "hidden sm:inline-flex")}
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "hidden transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/20 sm:inline-flex",
+              )}
             >
               List Your Property
             </Link>

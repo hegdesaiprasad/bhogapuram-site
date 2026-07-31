@@ -25,8 +25,9 @@ export function PostCard({
 }) {
   return (
     <Card
+      data-reveal="fade-up"
       className={cn(
-        "group relative overflow-hidden pt-0 transition-all hover:-translate-y-1 hover:shadow-lg",
+        "group relative overflow-hidden pt-0 transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/45 hover:shadow-xl",
         className
       )}
     >
@@ -34,9 +35,9 @@ export function PostCard({
       <div
         aria-hidden
         className={cn(
-          "bg-grid relative h-2 bg-gradient-to-r text-white",
+          "bg-grid relative h-2 bg-gradient-to-r text-white transition-all duration-300 group-hover:h-3",
           toneClass[post.tone ?? "azure"],
-          featured && "h-28"
+          featured && "h-28 group-hover:h-28"
         )}
       >
         {featured ? (
