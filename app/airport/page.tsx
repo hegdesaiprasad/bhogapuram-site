@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 
 import { Countdown } from "@/components/countdown";
+import { Stagger } from "@/components/motion/reveal";
 import {
   CtaBand,
   KeyFacts,
@@ -273,7 +274,7 @@ export default function AirportPage() {
             title="What has actually been built"
             description="The specifications that determine which aircraft can land here, and how many people can move through the terminal."
           />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {features.map(({ Icon, title, body }) => (
               <Card key={title} className="h-full">
                 <CardHeader>
@@ -287,7 +288,7 @@ export default function AirportPage() {
                 </CardContent>
               </Card>
             ))}
-          </div>
+          </Stagger>
         </div>
       </Section>
 
@@ -380,7 +381,7 @@ export default function AirportPage() {
             title="Where is Bhogapuram airport and how do you reach it?"
             description="Short answer: about 40 to 45 km north-east of Visakhapatnam, roughly an hour by road on NH-16."
           />
-          <div className="grid gap-5 md:grid-cols-3">
+          <Stagger className="grid gap-5 md:grid-cols-3">
             <Card>
               <CardHeader>
                 <div className="mb-1 grid size-10 place-items-center rounded-xl bg-sea/15 text-sea">
@@ -431,7 +432,7 @@ export default function AirportPage() {
                 </p>
               </CardContent>
             </Card>
-          </div>
+          </Stagger>
 
           <div className="mt-8 flex flex-wrap gap-2">
             <Badge variant="secondary">Read next</Badge>

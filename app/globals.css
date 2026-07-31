@@ -280,6 +280,18 @@
 .article table {
   @apply my-6 w-full border-collapse overflow-hidden rounded-xl text-[0.95rem];
 }
+/* Article tables are authored as plain markup, so they have no scroll wrapper
+   of their own. Below the point where a multi-column table stops fitting, let
+   the table itself scroll rather than pushing the whole document sideways. */
+@media (max-width: 40rem) {
+  .article table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
 .article thead {
   @apply bg-primary text-primary-foreground;
 }
@@ -366,6 +378,22 @@
    cascade costs no JavaScript; --stagger-step tunes the rhythm per container. */
 .motion [data-stagger] > * {
   --stagger-step: 65ms;
+}
+
+/* A stagger container is observed itself and cascades its children, so a grid
+   only has to become a <Stagger> — the children need no markup of their own.
+   Children that carry their own data-reveal opt out and are observed directly. */
+.motion [data-stagger] > *:not([data-reveal]) {
+  opacity: 0;
+  transform: translate3d(0, 1.5rem, 0);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.motion [data-stagger][data-revealed] > *:not([data-reveal]) {
+  opacity: 1;
+  transform: none;
 }
 .motion [data-stagger] > *:nth-child(1) { --reveal-delay: calc(var(--stagger-step) * 0); }
 .motion [data-stagger] > *:nth-child(2) { --reveal-delay: calc(var(--stagger-step) * 1); }
@@ -645,4 +673,36 @@
     opacity: 1;
     transform: translateY(-4%) scaleX(1.06);
   }
+}
+
+/* Timeline: the connecting rule draws downward and the node pops as each
+   entry arrives, so scrolling the page reads as progressing through time. */
+.motion .timeline__item {
+  --timeline-draw: 0.55s;
+}
+.motion .timeline__item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1px;
+  width: 1px;
+  background: var(--gold);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform var(--timeline-draw) cubic-bezier(0.22, 1, 0.36, 1);
+}
+.motion .timeline__item[data-revealed]::before {
+  transform: scaleY(1);
+}
+.motion .timeline__item:last-child::before {
+  display: none;
+}
+
+.motion .timeline__node {
+  transform: scale(0);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s;
+}
+.motion .timeline__item[data-revealed] .timeline__node {
+  transform: scale(1);
 }

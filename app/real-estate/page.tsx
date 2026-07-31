@@ -29,6 +29,7 @@ import {
   StatGrid,
 } from "@/components/content-blocks";
 import { FaqSection } from "@/components/faq-section";
+import { Stagger } from "@/components/motion/reveal";
 import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -535,7 +536,7 @@ export default function RealEstatePage() {
             description="Approved residential plots near Bhogapuram airport are the default choice, because the entry ticket is small and there is nothing to maintain. Flats suit end users, commercial land suits operators, and farmland suits only those who can wait years for conversion and for a buyer."
           />
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <Stagger className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {propertyTypes.map((type) => {
               const Icon = type.icon;
               return (
@@ -560,7 +561,7 @@ export default function RealEstatePage() {
                 </Card>
               );
             })}
-          </div>
+          </Stagger>
         </div>
       </Section>
 
@@ -576,7 +577,7 @@ export default function RealEstatePage() {
             description="Property investment around Bhogapuram is driven by five groups: end users who want a house on the corridor, local investors trading plots, NRIs from the Telugu diaspora holding land for the long term, developers assembling layouts, and operators who need land because of the airport itself."
           />
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <Stagger className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {buyers.map((buyer) => {
               const Icon = buyer.icon;
               return (
@@ -593,7 +594,7 @@ export default function RealEstatePage() {
                 </Card>
               );
             })}
-          </div>
+          </Stagger>
 
           <p className="max-w-3xl leading-relaxed text-muted-foreground">
             The occupier demand worth watching is hospitality. Rooms near the terminal are
@@ -630,7 +631,7 @@ export default function RealEstatePage() {
             description="The airport is real and finished. The risks are equally real: Bhogapuram is still semi-rural, the payoff is years out, airport-zone rules constrain what you can build, unapproved layouts are everywhere, and some pockets have already priced in the good news."
           />
 
-          <div className="grid gap-4 md:grid-cols-2">
+          <Stagger className="grid gap-4 md:grid-cols-2">
             {risks.map((risk) => {
               const Icon = risk.icon;
               return (
@@ -643,7 +644,7 @@ export default function RealEstatePage() {
                 </Alert>
               );
             })}
-          </div>
+          </Stagger>
 
           <Alert variant="destructive" className="p-4">
             <TriangleAlertIcon />

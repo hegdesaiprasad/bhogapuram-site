@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { CtaBand, Section } from "@/components/content-blocks";
+import { Stagger } from "@/components/motion/reveal";
 import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
 import { PostCard } from "@/components/post-card";
@@ -43,11 +44,11 @@ export default function BlogIndexPage() {
             </>
           ) : null}
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <Stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {rest.map((post) => (
               <PostCard key={post.slug} post={post} />
             ))}
-          </div>
+          </Stagger>
 
           <div className="mt-16">
             <CtaBand

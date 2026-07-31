@@ -19,6 +19,7 @@ import {
   StatGrid,
 } from "@/components/content-blocks";
 import { FaqSection } from "@/components/faq-section";
+import { Stagger } from "@/components/motion/reveal";
 import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
 import { PostCard } from "@/components/post-card";
@@ -348,15 +349,16 @@ export default function NewsPage() {
             description="Two gazette notifications, one inauguration and one hard switchover date. Everything below is dated, sourced from the fact sheet we maintain for this site, and updated as new confirmations arrive."
           />
 
-          <ol className="flex flex-col">
+          <ol className="timeline flex flex-col">
             {newsItems.map((item) => (
               <li
                 key={item.id}
-                className="relative flex flex-col gap-2.5 border-l border-border pb-10 pl-7 last:border-transparent last:pb-0 sm:pl-9"
+                data-reveal="fade-right"
+                className="timeline__item relative flex flex-col gap-2.5 border-l border-border pb-10 pl-7 last:border-transparent last:pb-0 sm:pl-9"
               >
                 <span
                   aria-hidden
-                  className="absolute top-1.5 -left-1.5 size-3 rounded-full bg-gold ring-4 ring-gold/20"
+                  className="timeline__node absolute top-1.5 -left-1.5 size-3 rounded-full bg-gold ring-4 ring-gold/20"
                 />
                 <div className="flex flex-wrap items-center gap-2.5">
                   <time
@@ -396,11 +398,11 @@ export default function NewsPage() {
             description="Each story above has a longer guide behind it — the inauguration schedule, the flight and code switchover, road access from Visakhapatnam, and what the airport is doing to land prices in the corridor."
             action={{ label: "View all guides", href: "/blog" }}
           />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <Stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {posts.map((post) => (
               <PostCard key={post.slug} post={post} />
             ))}
-          </div>
+          </Stagger>
         </div>
       </Section>
 
@@ -414,7 +416,7 @@ export default function NewsPage() {
             description="After 17 August 2026 the story becomes an operational one: how fast airlines add routes, whether cargo picks up, and how much of the promised aerotropolis around the airport actually gets built."
           />
 
-          <div className="grid gap-5 sm:grid-cols-2">
+          <Stagger className="grid gap-5 sm:grid-cols-2">
             {whatsNext.map((item) => {
               const Icon = item.icon;
               return (
@@ -433,7 +435,7 @@ export default function NewsPage() {
                 </Card>
               );
             })}
-          </div>
+          </Stagger>
 
           <p className="max-w-3xl leading-relaxed text-muted-foreground">
             The knock-on effects reach well beyond the terminal. Hotel supply along the corridor is

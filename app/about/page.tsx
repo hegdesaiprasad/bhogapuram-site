@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 
 import { CtaBand, QuickAnswer, Section, SectionHeading, StatGrid } from "@/components/content-blocks";
+import { Stagger } from "@/components/motion/reveal";
 import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -158,7 +159,7 @@ export default function AboutPage() {
             </p>
           </QuickAnswer>
 
-          <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+          <Stagger className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
             <div className="flex flex-col gap-4">
               <h2 className="text-2xl font-bold sm:text-3xl">What does this site cover?</h2>
               <p className="text-base leading-relaxed text-foreground/85 sm:text-lg">
@@ -192,7 +193,7 @@ export default function AboutPage() {
             </div>
 
             <StatGrid items={stats} />
-          </div>
+          </Stagger>
         </div>
       </Section>
 
@@ -203,7 +204,7 @@ export default function AboutPage() {
             title="What will you find here?"
             description="Eight sections, each written to be read on its own. Start wherever your question is."
           />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {sections.map((section) => {
               const Icon = section.icon;
               return (
@@ -227,7 +228,7 @@ export default function AboutPage() {
                 </Card>
               );
             })}
-          </div>
+          </Stagger>
         </div>
       </Section>
 

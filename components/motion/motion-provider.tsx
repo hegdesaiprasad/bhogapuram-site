@@ -19,7 +19,9 @@ export function MotionProvider() {
     if (!root.classList.contains("motion")) return;
 
     const targets = Array.from(
-      document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-revealed])"),
+      document.querySelectorAll<HTMLElement>(
+        "[data-reveal]:not([data-revealed]), [data-stagger]:not([data-revealed])",
+      ),
     );
     if (targets.length === 0) return;
 

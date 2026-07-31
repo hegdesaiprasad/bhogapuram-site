@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { CtaBand, KeyFacts, QuickAnswer, Section } from "@/components/content-blocks";
+import { Stagger } from "@/components/motion/reveal";
 import { FaqSection } from "@/components/faq-section";
 import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
@@ -379,7 +380,7 @@ export default function FaqPage() {
             </p>
           </QuickAnswer>
 
-          <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+          <Stagger className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
             <div className="flex flex-col gap-4">
               <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
                 This page collects the questions people actually ask about Bhogapuram — the airport,
@@ -415,7 +416,7 @@ export default function FaqPage() {
             </div>
 
             <KeyFacts caption="Bhogapuram airport at a glance" rows={fastFacts} />
-          </div>
+          </Stagger>
 
           <nav aria-label="Jump to an FAQ topic" className="rounded-2xl border bg-card p-5 sm:p-6">
             <p className="pb-3 text-xs font-bold tracking-[0.14em] text-muted-foreground uppercase">

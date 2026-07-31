@@ -21,6 +21,7 @@ import {
   StatGrid,
 } from "@/components/content-blocks";
 import { FaqSection } from "@/components/faq-section";
+import { Stagger } from "@/components/motion/reveal";
 import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
 import { Badge } from "@/components/ui/badge";
@@ -400,11 +401,11 @@ function PlaceCard({ place }: { place: Place }) {
 
 function PlaceGrid({ places }: { places: Place[] }) {
   return (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {places.map((place) => (
         <PlaceCard key={place.name} place={place} />
       ))}
-    </div>
+    </Stagger>
   );
 }
 
@@ -598,11 +599,11 @@ export default function TouristPlacesPage() {
             title={<span id="buddhist">Where can you see Buddhist heritage near Bhogapuram?</span>}
             description="Two sites stand out. Thotlakonda is a hilltop monastery above the Bhimli beach road, roughly 30 km from the airport, and Salihundam is a stupa complex overlooking the Vamsadhara river in Srikakulam district, about 90 km away."
           />
-          <div className="grid gap-5 sm:grid-cols-2">
+          <Stagger className="grid gap-5 sm:grid-cols-2">
             {buddhist.map((place) => (
               <PlaceCard key={place.name} place={place} />
             ))}
-          </div>
+          </Stagger>
         </div>
       </Section>
 
@@ -613,11 +614,11 @@ export default function TouristPlacesPage() {
             title={<span id="hills">How far are Araku Valley, Borra Caves and Lambasingi?</span>}
             description="Araku Valley is roughly 130 km from the airport and Borra Caves about 105 km. Both are three hours or more on ghat roads, so treat them as an overnight trip rather than a stopover. Lambasingi, the coldest place in Andhra Pradesh, is further still at around 140 km."
           />
-          <div className="grid gap-5 sm:grid-cols-2">
+          <Stagger className="grid gap-5 sm:grid-cols-2">
             {hills.map((place) => (
               <PlaceCard key={place.name} place={place} />
             ))}
-          </div>
+          </Stagger>
           <p className="mt-6 flex max-w-3xl gap-2 text-sm leading-relaxed text-muted-foreground">
             <MountainSnowIcon className="mt-0.5 size-4 shrink-0 text-sea" aria-hidden />
             <span>
@@ -728,7 +729,7 @@ export default function TouristPlacesPage() {
             title={<span id="itineraries">What can you fit into a layover, a weekend or four days?</span>}
             description="A four-hour gap is enough for Bhimli and the beach road. A weekend covers the coast plus Vizianagaram. Four days gets you the full North Andhra circuit, including Araku and the Srikakulam temple towns."
           />
-          <div className="grid gap-5 lg:grid-cols-3">
+          <Stagger className="grid gap-5 lg:grid-cols-3">
             {itineraries.map((plan) => (
               <Card key={plan.title} className="h-full">
                 <CardHeader className="gap-2">
@@ -757,7 +758,7 @@ export default function TouristPlacesPage() {
                 </CardContent>
               </Card>
             ))}
-          </div>
+          </Stagger>
         </div>
       </Section>
 
@@ -769,7 +770,7 @@ export default function TouristPlacesPage() {
             description="October to February is peak season — dry, roughly 20–30 °C on the coast, and comfortable for beaches and temples alike. Summer is hot and humid at sea level but pleasant in the hills, and the southwest monsoon brings heavy rain and rough seas."
           />
 
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <Stagger className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <KeyFacts caption="Season by season in North Andhra" rows={seasonRows} />
 
             <div className="flex flex-col gap-4 text-base leading-relaxed text-muted-foreground">
@@ -804,7 +805,7 @@ export default function TouristPlacesPage() {
                 article goes deeper on each destination listed here.
               </p>
             </div>
-          </div>
+          </Stagger>
         </div>
       </Section>
 

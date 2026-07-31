@@ -26,6 +26,7 @@ import {
   StatGrid,
 } from "@/components/content-blocks";
 import { FaqSection } from "@/components/faq-section";
+import { Stagger } from "@/components/motion/reveal";
 import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -377,7 +378,7 @@ export default function HotelsPage() {
             description="Five belts hold almost all the usable rooms: Bhogapuram and Denkada at the airport gate, the Bhimli beach stretch, the Rushikonda–Madhurawada corridor, Visakhapatnam city, and Vizianagaram town inland. Pick on drive time first and price second."
           />
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <Stagger className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {stayAreas.map((area) => {
               const Icon = area.icon;
               return (
@@ -403,7 +404,7 @@ export default function HotelsPage() {
                 </Card>
               );
             })}
-          </div>
+          </Stagger>
 
           <div className="flex flex-col gap-3">
             <div className="overflow-x-auto rounded-2xl border bg-card">
@@ -484,7 +485,7 @@ export default function HotelsPage() {
             description="Use an aggregator to find the property and read its reviews, then call the hotel directly to confirm the things that decide an airport stay: a pre-dawn checkout, a transfer that really runs, and food after 10 pm."
           />
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <Stagger className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {bookingPlatforms.map((platform) => (
               <Card key={platform.name} className="h-full">
                 <CardHeader>
@@ -500,7 +501,7 @@ export default function HotelsPage() {
                 </CardContent>
               </Card>
             ))}
-          </div>
+          </Stagger>
 
           <Separator />
 
@@ -544,7 +545,7 @@ export default function HotelsPage() {
             description="Five categories, in rising order of price: budget lodges, mid-range business hotels, beach resorts, homestays and Airbnb apartments, and service apartments let by the month."
           />
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <Stagger className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {stayTypes.map((type) => {
               const Icon = type.icon;
               return (
@@ -562,7 +563,7 @@ export default function HotelsPage() {
                 </Card>
               );
             })}
-          </div>
+          </Stagger>
 
           <p className="max-w-3xl leading-relaxed text-muted-foreground">
             If the move is permanent rather than a posting, compare a year of monthly rent
@@ -597,7 +598,7 @@ export default function HotelsPage() {
             description="Stay within 30 minutes of the terminal if your flight leaves before 8 am or lands after 10 pm. Otherwise Visakhapatnam city and the Rushikonda coast give you a better room, better food and better value for the same money."
           />
 
-          <div className="grid gap-6 md:grid-cols-3">
+          <Stagger className="grid gap-6 md:grid-cols-3">
             <Card className="h-full">
               <CardHeader>
                 <SunriseIcon className="size-5 text-gold" aria-hidden />
@@ -648,7 +649,7 @@ export default function HotelsPage() {
                 </p>
               </CardContent>
             </Card>
-          </div>
+          </Stagger>
 
           <div className="flex max-w-3xl flex-col gap-4 leading-relaxed text-muted-foreground">
             <p>

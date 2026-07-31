@@ -30,11 +30,13 @@ export function Hero() {
   return (
     <section className="hero flex min-h-[clamp(34rem,88svh,54rem)] items-center">
       {/* React hoists these into <head>, so the LCP image starts downloading
-          alongside the document instead of after the picture element parses. */}
+          alongside the document instead of after the picture element parses.
+          No `href`: when a preload carries imageSrcSet the browser selects from
+          the set and ignores href, and including it makes React emit the tag
+          twice — once keyed by href and once by the srcset. */}
       <link
         rel="preload"
         as="image"
-        href="/hero/hero-wide-1600.avif"
         type="image/avif"
         imageSrcSet={srcSet(wide, "avif")}
         imageSizes="100vw"
@@ -43,7 +45,6 @@ export function Hero() {
       <link
         rel="preload"
         as="image"
-        href="/hero/hero-portrait-750.avif"
         type="image/avif"
         imageSrcSet={srcSet(portrait, "avif")}
         imageSizes="100vw"

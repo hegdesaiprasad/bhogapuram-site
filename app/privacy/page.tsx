@@ -57,7 +57,9 @@ export default function PrivacyPage() {
       />
 
       <Section>
-        <div className="container-page grid gap-10 lg:grid-cols-[240px_minmax(0,1fr)] lg:items-start">
+        {/* minmax(0,1fr) on the single-column layout too: an `auto` track is
+            sized by its widest content and will happily overflow the viewport. */}
+        <div className="container-page grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[240px_minmax(0,1fr)] lg:items-start">
           <nav
             aria-label="Privacy policy sections"
             className="rounded-2xl border bg-card p-5 lg:sticky lg:top-24"
