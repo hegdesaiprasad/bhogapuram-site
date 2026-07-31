@@ -4,10 +4,20 @@
  * facts, URLs and keyword targeting never drift between routes.
  */
 
+/**
+ * Canonical origin. Set NEXT_PUBLIC_SITE_URL at deploy time to switch between the
+ * apex and www domain without a code change; every canonical tag, sitemap entry,
+ * OG URL and JSON-LD @id derives from it. Must include the scheme and no trailing slash.
+ */
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bhogapuram.com").replace(
+  /\/+$/,
+  "",
+);
+
 export const siteConfig = {
   name: "Bhogapuram.com",
   shortName: "Bhogapuram",
-  url: "https://www.bhogapuram.com",
+  url: SITE_URL,
   locale: "en_IN",
   tagline: "Bhogapuram & ASR International Airport — News, Real Estate, Hotels & Travel",
   description:
@@ -23,11 +33,12 @@ export const siteConfig = {
     youtube: "https://www.youtube.com/@bhogapuram",
   },
   /**
-   * Google Search Console verification token.
-   * Replace with the token from Search Console → HTML tag method.
+   * Search engine verification tokens, supplied at deploy time. Take the `content`
+   * value from Search Console's "HTML tag" method (not the whole meta tag). When a
+   * token is absent the corresponding meta tag is omitted rather than rendered empty.
    */
-  googleSiteVerification: "REPLACE_WITH_GOOGLE_SEARCH_CONSOLE_TOKEN",
-  bingSiteVerification: "REPLACE_WITH_BING_TOKEN",
+  googleSiteVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "",
+  bingSiteVerification: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ?? "",
 } as const;
 
 export const geo = {
