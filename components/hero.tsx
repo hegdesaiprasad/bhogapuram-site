@@ -2,86 +2,65 @@ import Link from "next/link";
 import { ArrowRightIcon, ChevronDownIcon, PlaneTakeoffIcon } from "lucide-react";
 
 import { Countdown } from "@/components/countdown";
+import { HeroVideo } from "@/components/hero-video";
 import { WordReveal } from "@/components/motion/reveal";
 import { buttonVariants } from "@/components/ui/button";
-import heroAssets from "@/lib/hero-assets.json";
 import { airport } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-const wide = heroAssets["hero-wide"];
-const portrait = heroAssets["hero-portrait"];
-
-const srcSet = (variant: typeof wide, ext: "avif" | "webp") =>
-  variant.sources
-    .filter((s) => s.ext === ext)
-    .map((s) => `/hero/${s.file} ${s.width}w`)
-    .join(", ");
-
 /**
- * Full-bleed cinematic hero.
+ * Full-bleed cinematic hero with an optimised background takeoff video.
  *
- * The plate is a still rather than a video, deliberately: a phone pulls a 47 KB
- * AVIF instead of several megabytes, which keeps the Largest Contentful Paint
- * on an image that decodes almost instantly. The sense of movement comes from
- * a very slow drift on the plate, a scroll-linked parallax where the browser
- * supports it, and a periodic light pass across the terminal glass.
+ * LCP is the poster image (AVIF/WebP/JPG), not the video. The video is muted,
+ * looped, playsInline and only attached after idle — reduced-motion and
+ * Save-Data visitors keep the still poster.
  */
 export function Hero() {
   return (
     <section className="hero flex min-h-[clamp(34rem,88svh,54rem)] items-center">
-      {/* React hoists these into <head>, so the LCP image starts downloading
-          alongside the document instead of after the picture element parses.
-          No `href`: when a preload carries imageSrcSet the browser selects from
-          the set and ignores href, and including it makes React emit the tag
-          twice — once keyed by href and once by the srcset. */}
       <link
         rel="preload"
         as="image"
         type="image/avif"
-        imageSrcSet={srcSet(wide, "avif")}
-        imageSizes="100vw"
+        href="/hero/bhogapuram-airport-hero-poster.avif"
         media="(min-width: 768px)"
       />
       <link
         rel="preload"
         as="image"
         type="image/avif"
-        imageSrcSet={srcSet(portrait, "avif")}
-        imageSizes="100vw"
+        href="/hero/bhogapuram-airport-hero-poster-mobile.avif"
         media="(max-width: 767px)"
       />
 
       <div className="hero__media">
-        <picture>
+        <picture className="hero__poster">
           <source
             media="(max-width: 767px)"
             type="image/avif"
-            srcSet={srcSet(portrait, "avif")}
-            sizes="100vw"
+            srcSet="/hero/bhogapuram-airport-hero-poster-mobile.avif"
           />
           <source
             media="(max-width: 767px)"
             type="image/webp"
-            srcSet={srcSet(portrait, "webp")}
-            sizes="100vw"
+            srcSet="/hero/bhogapuram-airport-hero-poster-mobile.webp"
           />
-          <source type="image/avif" srcSet={srcSet(wide, "avif")} sizes="100vw" />
-          <source type="image/webp" srcSet={srcSet(wide, "webp")} sizes="100vw" />
+          <source type="image/avif" srcSet="/hero/bhogapuram-airport-hero-poster.avif" />
+          <source type="image/webp" srcSet="/hero/bhogapuram-airport-hero-poster.webp" />
           <img
-            src="/hero/hero-wide-1600.webp"
-            alt={`A passenger aircraft lifting off the runway at ${airport.officialName} in Bhogapuram at dusk, with the curved terminal roof and control tower behind it`}
-            width={2048}
-            height={1152}
+            src="/hero/bhogapuram-airport-hero-poster.jpg"
+            alt={`Passenger aircraft taking off from the runway at ${airport.officialName}, Bhogapuram`}
+            width={1600}
+            height={900}
             fetchPriority="high"
             decoding="async"
-            className="hero__img"
-            style={{ backgroundImage: `url(${wide.lqip})`, backgroundSize: "cover" }}
+            className="hero__poster-img"
           />
         </picture>
+        <HeroVideo />
       </div>
 
       <div className="hero__scrim" aria-hidden />
-      <div className="hero__sheen" aria-hidden />
 
       <div className="container-page relative w-full py-20 sm:py-24 lg:py-28">
         <div className="flex max-w-2xl flex-col items-start gap-6">

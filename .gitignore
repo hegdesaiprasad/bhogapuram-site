@@ -43,3 +43,6 @@ next-env.d.ts
 # Local download artefacts served for preview only
 public/bhogapuram-site.zip
 public/bhogapuram-site.bundle
+
+# Accidental nested clone on the agent / laptop — not part of the app
+/bhogapuram-site/
