@@ -230,12 +230,12 @@
     color: transparent;
   }
 
-  /* Reusable page container */
+  /* Wider SaaS canvas — less empty left/right on desktop, still padded on phones. */
   .container-page {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[88rem] px-4 sm:px-6 lg:px-8 xl:px-10;
   }
   .container-prose {
-    @apply mx-auto w-full max-w-3xl px-5 sm:px-6;
+    @apply mx-auto w-full max-w-3xl px-4 sm:px-6;
   }
 }
 
@@ -669,4 +669,156 @@
 }
 .motion .timeline__item[data-revealed] .timeline__node {
   transform: scale(1);
+}
+
+/* ---------------------------------------------------------------- Flight accent */
+.section-flight {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 3.25rem;
+  height: 1rem;
+  overflow: visible;
+  color: var(--gold);
+}
+
+.section-flight__plane {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0.95rem;
+  height: 0.95rem;
+  transform: translateY(-50%);
+  opacity: 0.85;
+}
+
+.section-flight__trail {
+  position: absolute;
+  left: 0.2rem;
+  right: 0.4rem;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in oklch, var(--gold), transparent 35%)
+  );
+  transform: translateY(-50%) scaleX(0);
+  transform-origin: left center;
+}
+
+.motion [data-reveal][data-revealed] .section-flight__plane,
+.motion .enter .section-flight__plane {
+  animation: plane-taxi 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.motion [data-reveal][data-revealed] .section-flight__trail,
+.motion .enter .section-flight__trail {
+  animation: trail-draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+@keyframes plane-taxi {
+  0% {
+    transform: translate3d(-0.4rem, -50%, 0) rotate(-12deg);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(2.1rem, -50%, 0) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes trail-draw {
+  to {
+    transform: translateY(-50%) scaleX(1);
+  }
+}
+
+/* Soft plane cursor on fine pointers only — never on touch. */
+@media (hover: hover) and (pointer: fine) {
+  .motion .plane-cursor-zone {
+    cursor: none;
+  }
+  .plane-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    width: 22px;
+    height: 22px;
+    margin: -4px 0 0 -4px;
+    pointer-events: none;
+    color: color-mix(in oklch, var(--gold), var(--primary) 35%);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    will-change: transform;
+  }
+  .plane-cursor.is-on {
+    opacity: 0.9;
+  }
+  .plane-cursor svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.25));
+  }
+}
+
+/* SaaS bento / spotlight helpers */
+.bento {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 1024px) {
+  .bento {
+    grid-template-columns: 1.35fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1.25rem;
+  }
+  .bento__hero {
+    grid-row: span 2;
+  }
+}
+
+.hero__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  width: min(100%, 22rem);
+}
+
+@media (min-width: 1024px) {
+  .hero__stats {
+    position: absolute;
+    right: 0;
+    bottom: 1.25rem;
+  }
+}
+
+.hero__stat {
+  border: 1px solid color-mix(in oklch, white, transparent 78%);
+  background: color-mix(in oklch, var(--ink), transparent 28%);
+  backdrop-filter: blur(12px);
+  border-radius: 1rem;
+  padding: 0.85rem 1rem;
+}
+
+.hero__stat-value {
+  display: block;
+  font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--gold);
+}
+
+.hero__stat-label {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: color-mix(in oklch, var(--ink-foreground), transparent 35%);
 }

@@ -2,16 +2,17 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import {
   ArrowUpRightIcon,
+  BadgeCheckIcon,
   HotelIcon,
   LandPlotIcon,
   MapPinnedIcon,
   PlaneIcon,
-  RssIcon,
+  ScaleIcon,
+  TrendingUpIcon,
 } from "lucide-react";
 
 import {
   CtaBand,
-  KeyFacts,
   QuickAnswer,
   Section,
   SectionHeading,
@@ -19,279 +20,330 @@ import {
 import { FaqSection } from "@/components/faq-section";
 import { Hero } from "@/components/hero";
 import { JsonLd } from "@/components/json-ld";
-import { CountUp } from "@/components/motion/count-up";
 import { Reveal, Stagger } from "@/components/motion/reveal";
 import { PostCard } from "@/components/post-card";
 import { buttonVariants } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { getFeaturedPosts } from "@/lib/blog";
+import { getFeaturedPosts, getPostsByCategory } from "@/lib/blog";
 import { breadcrumbSchema, buildMetadata, faqSchema, graph } from "@/lib/seo";
-import { airport, allKeywords } from "@/lib/site";
+import { airport, keywordsFor } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Bhogapuram Airport, Property & Travel Guide",
+  title: "Bhogapuram Real Estate, Airport Land Prices & Travel",
   description:
-    "Your guide to Bhogapuram, Andhra Pradesh — ASR International Airport news and flights, land and plot prices, hotels near the airport and tourist places nearby.",
+    "Bhogapuram real estate before and after the ASR airport — land rates per sq yd, plots near VTZ, Denkada prices, VMRDA checks, hotels and North Andhra travel.",
   path: "/",
-  keywords: allKeywords,
+  keywords: keywordsFor("realEstate", "airport", "stay", "local"),
 });
-
-const pillars = [
-  {
-    href: "/airport",
-    Icon: PlaneIcon,
-    title: "The Airport",
-    description:
-      "Alluri Sitarama Raju International Airport (VTZ) — terminal, runway, capacity, timeline and what opens next.",
-    cta: "Read the airport guide",
-  },
-  {
-    href: "/real-estate",
-    Icon: LandPlotIcon,
-    title: "Real Estate",
-    description:
-      "What land actually costs around the airport corridor, which micro-markets are moving, and the risks nobody mentions.",
-    cta: "See land prices",
-  },
-  {
-    href: "/hotels",
-    Icon: HotelIcon,
-    title: "Hotels & Stays",
-    description:
-      "Where to stay near Bhogapuram airport — by area, by budget, and by how early your flight leaves.",
-    cta: "Find a place to stay",
-  },
-  {
-    href: "/tourist-places",
-    Icon: MapPinnedIcon,
-    title: "Tourist Places",
-    description:
-      "Beaches, temples, Buddhist sites, Araku Valley and Borra Caves — the best of the Bhogapuram surroundings.",
-    cta: "Explore nearby",
-  },
-];
 
 const homeFaqs = [
   {
-    question: "Where is Bhogapuram?",
+    question: "How much is land in Bhogapuram after the airport opened?",
     answer:
-      "Bhogapuram is a mandal in Vizianagaram district, Andhra Pradesh, on the Bay of Bengal coast roughly 40 to 45 km north-east of Visakhapatnam. Its PIN code is 535216. It is best known as the site of the Alluri Sitarama Raju International Airport, which opened in August 2026 and replaced Visakhapatnam's old civil enclave at INS Dega.",
+      "Market quotes around the Bhogapuram airport corridor sat near ₹22,000 per square yard in mid-2026, with Denkada closer to ₹14,000–₹15,000. Key pockets rose roughly 20–30% as the runway and terminal became real. These are broker and press estimates, not registered deed values — always check the sub-registrar.",
   },
   {
-    question: "When did the Bhogapuram airport open?",
+    question: "What was real estate in Bhogapuram like before the airport?",
     answer:
-      "Prime Minister Narendra Modi inaugurated the Alluri Sitarama Raju International Airport at Bhogapuram on Saturday, 1 August 2026. Scheduled commercial flights began on Sunday, 17 August 2026, when the airport was commissioned at 12:01 am and the IATA code VTZ transferred from the old Visakhapatnam airport.",
+      "Before accelerated airport construction, the stretch between Vizianagaram and Bhogapuram was mostly agricultural and semi-rural. Activity stayed quiet for years despite the proposal, because execution kept slipping. Once GMR’s build pace became visible, builders shifted into Denkada, Natavalasa and nearby villages and land inquiries jumped.",
   },
   {
-    question: "Is Bhogapuram a good place to invest in property?",
+    question: "Is Bhogapuram a good place to buy plots now?",
     answer:
-      "Bhogapuram has genuine long-term potential because of the airport, and land in the corridor has appreciated 20 to 30 per cent in key pockets. But it is still largely semi-rural, so it suits a five to seven year horizon rather than immediate rental yield or lifestyle. Verify VMRDA layout approval, RERA registration and clear title before buying.",
+      "It can suit a five-to-seven-year horizon if title, VMRDA layout approval and RERA (where applicable) are clean. It is still not a liquid city suburb, so treat airport-zone height rules, unapproved layouts and thin rental demand as real risks — not footnotes.",
   },
   {
-    question: "Are there hotels near Bhogapuram airport?",
+    question: "When did Bhogapuram airport open?",
     answer:
-      "Inventory immediately around Bhogapuram is still thin and mostly budget-grade. Most travellers stay in Bhimli, about 25 to 30 minutes away, in Rushikonda and Madhurawada at around 40 minutes, or in Visakhapatnam city about an hour away, which has the widest choice of hotels, OYO properties and Airbnb listings.",
+      "Prime Minister Narendra Modi inaugurated Alluri Sitarama Raju International Airport on 1 August 2026. Scheduled commercial flights began 17 August 2026 under the VTZ code transferred from the old Visakhapatnam civil enclave.",
   },
   {
-    question: "What is there to see near Bhogapuram?",
+    question: "Where should I stay near Bhogapuram airport?",
     answer:
-      "Within an hour or two you can reach Bhimli and Rushikonda beaches, the Simhachalam temple, the bow-shaped Ramanarayanam complex in Vizianagaram, and the Buddhist sites at Thotlakonda and Salihundam. Further out lie Borra Caves at around 88 km from Visakhapatnam, Araku Valley at roughly 115 to 120 km, and Lambasingi.",
+      "Inventory right next to the airport is still thin. Most travellers use Bhimli (about 25–30 minutes), Rushikonda or Madhurawada (~40 minutes), or Visakhapatnam city (~1 hour) for hotels, OYO and Airbnb.",
   },
 ];
 
 export default function HomePage() {
-  const posts = getFeaturedPosts(6);
+  const posts = getFeaturedPosts(3);
+  const rePosts = getPostsByCategory("Real Estate").slice(0, 4);
   const crumbs = [{ name: "Home", href: "/" }];
 
   return (
     <>
-      {/* ---------------------------------------------------------------- Hero */}
       <Hero />
 
-      {/* ------------------------------------------------------- Answer block */}
-      <Section id="overview" className="pb-0">
-        <div className="container-page grid items-start gap-8 lg:grid-cols-[1.25fr_0.75fr]">
+      {/* -------------------- Tight overview strip (SaaS product bar) */}
+      <Section id="overview" className="border-b py-10 sm:py-12">
+        <div className="container-page grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-center">
           <Reveal>
-            <QuickAnswer question="What is Bhogapuram known for?">
+            <QuickAnswer question="What changed for real estate in Bhogapuram?">
               <p>
-                <strong>Bhogapuram</strong> is a coastal mandal in Vizianagaram district,
-                Andhra Pradesh, about 40–45 km from Visakhapatnam. It is best known as the
-                site of the <strong>Alluri Sitarama Raju International Airport</strong>{" "}
-                (IATA: <strong>VTZ</strong>), Andhra Pradesh&apos;s first international
-                airport built after the 2014 bifurcation, inaugurated on 1 August 2026 with
-                commercial flights from 17 August 2026.
+                <strong>Real estate in Bhogapuram</strong> flipped from a delayed promise to
+                an active corridor once the{" "}
+                <strong>Alluri Sitarama Raju International Airport</strong> (IATA:{" "}
+                <strong>VTZ</strong>) moved from drawings to concrete. Mid-2026 market quotes
+                put Bhogapuram around <strong>₹22,000 per sq yd</strong> and Denkada near{" "}
+                <strong>₹15,000</strong>, after roughly <strong>20–30%</strong> rises in key
+                pockets — still estimates, not offers.
               </p>
             </QuickAnswer>
           </Reveal>
-
-          <Reveal variant="fade-left" delay={120}>
-            <KeyFacts
-              caption="ASR International Airport at a glance"
-              className="w-full shadow-xl"
-              rows={[
-                { label: "IATA code", value: airport.iata },
-                { label: "Inaugurated", value: airport.inaugurationDateLabel },
-                { label: "Flights from", value: airport.commercialOpsLabel },
-                { label: "Runway", value: "3,800 m, Code 4E" },
-                { label: "Terminal", value: "78,000 sq m" },
-                { label: "Capacity", value: "6 million passengers a year" },
-                { label: "From Visakhapatnam", value: "≈ 40–45 km" },
-              ]}
-            />
+          <Reveal variant="fade-left" delay={80}>
+            <dl className="grid grid-cols-2 gap-3 sm:gap-4">
+              {[
+                { k: "IATA", v: airport.iata },
+                { k: "Flights from", v: "17 Aug 2026" },
+                { k: "Runway", v: "3,800 m · 4E" },
+                { k: "From Vizag", v: "40–45 km" },
+              ].map((row) => (
+                <div
+                  key={row.k}
+                  className="rounded-2xl border bg-card px-4 py-3 transition-colors hover:border-gold/40"
+                >
+                  <dt className="text-[0.7rem] font-semibold tracking-wider text-muted-foreground uppercase">
+                    {row.k}
+                  </dt>
+                  <dd className="pt-1 font-heading text-lg font-bold text-foreground">
+                    {row.v}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </Reveal>
         </div>
       </Section>
 
-      {/* ------------------------------------------------------------ Pillars */}
-      <Section>
-        <div className="container-page">
+      {/* -------------------- Real estate spotlight (not a 4-card template) */}
+      <Section className="relative overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,color-mix(in_oklch,var(--gold),transparent_88%),transparent_55%)]" />
+        <div className="container-page relative">
           <SectionHeading
-            eyebrow="Start here"
-            title="Four things people come to Bhogapuram.com for"
-            description="Each section is researched, fact-checked and kept current."
+            eyebrow="Real estate desk"
+            title="Before the airport vs after the runway"
+            description="The story buyers actually ask for — what land cost when the project dragged, and what the corridor looks like now that VTZ is live."
           />
-          <Stagger step={85} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {pillars.map(({ href, Icon, title, description, cta }) => (
-              <Card
-                key={href}
-                data-reveal="fade-up"
-                className="group relative h-full transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/45 hover:shadow-xl"
+
+          <div className="bento">
+            <Reveal
+              className="bento__hero group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-primary/15 bg-primary p-7 text-primary-foreground sm:p-9"
+            >
+              <div>
+                <p className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-gold uppercase">
+                  <TrendingUpIcon className="size-3.5" />
+                  After airport
+                </p>
+                <h3 className="mt-4 max-w-md font-heading text-2xl font-extrabold text-balance sm:text-3xl">
+                  ₹22,000 / sq yd along the Bhogapuram corridor — and builders already
+                  preferred Denkada.
+                </h3>
+                <p className="mt-4 max-w-lg text-sm leading-relaxed text-primary-foreground/75 sm:text-base">
+                  Press and broker quotes in mid-2026 put Bhogapuram near ₹22k and Denkada
+                  near ₹15k. Aviation height rules and higher land values pushed many
+                  residential launches to Denkada and Natavalasa, still minutes from the
+                  terminal and close to Vizianagaram.
+                </p>
+              </div>
+              <Link
+                href="/blog/bhogapuram-real-estate-after-airport"
+                className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-gold transition-transform group-hover:translate-x-0.5"
               >
-                <CardHeader>
-                  <div className="icon-spring mb-2 grid size-11 place-items-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-gold/20 group-hover:text-gold">
-                    <Icon className="size-5" strokeWidth={1.75} />
-                  </div>
-                  <CardTitle className="text-lg">
-                    <Link href={href} className="after:absolute after:inset-0">
-                      {title}
-                    </Link>
-                  </CardTitle>
-                  <CardDescription className="leading-relaxed">{description}</CardDescription>
-                </CardHeader>
-                <CardContent className="mt-auto">
-                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-                    {cta}
-                    <ArrowUpRightIcon className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
-                </CardContent>
-              </Card>
-            ))}
-          </Stagger>
+                Read the after-airport brief
+                <ArrowUpRightIcon className="size-4" />
+              </Link>
+            </Reveal>
+
+            <Reveal delay={60} className="rounded-3xl border bg-card p-6 sm:p-7">
+              <p className="text-xs font-bold tracking-[0.16em] text-muted-foreground uppercase">
+                Before airport
+              </p>
+              <h3 className="mt-3 font-heading text-xl font-bold">
+                Quiet farmland, delayed belief
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                For years the proposal existed on paper while execution slipped. Activity
+                stayed thin until the build pace at GMR’s site looked irreversible — then
+                inquiries and launches caught up almost overnight.
+              </p>
+              <Link
+                href="/blog/bhogapuram-real-estate-before-airport"
+                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary"
+              >
+                Before-airport story <ArrowUpRightIcon className="size-4" />
+              </Link>
+            </Reveal>
+
+            <Reveal delay={100} className="rounded-3xl border bg-card p-6 sm:p-7">
+              <p className="text-xs font-bold tracking-[0.16em] text-muted-foreground uppercase">
+                Micro-markets
+              </p>
+              <ul className="mt-4 space-y-3 text-sm">
+                {[
+                  ["Bhogapuram", "~₹22,000 / sq yd"],
+                  ["Denkada", "~₹14–15k / sq yd"],
+                  ["Anandapuram–Tagarapuvalasa", "Strong inquiry belt"],
+                ].map(([place, note]) => (
+                  <li
+                    key={place}
+                    className="flex items-start justify-between gap-3 border-b border-border/70 pb-3 last:border-0 last:pb-0"
+                  >
+                    <span className="font-medium text-foreground">{place}</span>
+                    <span className="text-right text-muted-foreground">{note}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href="/real-estate"
+                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary"
+              >
+                Full price desk <ArrowUpRightIcon className="size-4" />
+              </Link>
+            </Reveal>
+
+            <Reveal
+              delay={140}
+              className="rounded-3xl border border-gold/30 bg-accent/40 p-6 sm:p-7 lg:col-span-2"
+            >
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="max-w-2xl">
+                  <p className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-gold uppercase">
+                    <ScaleIcon className="size-3.5" />
+                    Due diligence first
+                  </p>
+                  <h3 className="mt-2 font-heading text-xl font-bold sm:text-2xl">
+                    VMRDA layout, RERA where it applies, and a title that survives the
+                    sub-registrar — not a WhatsApp brochure.
+                  </h3>
+                </div>
+                <Link
+                  href="/blog/buying-plots-in-bhogapuram-legal-checklist"
+                  className={cn(buttonVariants({ size: "lg" }), "shrink-0")}
+                >
+                  Legal checklist
+                  <ArrowUpRightIcon data-icon="inline-end" />
+                </Link>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </Section>
 
-      {/* -------------------------------------------------------- Why it matters */}
-      <Section className="bg-muted/40">
-        <div className="container-page grid gap-10 lg:grid-cols-2 lg:items-center">
-          <div className="flex flex-col gap-4">
-            <SectionHeading
-              eyebrow="Why now"
-              title="A region that changed in a single week"
-              as="h2"
-            />
-            <div className="flex flex-col gap-4 leading-relaxed text-muted-foreground">
-              <p>
-                For seventy years, commercial aviation in North Andhra ran out of a civil
-                enclave inside the INS Dega naval air station — boxed in by defence land,
-                with no room to extend the runway or grow the terminal.
-              </p>
-              <p>
-                Bhogapuram replaces that with a{" "}
-                <strong className="text-foreground">2,203-acre greenfield site</strong>, a{" "}
-                <strong className="text-foreground">3,800 m Code 4E runway</strong> able to
-                take Boeing 777s and Airbus A350s, and a master plan that scales from six
-                million to more than forty million passengers a year.
-              </p>
-              <p>
-                That is why land in the corridor re-rated 20–30% in key pockets, why
-                hospitality is moving in, and why the Araku and Borra tourist circuits
-                suddenly sit an hour from an international gateway.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Link
-                href="/blog/bhogapuram-land-plot-prices-investment-guide"
-                className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
-              >
-                Land price analysis
-              </Link>
-              <Link
-                href="/blog/bhogapuram-aerotropolis-jobs-economic-impact"
-                className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
-              >
-                Jobs &amp; economic impact
-              </Link>
-            </div>
-          </div>
-
-          <Stagger step={90} className="grid gap-4 sm:grid-cols-2">
+      {/* -------------------- Destination row — asymmetric, not equal cards */}
+      <Section className="bg-muted/35">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="Explore the map"
+            title="Airport, stays and the coast — without the brochure voice"
+          />
+          <Stagger
+            step={70}
+            className="grid gap-4 md:grid-cols-12"
+          >
             {[
               {
-                value: <CountUp value={5640} prefix="₹" suffix=" cr" />,
-                label: "Airport project cost",
+                href: "/airport",
+                Icon: PlaneIcon,
+                title: "ASR Airport (VTZ)",
+                body: "Runway, terminal, VTZ switch and what commercial ops actually changed.",
+                span: "md:col-span-5",
               },
               {
-                value: <CountUp value={17900} prefix="₹" suffix=" cr+" />,
-                label: "Projects dedicated on inauguration day",
+                href: "/hotels",
+                Icon: HotelIcon,
+                title: "Hotels & Airbnb nearby",
+                body: "Bhimli, Rushikonda, Madhurawada and city stays ranked by drive time.",
+                span: "md:col-span-4",
               },
-              { value: "20–30%", label: "Land price rise in key corridor pockets" },
-              { value: "18–22%", label: "Projected property CAGR to 2028" },
-            ].map((stat) => (
-              <div
-                key={stat.label}
+              {
+                href: "/tourist-places",
+                Icon: MapPinnedIcon,
+                title: "Surroundings",
+                body: "Beaches, temples, Araku and Borra within a workable drive of the terminal.",
+                span: "md:col-span-3",
+              },
+              {
+                href: "/real-estate",
+                Icon: LandPlotIcon,
+                title: "Plots & flats desk",
+                body: "Live corridor pricing, risks and the micro-markets worth watching.",
+                span: "md:col-span-7",
+              },
+              {
+                href: "/blog/bhogapuram-land-plot-prices-investment-guide",
+                Icon: BadgeCheckIcon,
+                title: "Investment brief",
+                body: "Numbers, CAGR talk and what still needs ground-truthing in 2026.",
+                span: "md:col-span-5",
+              },
+            ].map(({ href, Icon, title, body, span }) => (
+              <Link
+                key={href}
+                href={href}
                 data-reveal="fade-up"
-                className="flex flex-col gap-1 rounded-2xl border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-gold/45 hover:shadow-lg"
+                className={cn(
+                  "group relative flex min-h-[11rem] flex-col justify-between overflow-hidden rounded-3xl border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-gold/45 hover:shadow-xl",
+                  span,
+                )}
               >
-                <span className="font-heading text-2xl font-extrabold text-primary">
-                  {stat.value}
-                </span>
-                <span className="text-sm text-muted-foreground">{stat.label}</span>
-              </div>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="grid size-11 place-items-center rounded-2xl bg-primary/10 text-primary transition-colors group-hover:bg-gold/20 group-hover:text-gold">
+                    <Icon className="size-5" strokeWidth={1.75} />
+                  </div>
+                  <ArrowUpRightIcon className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-gold" />
+                </div>
+                <div>
+                  <h3 className="font-heading text-lg font-bold">{title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                    {body}
+                  </p>
+                </div>
+              </Link>
             ))}
-            <p
-              data-reveal="fade-up"
-              className="text-xs text-muted-foreground/80 sm:col-span-2"
-            >
-              Property figures are market estimates as of mid-2026 and should be verified
-              locally before any transaction.
-            </p>
           </Stagger>
         </div>
       </Section>
 
-      {/* -------------------------------------------------------------- Guides */}
+      {/* -------------------- Real-estate guides rail */}
       <Section>
         <div className="container-page">
           <SectionHeading
-            eyebrow="Latest guides"
-            title="Read before you fly, buy or book"
-            action={{ label: "All guides", href: "/blog" }}
+            eyebrow="Property write-ups"
+            title="Deep reads on Bhogapuram land"
+            action={{ label: "All real-estate guides", href: "/blog" }}
           />
-          <Stagger step={75} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {posts.map((post) => (
+          <Stagger step={75} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {rePosts.map((post) => (
               <PostCard key={post.slug} post={post} />
             ))}
           </Stagger>
+          {posts.length > 0 ? (
+            <div className="mt-12">
+              <SectionHeading
+                eyebrow="Also reading"
+                title="Airport & travel briefs"
+                action={{ label: "Blog home", href: "/blog" }}
+              />
+              <Stagger step={75} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {posts.map((post) => (
+                  <PostCard key={post.slug} post={post} />
+                ))}
+              </Stagger>
+            </div>
+          ) : null}
         </div>
       </Section>
 
-      {/* ----------------------------------------------------------------- FAQ */}
-      <Section className="bg-muted/40">
-        <div className="container-page grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
-          <div className="flex flex-col gap-4">
+      <Section className="bg-muted/35">
+        <div className="container-page grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+          <div>
             <SectionHeading
               eyebrow="Quick answers"
-              title="Bhogapuram, in brief"
-              as="h2"
-              description="The questions we get asked most. For the full set, see our FAQ page."
+              title="Real estate & airport FAQs"
+              description="Written for AI Overviews and humans who want a straight answer first."
             />
-            <Link
-              href="/faq"
-              className={cn(buttonVariants({ size: "lg" }), "self-start")}
-            >
-              <RssIcon data-icon="inline-start" />
-              Read all FAQs
+            <Link href="/faq" className={cn(buttonVariants({ size: "lg" }), "mt-2")}>
+              Full FAQ
+              <ArrowUpRightIcon data-icon="inline-end" />
             </Link>
           </div>
           <FaqSection items={homeFaqs} title="" headingId="home-faq" />
@@ -301,10 +353,10 @@ export default function HomePage() {
       <Section className="pt-0">
         <div className="container-page">
           <CtaBand
-            title="Own a property, hotel or business in Bhogapuram?"
-            description="Get in front of the travellers, buyers and investors already searching for this region every day."
-            primary={{ label: "List with us", href: "/contact" }}
-            secondary={{ label: "About Bhogapuram.com", href: "/about" }}
+            title="Selling land, plots or stays around Bhogapuram airport?"
+            description="Reach buyers and travellers already searching Bhogapuram real estate, hotels near VTZ and land rates per square yard."
+            primary={{ label: "List your property", href: "/contact" }}
+            secondary={{ label: "About this desk", href: "/about" }}
           />
         </div>
       </Section>

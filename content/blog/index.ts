@@ -7,6 +7,8 @@ import * as howToReach from "./how-to-reach-bhogapuram-airport-from-visakhapatna
 import * as hotels from "./hotels-near-bhogapuram-airport";
 import * as landPrices from "./bhogapuram-land-plot-prices-investment-guide";
 import * as legalChecklist from "./buying-plots-in-bhogapuram-legal-checklist";
+import * as reBefore from "./bhogapuram-real-estate-before-airport";
+import * as reAfter from "./bhogapuram-real-estate-after-airport";
 import * as touristPlaces from "./tourist-places-near-bhogapuram-airport";
 import * as alluri from "./who-was-alluri-sitarama-raju";
 import * as aerotropolis from "./bhogapuram-aerotropolis-jobs-economic-impact";
@@ -17,6 +19,8 @@ const modules = [
   flights,
   howToReach,
   hotels,
+  reAfter,
+  reBefore,
   landPrices,
   legalChecklist,
   touristPlaces,

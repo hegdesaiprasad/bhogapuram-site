@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { ArrowUpRightIcon, ScanSearchIcon } from "lucide-react";
 
 import { Reveal, Stagger } from "@/components/motion/reveal";
+import { SectionFlight } from "@/components/section-flight";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
@@ -48,8 +49,8 @@ export function SectionHeading({
     >
       <div className={cn("flex flex-col gap-3", align === "center" && "items-center")}>
         {eyebrow ? (
-          <span className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-gold uppercase">
-            <span className="eyebrow-rule h-px w-6 bg-gold" aria-hidden />
+          <span className="inline-flex items-center gap-2.5 text-xs font-bold tracking-[0.16em] text-gold uppercase">
+            <SectionFlight />
             {eyebrow}
           </span>
         ) : null}

@@ -21,6 +21,8 @@ const routes = [
   "/blog/bhogapuram-airport-flights-vtz-code-shift",
   "/blog/how-to-reach-bhogapuram-airport-from-visakhapatnam",
   "/blog/hotels-near-bhogapuram-airport",
+  "/blog/bhogapuram-real-estate-after-airport",
+  "/blog/bhogapuram-real-estate-before-airport",
   "/blog/bhogapuram-land-plot-prices-investment-guide",
   "/blog/buying-plots-in-bhogapuram-legal-checklist",
   "/blog/tourist-places-near-bhogapuram-airport",
