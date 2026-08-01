@@ -3,7 +3,6 @@ import { ArrowUpRightIcon, ChevronDownIcon, RadioTowerIcon } from "lucide-react"
 
 import { Countdown } from "@/components/countdown";
 import { HeroVideo } from "@/components/hero-video";
-import { CountUp } from "@/components/motion/count-up";
 import { WordReveal } from "@/components/motion/reveal";
 import { buttonVariants } from "@/components/ui/button";
 import { airport } from "@/lib/site";
@@ -120,41 +119,12 @@ export function Hero() {
             <Countdown />
           </div>
         </div>
-
-        <div
-          className="hero__enter hero__stats mt-8 lg:mt-0"
-          style={{ "--reveal-delay": "1100ms" } as React.CSSProperties}
-        >
-          <div className="hero__stat">
-            <span className="hero__stat-value">
-              <CountUp value={22000} prefix="₹" suffix="" />
-            </span>
-            <span className="hero__stat-label">/ sq yd · Bhogapuram corridor*</span>
-          </div>
-          <div className="hero__stat">
-            <span className="hero__stat-value">20–30%</span>
-            <span className="hero__stat-label">rise in key pockets</span>
-          </div>
-          <div className="hero__stat">
-            <span className="hero__stat-value">
-              <CountUp value={15000} prefix="₹" />
-            </span>
-            <span className="hero__stat-label">/ sq yd · Denkada*</span>
-          </div>
-          <div className="hero__stat">
-            <span className="hero__stat-value">18–22%</span>
-            <span className="hero__stat-label">projected CAGR to 2028*</span>
-          </div>
-          <p className="col-span-2 text-[0.65rem] leading-snug text-ink-foreground/55">
-            *Market estimates mid-2026 — verify locally before any purchase.
-          </p>
-        </div>
       </div>
 
       <a
         href="#overview"
         aria-label="Skip to the page content"
-        className="hero__cue absolute inset-x-0 bottom-4 mx-auto grid size-9 place-items-center rounded-full border border-white/20 text-ink-foreground/70 transition-colors hover:border-white/40 hover:text-ink-foreground lg:left-auto lg:right-8 lg:mx-0"
+        className="hero__cue absolute inset-x-0 bottom-4 mx-auto grid size-9 place-items-center rounded-full border border-white/20 text-ink-foreground/70 transition-colors hover:border-white/40 hover:text-ink-foreground"
       >
         <ChevronDownIcon className="size-4" aria-hidden />
       </a>

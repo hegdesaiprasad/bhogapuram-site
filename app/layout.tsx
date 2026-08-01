@@ -6,7 +6,6 @@ import {
   MotionProvider,
   motionBootstrapScript,
 } from "@/components/motion/motion-provider";
-import { PlaneCursor } from "@/components/plane-cursor";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Toaster } from "@/components/ui/sonner";
@@ -122,7 +121,6 @@ export default function RootLayout({
         </main>
         <SiteFooter />
         <MotionProvider />
-        <PlaneCursor />
         <Toaster />
         <JsonLd data={graph(organizationSchema(), websiteSchema(), airportSchema())} />
       </body>
