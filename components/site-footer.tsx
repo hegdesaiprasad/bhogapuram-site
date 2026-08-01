@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { BrandMark } from "@/components/brand-mark";
+import { BrandWordmark } from "@/components/brand-mark";
 import {
   FacebookIcon,
   InstagramIcon,
@@ -46,11 +46,8 @@ export function SiteFooter() {
       <div className="container-page py-14">
         <div className="grid gap-10 lg:grid-cols-[1.6fr_repeat(4,1fr)]">
           <div className="flex flex-col gap-4">
-            <Link href="/" className="flex items-center gap-2.5">
-              <BrandMark />
-              <span className="font-heading text-lg font-extrabold tracking-tight">
-                Bhogapuram<span className="text-gold">.com</span>
-              </span>
+            <Link href="/" aria-label="Bhogaapuram.com home">
+              <BrandWordmark />
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-ink-foreground/70">
               The independent guide to Bhogapuram, Andhra Pradesh — airport news,

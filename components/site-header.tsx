@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PlaneTakeoffIcon } from "lucide-react";
+import { ArrowUpRightIcon, PlaneIcon } from "lucide-react";
 
 import { BrandWordmark } from "@/components/brand-mark";
 import { MobileNav } from "@/components/mobile-nav";
@@ -13,13 +13,17 @@ export function SiteHeader() {
       {/* Announcement rail — carries the highest-intent keyword above the fold */}
       <div className="bg-ink text-ink-foreground">
         <div className="container-page flex h-9 items-center justify-center gap-2 text-center text-[0.78rem] sm:text-xs">
-          <PlaneTakeoffIcon className="hidden size-3.5 shrink-0 text-gold sm:block" />
+          <PlaneIcon className="hidden size-3.5 shrink-0 text-gold sm:block" strokeWidth={1.75} />
           <p className="truncate">
             <span className="font-semibold text-gold">Now open:</span>{" "}
             {airport.shortName} ({airport.iata}) — commercial flights from{" "}
             {airport.commercialOpsLabel}.{" "}
-            <Link href="/airport" className="underline underline-offset-2 hover:text-gold">
+            <Link
+              href="/airport"
+              className="inline-flex items-center gap-0.5 font-medium underline underline-offset-2 hover:text-gold"
+            >
               Full guide
+              <ArrowUpRightIcon className="size-3" aria-hidden />
             </Link>
           </p>
         </div>
@@ -32,7 +36,7 @@ export function SiteHeader() {
         <div className="container-page flex h-16 items-center justify-between gap-4">
           <Link
             href="/"
-            aria-label={`${airport.shortName} and Bhogapuram guide — home`}
+            aria-label="Bhogaapuram.com home"
             className="group transition-transform hover:scale-[1.02]"
           >
             <BrandWordmark />

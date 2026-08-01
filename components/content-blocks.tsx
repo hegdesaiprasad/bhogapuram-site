@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowRightIcon, SparklesIcon } from "lucide-react";
+import { ArrowUpRightIcon, ScanSearchIcon } from "lucide-react";
 
 import { Reveal, Stagger } from "@/components/motion/reveal";
 import { buttonVariants } from "@/components/ui/button";
@@ -66,7 +66,7 @@ export function SectionHeading({
           className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
         >
           {action.label}
-          <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
+          <ArrowUpRightIcon className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </Link>
       ) : null}
     </Reveal>
@@ -100,7 +100,7 @@ export function QuickAnswer({
       aria-label="Quick answer"
     >
       <div className="flex items-center gap-2 pb-2">
-        <SparklesIcon className="size-4 text-gold" />
+        <ScanSearchIcon className="size-4 text-gold" strokeWidth={1.75} />
         <span className="text-xs font-bold tracking-[0.14em] text-accent-foreground uppercase">
           {question ? "Quick answer" : "In short"}
         </span>
@@ -248,7 +248,7 @@ export function CtaBand({
             )}
           >
             {primary.label}
-            <ArrowRightIcon data-icon="inline-end" />
+            <ArrowUpRightIcon data-icon="inline-end" />
           </Link>
           {secondary ? (
             <Link

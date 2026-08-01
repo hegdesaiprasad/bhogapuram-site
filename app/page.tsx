@@ -1,12 +1,12 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import {
-  ArrowRightIcon,
-  BedDoubleIcon,
-  BuildingIcon,
-  CompassIcon,
-  NewspaperIcon,
-  PlaneTakeoffIcon,
+  ArrowUpRightIcon,
+  HotelIcon,
+  LandPlotIcon,
+  MapPinnedIcon,
+  PlaneIcon,
+  RssIcon,
 } from "lucide-react";
 
 import {
@@ -40,7 +40,7 @@ export const metadata: Metadata = buildMetadata({
 const pillars = [
   {
     href: "/airport",
-    Icon: PlaneTakeoffIcon,
+    Icon: PlaneIcon,
     title: "The Airport",
     description:
       "Alluri Sitarama Raju International Airport (VTZ) — terminal, runway, capacity, timeline and what opens next.",
@@ -48,7 +48,7 @@ const pillars = [
   },
   {
     href: "/real-estate",
-    Icon: BuildingIcon,
+    Icon: LandPlotIcon,
     title: "Real Estate",
     description:
       "What land actually costs around the airport corridor, which micro-markets are moving, and the risks nobody mentions.",
@@ -56,7 +56,7 @@ const pillars = [
   },
   {
     href: "/hotels",
-    Icon: BedDoubleIcon,
+    Icon: HotelIcon,
     title: "Hotels & Stays",
     description:
       "Where to stay near Bhogapuram airport — by area, by budget, and by how early your flight leaves.",
@@ -64,7 +64,7 @@ const pillars = [
   },
   {
     href: "/tourist-places",
-    Icon: CompassIcon,
+    Icon: MapPinnedIcon,
     title: "Tourist Places",
     description:
       "Beaches, temples, Buddhist sites, Araku Valley and Borra Caves — the best of the Bhogapuram surroundings.",
@@ -160,7 +160,7 @@ export default function HomePage() {
               >
                 <CardHeader>
                   <div className="icon-spring mb-2 grid size-11 place-items-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-gold/20 group-hover:text-gold">
-                    <Icon className="size-5" />
+                    <Icon className="size-5" strokeWidth={1.75} />
                   </div>
                   <CardTitle className="text-lg">
                     <Link href={href} className="after:absolute after:inset-0">
@@ -172,7 +172,7 @@ export default function HomePage() {
                 <CardContent className="mt-auto">
                   <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
                     {cta}
-                    <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
+                    <ArrowUpRightIcon className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>
                 </CardContent>
               </Card>
@@ -290,7 +290,7 @@ export default function HomePage() {
               href="/faq"
               className={cn(buttonVariants({ size: "lg" }), "self-start")}
             >
-              <NewspaperIcon data-icon="inline-start" />
+              <RssIcon data-icon="inline-start" />
               Read all FAQs
             </Link>
           </div>

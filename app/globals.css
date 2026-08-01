@@ -412,6 +412,8 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  /* Sit content closer to the sticky header — was reading as a large empty band. */
+  min-height: clamp(30rem, 78svh, 48rem);
   background-color: var(--ink);
   color: var(--ink-foreground);
 }

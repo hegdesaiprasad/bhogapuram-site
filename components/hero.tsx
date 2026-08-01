@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRightIcon, ChevronDownIcon, PlaneTakeoffIcon } from "lucide-react";
+import { ArrowUpRightIcon, ChevronDownIcon, RadioTowerIcon } from "lucide-react";
 
 import { Countdown } from "@/components/countdown";
 import { HeroVideo } from "@/components/hero-video";
@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
  */
 export function Hero() {
   return (
-    <section className="hero flex min-h-[clamp(34rem,88svh,54rem)] items-center">
+    <section className="hero flex items-center">
       <link
         rel="preload"
         as="image"
@@ -62,13 +62,13 @@ export function Hero() {
 
       <div className="hero__scrim" aria-hidden />
 
-      <div className="container-page relative w-full py-20 sm:py-24 lg:py-28">
-        <div className="flex max-w-2xl flex-col items-start gap-6">
+      <div className="container-page relative w-full pt-8 pb-16 sm:pt-10 sm:pb-20 lg:pt-12 lg:pb-24">
+        <div className="flex max-w-2xl flex-col items-start gap-5 sm:gap-6">
           <p
             className="hero__enter inline-flex items-center gap-2 rounded-full border border-gold/40 bg-ink/50 px-3.5 py-1.5 text-[0.7rem] font-semibold tracking-[0.18em] text-gold uppercase backdrop-blur-sm"
             style={{ "--reveal-delay": "0ms" } as React.CSSProperties}
           >
-            <PlaneTakeoffIcon className="size-3.5" aria-hidden />
+            <RadioTowerIcon className="size-3.5" aria-hidden />
             Now open · Inaugurated {airport.inaugurationDateLabel}
           </p>
 
@@ -103,7 +103,7 @@ export function Hero() {
               )}
             >
               Explore the airport guide
-              <ArrowRightIcon data-icon="inline-end" />
+              <ArrowUpRightIcon data-icon="inline-end" />
             </Link>
             <Link
               href="/real-estate"
