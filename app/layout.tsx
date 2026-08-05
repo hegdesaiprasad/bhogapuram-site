@@ -104,6 +104,9 @@ export default function RootLayout({
     <html
       lang="en-IN"
       className={`${sans.variable} ${heading.variable} ${mono.variable} h-full antialiased`}
+      // The motion bootstrap script may add `.motion` before hydration based on
+      // prefers-reduced-motion. That intentional class delta must not warn.
+      suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: motionBootstrapScript }} />
