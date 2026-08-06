@@ -19,9 +19,9 @@ const LAST_UPDATED = "31 July 2026";
 export const metadata: Metadata = buildMetadata({
   title: "Privacy Policy",
   description:
-    "How Bhogapuram.com handles your data: what the contact form and newsletter collect, how cookies and analytics are used, retention periods, your rights and how to make a data request.",
+    "How Bhogaapuram.com handles your data: what the contact form and newsletter collect, how cookies and analytics are used, retention periods, your rights and how to make a data request.",
   path: "/privacy",
-  keywords: ["Bhogapuram.com privacy policy", "data protection", "cookies", "analytics"],
+  keywords: ["Bhogaapuram.com privacy policy", "data protection", "cookies", "analytics"],
   noIndex: false,
 });
 
@@ -51,7 +51,7 @@ export default function PrivacyPage() {
       <PageHeader
         eyebrow="Legal"
         title="Privacy Policy"
-        description="Bhogapuram.com is an information site, not a shop and not a broker. This policy explains the small amount of data we do collect, why we collect it, how long we keep it and how to have it removed."
+        description="Bhogaapuram.com is an information site, not a shop and not a broker. This policy explains the small amount of data we do collect, why we collect it, how long we keep it and how to have it removed."
         crumbs={crumbs}
         badges={[`Last updated: ${LAST_UPDATED}`, "No accounts", "No data sold"]}
       />
@@ -82,9 +82,9 @@ export default function PrivacyPage() {
           </nav>
 
           <div className="flex max-w-3xl flex-col gap-8">
-            <QuickAnswer question="What does Bhogapuram.com do with my data?">
+            <QuickAnswer question="What does Bhogaapuram.com do with my data?">
               <p>
-                Bhogapuram.com collects only what you choose to send us: contact form enquiries,
+                Bhogaapuram.com collects only what you choose to send us: contact form enquiries,
                 your email address if you subscribe to updates, plus standard server logs and
                 privacy-respecting analytics. There are no user accounts, we never sell or rent your
                 details, and we do not pass enquiries to brokers or advertisers. You can ask us to
@@ -104,7 +104,7 @@ export default function PrivacyPage() {
                 <Link href="/airport">Alluri Sitarama Raju International Airport guide</Link>, the{" "}
                 <Link href="/real-estate">real-estate section</Link>, the{" "}
                 <Link href="/hotels">hotels and stays directory</Link> and the{" "}
-                <Link href="/blog">blog</Link>. Bhogapuram.com is an independent information site
+                <Link href="/blog">blog</Link>. Bhogaapuram.com is an independent information site
                 about Bhogapuram, Vizianagaram district, Andhra Pradesh and the surrounding North
                 Andhra region. It does not sell products, take payments, or hold customer accounts.
               </p>
@@ -177,7 +177,7 @@ export default function PrivacyPage() {
 
               <h2 id="cookies">Cookies and analytics</h2>
               <p>
-                Bhogapuram.com is a static, mostly read-only website, so it uses very few cookies.
+                Bhogaapuram.com is a static, mostly read-only website, so it uses very few cookies.
                 We do not use cookies to build advertising profiles, and there is no login to keep
                 you signed in.
               </p>
@@ -231,7 +231,7 @@ export default function PrivacyPage() {
                 </strong>{" "}
                 We do not verify the offers, prices, availability, approvals or claims made on
                 third-party sites, and we receive no information about what you do once you leave
-                Bhogapuram.com. This matters most for property: land and plot prices published here
+                Bhogaapuram.com. This matters most for property: land and plot prices published here
                 are market estimates rather than official rates, and you should verify approvals,
                 titles and prices independently before you pay anything. Our{" "}
                 <Link href="/blog/buying-plots-in-bhogapuram-legal-checklist">
@@ -311,7 +311,7 @@ export default function PrivacyPage() {
               <h2 id="security">How we protect information</h2>
               <p>
                 The site is served over HTTPS, and access to enquiry and subscriber data is limited
-                to the people who need it to reply to you. Because Bhogapuram.com holds no accounts,
+                to the people who need it to reply to you. Because Bhogaapuram.com holds no accounts,
                 no passwords and no payment data, the amount of information at risk is deliberately
                 small. No transmission over the internet is ever completely secure, though, so
                 please do not send anything through this site that you would not be comfortable
@@ -320,7 +320,7 @@ export default function PrivacyPage() {
 
               <h2 id="children">Children&apos;s privacy</h2>
               <p>
-                Bhogapuram.com is written for adults planning travel, property and business
+                Bhogaapuram.com is written for adults planning travel, property and business
                 decisions, and is not directed at children. We do not knowingly collect personal
                 data from anyone under the age of 18. If you believe a child has sent us personal
                 data through the contact form or the newsletter, write to {siteConfig.email} and we
@@ -364,7 +364,7 @@ export default function PrivacyPage() {
           url: absoluteUrl("/privacy"),
           name: "Privacy Policy",
           description:
-            "How Bhogapuram.com handles your data: what the contact form and newsletter collect, how cookies and analytics are used, retention periods, your rights and how to make a data request.",
+            "How Bhogaapuram.com handles your data: what the contact form and newsletter collect, how cookies and analytics are used, retention periods, your rights and how to make a data request.",
           inLanguage: "en-IN",
           isPartOf: { "@id": SITE_ID },
           publisher: { "@id": ORG_ID },

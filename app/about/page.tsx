@@ -31,9 +31,9 @@ import {
 import { keywordsFor, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: "About Bhogapuram.com — Who We Are & How We Work",
+  title: "About Bhogaapuram.com — Who We Are & How We Work",
   description:
-    "Bhogapuram.com is an independent portal covering Bhogapuram, ASR International Airport, real estate, hotels and travel across North Andhra. Our sources and editorial standards.",
+    "Bhogaapuram.com is an independent portal covering Bhogapuram, ASR International Airport, real estate, hotels and travel across North Andhra. Our sources and editorial standards.",
   path: "/about",
   keywords: keywordsFor("local", "airport"),
 });
@@ -140,7 +140,7 @@ export default function AboutPage() {
     <>
       <PageHeader
         eyebrow="About us"
-        title="About Bhogapuram.com"
+        title="About Bhogaapuram.com"
         description="An independent information portal covering Bhogapuram, Alluri Sitarama Raju International Airport, and the property, hotel and travel landscape across North Andhra."
         crumbs={crumbs}
         badges={["Independent", "Sourced & dated", "North Andhra focus"]}
@@ -148,9 +148,9 @@ export default function AboutPage() {
 
       <Section>
         <div className="container-page flex flex-col gap-12">
-          <QuickAnswer question="What is Bhogapuram.com?">
+          <QuickAnswer question="What is Bhogaapuram.com?">
             <p>
-              Bhogapuram.com is an independent information portal about Bhogapuram in Vizianagaram
+              Bhogaapuram.com is an independent information portal about Bhogapuram in Vizianagaram
               district, Andhra Pradesh, and Alluri Sitarama Raju International Airport (ASR
               International Airport, IATA: VTZ). It covers airport news and flight changes, land
               and property prices, hotels and stays, and tourist places across North Andhra —
@@ -264,7 +264,7 @@ export default function AboutPage() {
           </h2>
           <Alert className="mt-4">
             <ShieldCheckIcon />
-            <AlertTitle>No. Bhogapuram.com is independently owned and operated.</AlertTitle>
+            <AlertTitle>No. Bhogaapuram.com is independently owned and operated.</AlertTitle>
             <AlertDescription>
               <p>
                 This site is not affiliated with, endorsed by, or speaking for GMR Visakhapatnam
@@ -351,9 +351,9 @@ export default function AboutPage() {
           "@type": "AboutPage",
           "@id": `${absoluteUrl("/about")}#webpage`,
           url: absoluteUrl("/about"),
-          name: "About Bhogapuram.com — Who We Are & How We Work",
+          name: "About Bhogaapuram.com — Who We Are & How We Work",
           description:
-            "Bhogapuram.com is an independent portal covering Bhogapuram, ASR International Airport, real estate, hotels and travel across North Andhra. Our sources and editorial standards.",
+            "Bhogaapuram.com is an independent portal covering Bhogapuram, ASR International Airport, real estate, hotels and travel across North Andhra. Our sources and editorial standards.",
           inLanguage: "en-IN",
           isPartOf: { "@id": SITE_ID },
           about: { "@id": ORG_ID },

@@ -1,4 +1,4 @@
-# Bhogapuram.com
+# Bhogaapuram.com
 
 A fast, multi-page, SEO/AEO/GEO-optimised information portal for **Bhogapuram, Andhra Pradesh**
 and the **Alluri Sitarama Raju International Airport** (ASR International Airport, IATA: `VTZ`).
@@ -38,7 +38,7 @@ Everything below lives in **`lib/site.ts`** unless stated otherwise.
 |---|---|---|---|
 | 1 | `googleSiteVerification` | `lib/site.ts` | Paste the token from Search Console → *HTML tag* method. Currently a placeholder. |
 | 2 | `bingSiteVerification` | `lib/site.ts` | Same for Bing Webmaster Tools. Optional but cheap. |
-| 3 | `url` | `lib/site.ts` | Set to your canonical host — `https://www.bhogapuram.com` or `https://bhogapuram.com`. **Pick one and never change it.** Every canonical, sitemap entry and JSON-LD `@id` derives from this. |
+| 3 | `url` | `lib/site.ts` | Set to your canonical host — `https://www.bhogaapuram.com` or `https://bhogaapuram.com`. **Pick one and never change it.** Every canonical, sitemap entry and JSON-LD `@id` derives from this. |
 | 4 | `email`, `phone`, `socials` | `lib/site.ts` | Real contact details are an E-E-A-T signal and feed the `Organization` schema. |
 | 5 | Contact form endpoint | `components/contact-form.tsx` | The form is currently front-end only. Wire it to Resend, Formspree or an API route. |
 
@@ -52,7 +52,7 @@ the whole game. Follow this order.
 ### 1. Verify the property
 
 1. Go to [Google Search Console](https://search.google.com/search-console) → *Add property*.
-2. Choose **Domain** property (`bhogapuram.com`) if you can add a DNS TXT record — it covers
+2. Choose **Domain** property (`bhogaapuram.com`) if you can add a DNS TXT record — it covers
    every subdomain and both protocols in one go. Otherwise choose **URL prefix**.
 3. For the **HTML tag** method, copy the token out of the meta tag
    (`<meta name="google-site-verification" content="THIS_PART">`) and paste it into
@@ -64,7 +64,7 @@ the whole game. Follow this order.
 Search Console → *Sitemaps* → submit:
 
 ```
-https://www.bhogapuram.com/sitemap.xml
+https://www.bhogaapuram.com/sitemap.xml
 ```
 
 The sitemap is generated at build time from `app/sitemap.ts` and always includes every static
@@ -76,14 +76,14 @@ Search Console → *URL Inspection* → paste the URL → **Request indexing**. 
 in this order (Google rate-limits this, so spend the quota where it matters):
 
 ```
-https://www.bhogapuram.com/
-https://www.bhogapuram.com/airport
-https://www.bhogapuram.com/blog/bhogapuram-airport-inauguration-pm-modi
-https://www.bhogapuram.com/news
-https://www.bhogapuram.com/blog/bhogapuram-airport-flights-vtz-code-shift
-https://www.bhogapuram.com/real-estate
-https://www.bhogapuram.com/hotels
-https://www.bhogapuram.com/faq
+https://www.bhogaapuram.com/
+https://www.bhogaapuram.com/airport
+https://www.bhogaapuram.com/blog/bhogapuram-airport-inauguration-pm-modi
+https://www.bhogaapuram.com/news
+https://www.bhogaapuram.com/blog/bhogapuram-airport-flights-vtz-code-shift
+https://www.bhogaapuram.com/real-estate
+https://www.bhogaapuram.com/hotels
+https://www.bhogaapuram.com/faq
 ```
 
 ### 4. Same day, do these too
@@ -111,7 +111,7 @@ https://www.bhogapuram.com/faq
 ### Classic SEO
 - **Static prerendering** for every route — HTML arrives complete, no hydration needed to read it.
 - **Canonical URLs** on every page via `alternates.canonical`.
-- **Title templates** — `%s | Bhogapuram.com`, with hand-written titles under 60 characters.
+- **Title templates** — `%s | Bhogaapuram.com`, with hand-written titles under 60 characters.
 - **Meta descriptions** of 140–160 characters, written per page.
 - **Keyword clusters** in `lib/site.ts` (`airport`, `realEstate`, `stay`, `travel`, `local`),
   applied per route with `keywordsFor(...)`.
@@ -244,6 +244,6 @@ The site is a standard Next.js app and deploys to Vercel with no configuration:
 npx vercel --prod
 ```
 
-Point `bhogapuram.com` at the deployment, choose **one** canonical host (with or without
+Point `bhogaapuram.com` at the deployment, choose **one** canonical host (with or without
 `www`) and set the same value in `siteConfig.url`. Then work through the Search Console
 checklist above.

@@ -8,9 +8,9 @@ import { buildMetadata } from "@/lib/seo";
 import { mainNav } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Search Bhogapuram.com",
+  title: "Search Bhogaapuram.com",
   description:
-    "Search everything on Bhogapuram.com — the ASR International Airport, land and plot prices, hotels near the airport, and tourist places across North Andhra.",
+    "Search everything on Bhogaapuram.com — the ASR International Airport, land and plot prices, hotels near the airport, and tourist places across North Andhra.",
   path: "/search",
   noIndex: true,
 });
@@ -95,7 +95,7 @@ export default async function SearchPage({
     <>
       <PageHeader
         eyebrow="Search"
-        title="Find anything on Bhogapuram.com"
+        title="Find anything on Bhogaapuram.com"
         description="Airport facts, land prices, places to stay and things to see — all in one index."
         crumbs={[
           { name: "Home", href: "/" },

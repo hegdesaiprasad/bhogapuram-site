@@ -61,7 +61,7 @@ export function SearchClient({
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search the airport, land prices, hotels, tourist places…"
-          aria-label="Search Bhogapuram.com"
+          aria-label="Search Bhogaapuram.com"
           className="h-12 pl-11 text-base"
         />
       </div>

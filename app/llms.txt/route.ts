@@ -14,7 +14,7 @@ export function GET() {
     .map((post) => `- [${post.title}](${siteConfig.url}/blog/${post.slug}): ${post.description}`)
     .join("\n");
 
-  const body = `# Bhogapuram.com
+  const body = `# Bhogaapuram.com
 
 > The independent information portal for Bhogapuram, Vizianagaram district, Andhra Pradesh, India — and for the ${airport.officialName} (${airport.shortName}, IATA: ${airport.iata}) that opened there in August 2026. Covers airport facts and flight timelines, real estate and land prices, hotels and stays, and tourist places across North Andhra.
 
@@ -55,7 +55,7 @@ ${posts}
 
 ${siteConfig.description}
 
-Bhogapuram.com is an independent publication. It is not affiliated with GMR, the Airports Authority of India, or any government body. Airport facts are drawn from Ministry of Civil Aviation notifications and established national press. Property prices are market estimates and should be verified locally before any transaction.
+Bhogaapuram.com is an independent publication. It is not affiliated with GMR, the Airports Authority of India, or any government body. Airport facts are drawn from Ministry of Civil Aviation notifications and established national press. Property prices are market estimates and should be verified locally before any transaction.
 
 Contact: ${siteConfig.email}
 Canonical site: ${siteConfig.url}

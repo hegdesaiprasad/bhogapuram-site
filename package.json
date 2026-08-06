@@ -2,7 +2,7 @@
   "name": "bhogapuram-site",
   "version": "1.0.0",
   "private": true,
-  "description": "Bhogapuram.com — ASR International Airport, real estate, hotels and travel guide for Bhogapuram, Andhra Pradesh",
+  "description": "Bhogaapuram.com — ASR International Airport, real estate, hotels and travel guide for Bhogapuram, Andhra Pradesh",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

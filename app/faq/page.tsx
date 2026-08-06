@@ -305,7 +305,7 @@ const faqGroups: FaqGroup[] = [
       { label: "Tourist places in North Andhra", href: "/tourist-places" },
       { label: "Places to visit near the airport", href: "/blog/tourist-places-near-bhogapuram-airport" },
       { label: "Who was Alluri Sitarama Raju?", href: "/blog/who-was-alluri-sitarama-raju" },
-      { label: "About Bhogapuram.com", href: "/about" },
+      { label: "About Bhogaapuram.com", href: "/about" },
     ],
   },
 ];

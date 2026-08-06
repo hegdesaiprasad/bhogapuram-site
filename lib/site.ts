@@ -1,5 +1,5 @@
 /**
- * Central source of truth for Bhogapuram.com.
+ * Central source of truth for Bhogaapuram.com.
  * Every page, sitemap entry and structured-data block reads from here so that
  * facts, URLs and keyword targeting never drift between routes.
  */
@@ -9,21 +9,21 @@
  * apex and www domain without a code change; every canonical tag, sitemap entry,
  * OG URL and JSON-LD @id derives from it. Must include the scheme and no trailing slash.
  */
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bhogapuram.com").replace(
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bhogaapuram.com").replace(
   /\/+$/,
   "",
 );
 
 export const siteConfig = {
-  name: "Bhogapuram.com",
+  name: "Bhogaapuram.com",
   shortName: "Bhogapuram",
   url: SITE_URL,
   locale: "en_IN",
   tagline: "Bhogapuram & ASR International Airport — News, Real Estate, Hotels & Travel",
   description:
-    "Bhogapuram.com is the complete guide to Bhogapuram, Andhra Pradesh — Alluri Sitarama Raju (ASR) International Airport news, flight updates, real estate and land prices, hotels and stays near the airport, tourist places and investment opportunities.",
-  publisher: "Bhogapuram.com",
-  email: "hello@bhogapuram.com",
+    "Bhogaapuram.com is the complete guide to Bhogapuram, Andhra Pradesh — Alluri Sitarama Raju (ASR) International Airport news, flight updates, real estate and land prices, hotels and stays near the airport, tourist places and investment opportunities.",
+  publisher: "Bhogaapuram.com",
+  email: "hello@bhogaapuram.com",
   phone: "+91-00000-00000",
   twitter: "@bhogapuram",
   socials: {

@@ -473,11 +473,11 @@ export default function AirportPage() {
           faqSchema(faqs),
           {
             "@type": "WebPage",
-            "@id": "https://www.bhogapuram.com/airport#webpage",
+            "@id": "https://www.bhogaapuram.com/airport#webpage",
             name: "Bhogapuram Airport (ASR International Airport) — Complete Guide",
             description:
               "Complete guide to the Alluri Sitarama Raju International Airport at Bhogapuram, Andhra Pradesh.",
-            about: { "@id": "https://www.bhogapuram.com/airport#airport" },
+            about: { "@id": "https://www.bhogaapuram.com/airport#airport" },
             speakable: {
               "@type": "SpeakableSpecification",
               cssSelector: [".quick-answer", "h1"],

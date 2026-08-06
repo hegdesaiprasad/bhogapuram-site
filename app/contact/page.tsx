@@ -38,7 +38,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = buildMetadata({
   title: "Contact Us & List Your Property",
   description:
-    "Contact Bhogapuram.com to list a property or hotel near ASR International Airport, advertise to travellers and buyers, send a news tip, or suggest a correction.",
+    "Contact Bhogaapuram.com to list a property or hotel near ASR International Airport, advertise to travellers and buyers, send a news tip, or suggest a correction.",
   path: "/contact",
   keywords: keywordsFor("local", "stay", "realEstate"),
 });
@@ -97,7 +97,7 @@ export default function ContactPage() {
     <>
       <PageHeader
         eyebrow="Get in touch"
-        title="Contact Bhogapuram.com"
+        title="Contact Bhogaapuram.com"
         description="Ask a question, send a correction or a news tip, or enquire about listing your property, hotel or business alongside our Bhogapuram and ASR International Airport coverage."
         crumbs={crumbs}
         badges={["Listings", "Advertising", "News tips", "Corrections"]}
@@ -105,7 +105,7 @@ export default function ContactPage() {
 
       <Section>
         <div className="container-page flex flex-col gap-10">
-          <QuickAnswer question="How do I contact Bhogapuram.com?">
+          <QuickAnswer question="How do I contact Bhogaapuram.com?">
             <p>
               Write to <strong>{siteConfig.email}</strong> or use the form on this page. We cover
               Bhogapuram, Alluri Sitarama Raju International Airport and the wider North Andhra
@@ -197,7 +197,7 @@ export default function ContactPage() {
 
               <Card>
                 <CardHeader className="flex flex-col gap-1">
-                  <CardTitle className="text-base">Follow Bhogapuram.com</CardTitle>
+                  <CardTitle className="text-base">Follow Bhogaapuram.com</CardTitle>
                   <CardDescription>
                     Airport milestones, flight changes and land-price movements as they happen.
                   </CardDescription>
@@ -223,7 +223,7 @@ export default function ContactPage() {
                 <AlertTitle>Before you write about a property</AlertTitle>
                 <AlertDescription>
                   <p>
-                    Bhogapuram.com is not a broker and does not sell, value or hold property. We do
+                    Bhogaapuram.com is not a broker and does not sell, value or hold property. We do
                     not pass your details to agents. Prices published on the{" "}
                     <Link href="/real-estate">real-estate pages</Link> are market estimates, so
                     verify them independently and read our{" "}
@@ -244,7 +244,7 @@ export default function ContactPage() {
           <SectionHeading
             eyebrow="Listings & advertising"
             title="Can I list my property, hotel or business here?"
-            description="Yes. Bhogapuram.com reaches people at the exact moment they are planning a trip through Alluri Sitarama Raju International Airport or weighing a plot along the airport corridor. Here is what we take, and what we need from you."
+            description="Yes. Bhogaapuram.com reaches people at the exact moment they are planning a trip through Alluri Sitarama Raju International Airport or weighing a plot along the airport corridor. Here is what we take, and what we need from you."
           />
 
           <div className="grid gap-5 lg:grid-cols-3">
@@ -324,9 +324,9 @@ export default function ContactPage() {
             "@type": "ContactPage",
             "@id": `${absoluteUrl("/contact")}#webpage`,
             url: absoluteUrl("/contact"),
-            name: "Contact Bhogapuram.com — List Your Property, Hotel or Advertise",
+            name: "Contact Bhogaapuram.com — List Your Property, Hotel or Advertise",
             description:
-              "Contact Bhogapuram.com to list a property or hotel near ASR International Airport, advertise to travellers and buyers, send a news tip, or suggest a correction.",
+              "Contact Bhogaapuram.com to list a property or hotel near ASR International Airport, advertise to travellers and buyers, send a news tip, or suggest a correction.",
             inLanguage: "en-IN",
             isPartOf: { "@id": SITE_ID },
             about: { "@id": ORG_ID },

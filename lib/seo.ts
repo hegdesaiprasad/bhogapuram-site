@@ -17,7 +17,7 @@ type BuildMetadataOptions = {
   path: string;
   keywords?: string[];
   /**
-   * Skip the `%s | Bhogapuram.com` template. Used for article titles, which are
+   * Skip the `%s | Bhogaapuram.com` template. Used for article titles, which are
    * keyword-led and already sit at the ~55-character display limit on their own.
    */
   absoluteTitle?: boolean;

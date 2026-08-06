@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 import { allPosts, getPost } from "@/lib/blog";
 import { siteConfig } from "@/lib/site";
 
-export const alt = "Bhogapuram.com article";
+export const alt = "Bhogaapuram.com article";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -75,7 +75,7 @@ export default async function BlogOpengraphImage({
         <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 24, color: "#c3d2e8" }}>
           <div style={{ display: "flex", width: 44, height: 4, background: "#e0a83a" }} />
           <div style={{ display: "flex" }}>
-            {post ? `${post.readingMinutes} min read · bhogapuram.com` : "bhogapuram.com"}
+            {post ? `${post.readingMinutes} min read · bhogaapuram.com` : "bhogaapuram.com"}
           </div>
         </div>
       </div>

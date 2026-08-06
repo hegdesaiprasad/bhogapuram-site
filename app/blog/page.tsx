@@ -66,7 +66,7 @@ export default function BlogIndexPage() {
           breadcrumbSchema(crumbs),
           {
             "@type": "Blog",
-            "@id": "https://www.bhogapuram.com/blog#blog",
+            "@id": "https://www.bhogaapuram.com/blog#blog",
             name: "Bhogapuram Blog",
             description:
               "Guides and analysis on Bhogapuram, ASR International Airport, real estate, hotels and travel in North Andhra.",
