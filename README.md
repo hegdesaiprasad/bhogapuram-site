@@ -36,11 +36,12 @@ Everything below lives in **`lib/site.ts`** unless stated otherwise.
 
 | # | What | Where | Why |
 |---|---|---|---|
-| 1 | `googleSiteVerification` | `lib/site.ts` | Paste the token from Search Console → *HTML tag* method. Currently a placeholder. |
-| 2 | `bingSiteVerification` | `lib/site.ts` | Same for Bing Webmaster Tools. Optional but cheap. |
-| 3 | `url` | `lib/site.ts` | Set to your canonical host — `https://www.bhogaapuram.com` or `https://bhogaapuram.com`. **Pick one and never change it.** Every canonical, sitemap entry and JSON-LD `@id` derives from this. |
-| 4 | `email`, `phone`, `socials` | `lib/site.ts` | Real contact details are an E-E-A-T signal and feed the `Organization` schema. |
-| 5 | Contact form endpoint | `components/contact-form.tsx` | The form is currently front-end only. Wire it to Resend, Formspree or an API route. |
+| 1 | Google HTML verification file | `public/googleebc89b1f14d5119f.html` | Served at `/googleebc89b1f14d5119f.html` for Search Console → *HTML file* method. |
+| 2 | `googleSiteVerification` | `lib/site.ts` / `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Optional alternate: paste the token from Search Console → *HTML tag* method. |
+| 3 | `bingSiteVerification` | `lib/site.ts` / `NEXT_PUBLIC_BING_SITE_VERIFICATION` | Same for Bing Webmaster Tools. Optional but cheap. |
+| 4 | `url` | `lib/site.ts` | Set to your canonical host — `https://www.bhogaapuram.com` or `https://bhogaapuram.com`. **Pick one and never change it.** Every canonical, sitemap entry and JSON-LD `@id` derives from this. |
+| 5 | `email`, `phone`, `socials` | `lib/site.ts` | Real contact details are an E-E-A-T signal and feed the `Organization` schema. |
+| 6 | Contact form endpoint | `components/contact-form.tsx` | The form is currently front-end only. Wire it to Resend, Formspree or an API route. |
 
 ---
 
@@ -53,11 +54,20 @@ the whole game. Follow this order.
 
 1. Go to [Google Search Console](https://search.google.com/search-console) → *Add property*.
 2. Choose **Domain** property (`bhogaapuram.com`) if you can add a DNS TXT record — it covers
-   every subdomain and both protocols in one go. Otherwise choose **URL prefix**.
-3. For the **HTML tag** method, copy the token out of the meta tag
-   (`<meta name="google-site-verification" content="THIS_PART">`) and paste it into
-   `siteConfig.googleSiteVerification` in `lib/site.ts`. Redeploy, then click *Verify*.
-   The tag is emitted automatically by `app/layout.tsx`.
+   every subdomain and both protocols in one go. Otherwise choose **URL prefix**
+   (`https://www.bhogaapuram.com`).
+3. **HTML file method (already wired):** Search Console → *HTML file upload*. The file
+   `public/googleebc89b1f14d5119f.html` is served at:
+
+   ```
+   https://www.bhogaapuram.com/googleebc89b1f14d5119f.html
+   ```
+
+   Redeploy, confirm that URL returns the verification line, then click *Verify*.
+4. **HTML tag method (alternate):** copy the token out of the meta tag
+   (`<meta name="google-site-verification" content="THIS_PART">`) into the
+   `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` env var (or `siteConfig.googleSiteVerification`).
+   Redeploy, then click *Verify*. The tag is emitted by `app/layout.tsx` only when set.
 
 ### 2. Submit the sitemap
 
