@@ -33,13 +33,13 @@ export function SiteHeader() {
         data-site-header
         className="site-header sticky top-0 z-50 border-b border-transparent bg-background/70 backdrop-blur-md data-[scrolled]:border-border data-[scrolled]:bg-background/92 data-[scrolled]:shadow-sm"
       >
-        <div className="container-page flex h-[4.25rem] items-center justify-between gap-4 sm:h-[4.5rem]">
+        <div className="container-page flex h-[4.5rem] items-center justify-between gap-4 sm:h-[4.75rem]">
           <Link
             href="/"
             aria-label="Bhogaapuram.com home"
             className="group shrink-0 transition-transform hover:scale-[1.02]"
           >
-            <BrandWordmark priority />
+            <BrandWordmark variant="header" priority />
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">

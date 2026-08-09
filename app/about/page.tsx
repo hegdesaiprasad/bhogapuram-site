@@ -13,7 +13,6 @@ import {
   TrendingUpIcon,
 } from "lucide-react";
 
-import { BrandWordmark } from "@/components/brand-mark";
 import { CtaBand, QuickAnswer, Section, SectionHeading, StatGrid } from "@/components/content-blocks";
 import { Stagger } from "@/components/motion/reveal";
 import { JsonLd } from "@/components/json-ld";
@@ -149,14 +148,6 @@ export default function AboutPage() {
 
       <Section>
         <div className="container-page flex flex-col gap-12">
-          <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8">
-            <BrandWordmark variant="full" className="max-w-[18rem] sm:max-w-[20rem]" />
-            <p className="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              New runways. Bigger dreams. — the independent guide to Bhogapuram,
-              ASR International Airport, and the North Andhra coast around it.
-            </p>
-          </div>
-
           <QuickAnswer question="What is Bhogaapuram.com?">
             <p>
               Bhogaapuram.com is an independent information portal about Bhogapuram in Vizianagaram

@@ -11,72 +11,26 @@ import { cn } from "@/lib/utils";
  */
 export const BRAND_DISPLAY = "BhogAApuram";
 
-export const brandAssets = {
-  nav: "/brand/logo-nav.png",
-  full: "/brand/logo-full.png",
-  mark: "/brand/mark.png",
-} as const;
-
-type BrandMarkProps = {
-  className?: string;
-  size?: number;
-  priority?: boolean;
-  /** When true, hide from assistive tech (use beside a visible wordmark). */
-  decorative?: boolean;
-};
-
-/** Square “B” mark — favicon-style icon for tight spaces. */
-export function BrandMark({
-  className,
-  size = 36,
-  priority = false,
-  decorative = true,
-}: BrandMarkProps) {
-  return (
-    <Image
-      src={brandAssets.mark}
-      alt={decorative ? "" : "Bhogaapuram.com"}
-      width={size}
-      height={size}
-      priority={priority}
-      className={cn("size-9 rounded-lg shadow-sm", className)}
-      aria-hidden={decorative || undefined}
-    />
-  );
-}
+/** Single attached brand logo — used only in the site header and footer. */
+export const brandLogo = "/brand/logo.png";
 
 type BrandWordmarkProps = {
   className?: string;
-  /**
-   * `nav` — compact horizontal logo for the header.
-   * `full` — complete lockup with location + tagline (footer / about).
-   * `mark` — square mark only.
-   */
-  variant?: "nav" | "full" | "mark";
+  /** `header` is compact; `footer` is the larger lockup. */
+  variant?: "header" | "footer";
   priority?: boolean;
 };
 
-/** Primary brand logo used in the header, footer and mobile sheet. */
+/** Primary brand logo for the header, footer, and mobile sheet. */
 export function BrandWordmark({
   className,
-  variant = "nav",
+  variant = "header",
   priority = false,
 }: BrandWordmarkProps) {
-  if (variant === "mark") {
-    return (
-      <BrandMark
-        className={className}
-        priority={priority}
-        decorative={false}
-        size={64}
-      />
-    );
-  }
-
-  if (variant === "full") {
+  if (variant === "footer") {
     return (
       <Image
-        src={brandAssets.full}
+        src={brandLogo}
         alt="Bhogaapuram.com — Visakhapatnam, Andhra Pradesh. New runways. Bigger dreams."
         width={480}
         height={281}
@@ -92,13 +46,13 @@ export function BrandWordmark({
 
   return (
     <Image
-      src={brandAssets.nav}
+      src={brandLogo}
       alt="Bhogaapuram.com"
-      width={256}
-      height={67}
+      width={220}
+      height={128}
       priority={priority}
       className={cn(
-        "h-10 w-auto max-w-[min(100%,14rem)] object-contain object-left sm:h-[2.85rem] sm:max-w-[16rem]",
+        "h-11 w-auto max-w-[min(100%,9.5rem)] rounded-lg object-contain object-left sm:h-12 sm:max-w-[11rem]",
         className,
       )}
     />
