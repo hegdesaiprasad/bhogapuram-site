@@ -45,9 +45,9 @@ export function SiteFooter() {
     <footer className="mt-auto bg-ink text-ink-foreground">
       <div className="container-page py-14">
         <div className="grid gap-10 lg:grid-cols-[1.6fr_repeat(4,1fr)]">
-          <div className="flex flex-col gap-4">
-            <Link href="/" aria-label="Bhogaapuram.com home">
-              <BrandWordmark />
+          <div className="flex flex-col gap-5">
+            <Link href="/" aria-label="Bhogaapuram.com home" className="w-fit">
+              <BrandWordmark variant="full" />
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-ink-foreground/70">
               The independent guide to Bhogapuram, Andhra Pradesh — airport news,

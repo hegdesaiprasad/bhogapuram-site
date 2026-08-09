@@ -116,10 +116,11 @@ export function organizationSchema(): Json {
     url: siteConfig.url,
     logo: {
       "@type": "ImageObject",
-      url: absoluteUrl("/icon.svg"),
+      url: absoluteUrl("/brand/mark.png"),
       width: 512,
       height: 512,
     },
+    image: absoluteUrl("/brand/logo-full.png"),
     description: siteConfig.description,
     email: siteConfig.email,
     sameAs: Object.values(siteConfig.socials),

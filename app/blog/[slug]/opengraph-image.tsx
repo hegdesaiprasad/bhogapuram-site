@@ -13,7 +13,7 @@ export function generateStaticParams() {
 
 const TONE: Record<string, string> = {
   azure: "linear-gradient(135deg, #0b1526 0%, #16305c 55%, #1e4a86 100%)",
-  gold: "linear-gradient(135deg, #14100a 0%, #4a3612 55%, #8a6410 100%)",
+  gold: "linear-gradient(135deg, #1a0d05 0%, #7a3a08 55%, #ff7a00 100%)",
   sea: "linear-gradient(135deg, #06181c 0%, #0f3f4a 55%, #14647a 100%)",
   ink: "linear-gradient(135deg, #05090f 0%, #101c30 55%, #1b2f52 100%)",
 };
@@ -43,8 +43,8 @@ export default async function BlogOpengraphImage({
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", fontSize: 30, fontWeight: 700 }}>
-            <span>Bhogapuram</span>
-            <span style={{ color: "#e0a83a" }}>.com</span>
+            <span>Bhogaapuram</span>
+            <span style={{ color: "#ff7a00" }}>.com</span>
           </div>
           <div
             style={{
@@ -53,7 +53,7 @@ export default async function BlogOpengraphImage({
               borderRadius: 999,
               padding: "8px 20px",
               fontSize: 22,
-              color: "#e0a83a",
+              color: "#ff7a00",
             }}
           >
             {post?.category ?? "Guide"}
@@ -73,7 +73,7 @@ export default async function BlogOpengraphImage({
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 24, color: "#c3d2e8" }}>
-          <div style={{ display: "flex", width: 44, height: 4, background: "#e0a83a" }} />
+          <div style={{ display: "flex", width: 44, height: 4, background: "#ff7a00" }} />
           <div style={{ display: "flex" }}>
             {post ? `${post.readingMinutes} min read · bhogaapuram.com` : "bhogaapuram.com"}
           </div>

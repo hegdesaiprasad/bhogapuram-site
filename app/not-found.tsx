@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { CompassIcon } from "lucide-react";
 
+import { BrandWordmark } from "@/components/brand-mark";
 import { buttonVariants } from "@/components/ui/button";
 import { mainNav } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -15,9 +15,7 @@ export default function NotFound() {
   return (
     <div className="bg-aurora flex flex-1 items-center bg-ink text-ink-foreground">
       <div className="container-page flex flex-col items-center gap-6 py-24 text-center">
-        <div className="grid size-14 place-items-center rounded-2xl bg-gold/15 text-gold">
-          <CompassIcon className="size-7" />
-        </div>
+        <BrandWordmark variant="mark" className="size-16 rounded-2xl shadow-lg shadow-black/30" />
         <h1 className="text-4xl font-extrabold sm:text-5xl">This route doesn&apos;t exist</h1>
         <p className="max-w-md text-ink-foreground/70">
           The page you were looking for has moved or never existed. Try one of these

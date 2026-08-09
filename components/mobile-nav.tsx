@@ -34,7 +34,7 @@ export function MobileNav() {
       <SheetContent side="right" className="w-[86vw] max-w-sm">
         <SheetHeader className="border-b">
           <SheetTitle className="text-left">
-            <BrandWordmark />
+            <BrandWordmark className="h-9 sm:h-10" />
           </SheetTitle>
         </SheetHeader>
         <nav className="flex flex-col gap-1 p-4" aria-label="Mobile">

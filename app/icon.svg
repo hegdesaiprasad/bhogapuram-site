@@ -1,6 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" rx="9" fill="#1b3b6f"/>
-  <path d="M6 24.5c4.6-2.4 9.2-3.6 13.8-3.6 2.3 0 4.5.3 6.7.9" stroke="#e0a83a" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-  <path d="M9.5 20.2 16 6.5l3 8.4 6.4 2.1-15.9 3.2Z" fill="#ffffff"/>
-  <circle cx="24.2" cy="9.6" r="2.4" fill="#e0a83a"/>
+  <rect width="32" height="32" rx="8" fill="#0A1931"/>
+  <path d="M9 6.5h7.2c3.7 0 6.3 2.2 6.3 5.3 0 2.1-1.2 3.8-3.1 4.6 2.3.8 3.8 2.7 3.8 5.2 0 3.4-2.8 5.9-7.1 5.9H9V6.5Z" fill="#0A1931"/>
+  <defs>
+    <linearGradient id="sky" x1="10" y1="7" x2="22" y2="16" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6EC8FF"/>
+      <stop offset="1" stop-color="#BFE6FF"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="10" y1="17" x2="22" y2="26" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB347"/>
+      <stop offset="1" stop-color="#FF7A00"/>
+    </linearGradient>
+  </defs>
+  <path d="M10.2 7.6h5.6c2.9 0 4.9 1.6 4.9 4.1 0 2.4-1.9 4-4.9 4H10.2V7.6Z" fill="url(#sky)"/>
+  <path d="M10.2 17.2h5.8c3.2 0 5.3 1.8 5.3 4.5 0 2.8-2.2 4.7-5.5 4.7h-5.6V17.2Z" fill="url(#sun)"/>
+  <path d="M12.2 14.2 16.4 9.8l1.1 2.6 2.5.7-7.8 1.1Z" fill="#ffffff"/>
+  <circle cx="24.6" cy="24.2" r="2.4" fill="#FF7A00"/>
+  <path d="M24.6 22.7v2.4l-.9 1.3h1.8l-.9-1.3v-2.4Z" fill="#0A1931"/>
 </svg>
