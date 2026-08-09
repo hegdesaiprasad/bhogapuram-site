@@ -19,7 +19,7 @@ export const siteConfig = {
   shortName: "Bhogapuram",
   url: SITE_URL,
   locale: "en_IN",
-  tagline: "Bhogapuram & ASR International Airport — News, Real Estate, Hotels & Travel",
+  tagline: "New Runways. Bigger Dreams. — Airport, Real Estate, Hotels & Travel",
   description:
     "Bhogaapuram.com is the complete guide to Bhogapuram, Andhra Pradesh — Alluri Sitarama Raju (ASR) International Airport news, flight updates, real estate and land prices, hotels and stays near the airport, tourist places and investment opportunities.",
   publisher: "Bhogaapuram.com",

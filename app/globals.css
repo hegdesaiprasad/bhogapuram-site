@@ -68,8 +68,8 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.19 0.025 255);
 
-  /* Deep midnight azure */
-  --primary: oklch(0.36 0.105 250);
+  /* Deep midnight navy — matches logo wordmark */
+  --primary: oklch(0.32 0.11 255);
   --primary-foreground: oklch(0.99 0.005 250);
 
   --secondary: oklch(0.962 0.012 250);
@@ -88,11 +88,11 @@
   --input: oklch(0.912 0.012 250);
   --ring: oklch(0.55 0.1 250);
 
-  /* Brand: ink (near-black navy), gold (runway amber), sea (coastal teal) */
-  --ink: oklch(0.19 0.045 258);
+  /* Brand: ink (near-black navy), gold (logo orange), sea (coastal teal) */
+  --ink: oklch(0.18 0.05 258);
   --ink-foreground: oklch(0.97 0.01 250);
-  --gold: oklch(0.775 0.145 76);
-  --gold-foreground: oklch(0.26 0.06 66);
+  --gold: oklch(0.72 0.19 52);
+  --gold-foreground: oklch(0.22 0.05 50);
   --sea: oklch(0.63 0.105 195);
   --sea-foreground: oklch(0.99 0.005 195);
 
@@ -141,8 +141,8 @@
 
   --ink: oklch(0.145 0.03 258);
   --ink-foreground: oklch(0.965 0.008 250);
-  --gold: oklch(0.8 0.14 78);
-  --gold-foreground: oklch(0.2 0.05 66);
+  --gold: oklch(0.78 0.18 52);
+  --gold-foreground: oklch(0.18 0.05 50);
   --sea: oklch(0.7 0.1 195);
   --sea-foreground: oklch(0.16 0.03 200);
 
