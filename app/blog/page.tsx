@@ -7,6 +7,10 @@ import { PageHeader } from "@/components/page-header";
 import { PostCard } from "@/components/post-card";
 import { Separator } from "@/components/ui/separator";
 import { allCategories } from "@/lib/blog";
+import { getDictionary } from "@/lib/i18n/dictionary";
+import { getLocale } from "@/lib/i18n/get-locale";
+import { localizePosts } from "@/lib/i18n/localize-post";
+import { translateCategory } from "@/lib/i18n/nav";
 import { getMergedPosts } from "@/lib/posts";
 import { breadcrumbSchema, buildMetadata, graph, itemListSchema } from "@/lib/seo";
 import { keywordsFor } from "@/lib/site";
@@ -22,21 +26,23 @@ export const metadata: Metadata = buildMetadata({
 export const dynamic = "force-dynamic";
 
 export default async function BlogIndexPage() {
-  const posts = await getMergedPosts();
+  const locale = await getLocale();
+  const dict = await getDictionary(locale);
+  const posts = localizePosts(await getMergedPosts(), locale);
   const [lead, ...rest] = posts;
   const crumbs = [
-    { name: "Home", href: "/" },
-    { name: "Blog", href: "/blog" },
+    { name: dict.common.home, href: "/" },
+    { name: dict.common.blog, href: "/blog" },
   ];
 
   return (
     <>
       <PageHeader
-        eyebrow="Guides & analysis"
-        title="The Bhogapuram Blog"
-        description="Everything worth knowing about Bhogapuram and the Alluri Sitarama Raju International Airport — researched, fact-checked and written for travellers, home buyers and investors."
+        eyebrow={dict.blogIndex.eyebrow}
+        title={dict.blogIndex.title}
+        description={dict.blogIndex.description}
         crumbs={crumbs}
-        badges={allCategories}
+        badges={allCategories.map((c) => translateCategory(dict, c))}
       />
 
       <Section>
@@ -56,10 +62,10 @@ export default async function BlogIndexPage() {
 
           <div className="mt-16">
             <CtaBand
-              title="Never miss a Bhogapuram update"
-              description="Airport milestones, new flight routes, land price movements and hotel openings — delivered as they happen."
-              primary={{ label: "Contact us", href: "/contact" }}
-              secondary={{ label: "Read the airport guide", href: "/airport" }}
+              title={dict.blogIndex.ctaTitle}
+              description={dict.blogIndex.ctaDesc}
+              primary={{ label: dict.blogIndex.contactUs, href: "/contact" }}
+              secondary={{ label: dict.blogIndex.readAirport, href: "/airport" }}
             />
           </div>
         </div>
@@ -71,12 +77,11 @@ export default async function BlogIndexPage() {
           {
             "@type": "Blog",
             "@id": "https://www.bhogaapuram.com/blog#blog",
-            name: "Bhogapuram Blog",
-            description:
-              "Guides and analysis on Bhogapuram, ASR International Airport, real estate, hotels and travel in North Andhra.",
+            name: dict.blogIndex.title,
+            description: dict.blogIndex.description,
           },
           itemListSchema(
-            "Bhogapuram guides",
+            dict.blogIndex.title,
             posts.map((post) => ({
               name: post.title,
               url: `/blog/${post.slug}`,

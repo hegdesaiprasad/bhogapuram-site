@@ -2,10 +2,12 @@
 
 import { useEffect, useState } from "react";
 
-const MILESTONES = [
-  { at: Date.UTC(2026, 7, 1, 5, 15), label: "until PM Modi inaugurates the airport" },
-  { at: Date.UTC(2026, 7, 17, 0, 0), label: "until the first commercial flight" },
-] as const;
+import { useI18n } from "@/lib/i18n/context";
+
+const MILESTONE_AT = {
+  inauguration: Date.UTC(2026, 7, 1, 5, 15),
+  firstFlight: Date.UTC(2026, 7, 17, 0, 0),
+} as const;
 
 type Remaining = { days: number; hours: number; minutes: number; seconds: number };
 
@@ -19,17 +21,18 @@ function remainingFrom(target: number, now: number): Remaining {
   };
 }
 
-/**
- * Live countdown to the next airport milestone. Renders nothing on the server
- * so the static shell stays cacheable and hydration never mismatches.
- */
 export function Countdown() {
+  const { dictionary } = useI18n();
   const [state, setState] = useState<{ label: string; time: Remaining } | null>(null);
 
   useEffect(() => {
     const tick = () => {
       const now = Date.now();
-      const next = MILESTONES.find((milestone) => milestone.at > now);
+      const milestones = [
+        { at: MILESTONE_AT.inauguration, label: dictionary.countdown.untilInauguration },
+        { at: MILESTONE_AT.firstFlight, label: dictionary.countdown.untilFirstFlight },
+      ];
+      const next = milestones.find((milestone) => milestone.at > now);
       if (!next) {
         setState(null);
         return;
@@ -40,15 +43,15 @@ export function Countdown() {
     tick();
     const timer = setInterval(tick, 1000);
     return () => clearInterval(timer);
-  }, []);
+  }, [dictionary]);
 
   if (!state) return null;
 
   const units: { value: number; label: string }[] = [
-    { value: state.time.days, label: "days" },
-    { value: state.time.hours, label: "hrs" },
-    { value: state.time.minutes, label: "min" },
-    { value: state.time.seconds, label: "sec" },
+    { value: state.time.days, label: dictionary.countdown.days },
+    { value: state.time.hours, label: dictionary.countdown.hrs },
+    { value: state.time.minutes, label: dictionary.countdown.min },
+    { value: state.time.seconds, label: dictionary.countdown.sec },
   ];
 
   return (

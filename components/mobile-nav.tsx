@@ -6,6 +6,7 @@ import { useState } from "react";
 import { MenuIcon } from "lucide-react";
 
 import { BrandWordmark } from "@/components/brand-mark";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -14,19 +15,27 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { mainNav } from "@/lib/site";
+import { useI18n } from "@/lib/i18n/context";
+import { getMainNav } from "@/lib/i18n/nav";
 import { cn } from "@/lib/utils";
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const close = () => setOpen(false);
+  const { locale, dictionary } = useI18n();
+  const nav = getMainNav(dictionary);
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
         render={
-          <Button variant="ghost" size="icon-lg" aria-label="Open menu" className="lg:hidden">
+          <Button
+            variant="ghost"
+            size="icon-lg"
+            aria-label={dictionary.header.openMenu}
+            className="lg:hidden"
+          >
             <MenuIcon />
           </Button>
         }
@@ -37,32 +46,33 @@ export function MobileNav() {
             <BrandWordmark className="h-10 max-w-[9rem] sm:h-11" />
           </SheetTitle>
         </SheetHeader>
-        <nav className="flex flex-col gap-1 p-4" aria-label="Mobile">
+        <nav className="flex flex-col gap-1 p-4" aria-label={dictionary.common.mobileNav}>
+          <div className="mb-3 px-1">
+            <LanguageSwitcher locale={locale} />
+          </div>
           <Link
             href="/"
             onClick={close}
             className={cn(
               "rounded-lg px-3 py-2.5 text-base font-medium transition-colors hover:bg-muted",
-              pathname === "/" && "bg-muted text-primary"
+              pathname === "/" && "bg-muted text-primary",
             )}
           >
-            Home
+            {dictionary.common.home}
           </Link>
-          {mainNav.map((item) => (
+          {nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               onClick={close}
               className={cn(
                 "rounded-lg px-3 py-2.5 transition-colors hover:bg-muted",
-                pathname.startsWith(item.href) && "bg-muted text-primary"
+                pathname.startsWith(item.href) && "bg-muted text-primary",
               )}
             >
               <span className="block text-base font-medium">{item.title}</span>
               {item.description ? (
-                <span className="block text-xs text-muted-foreground">
-                  {item.description}
-                </span>
+                <span className="block text-xs text-muted-foreground">{item.description}</span>
               ) : null}
             </Link>
           ))}
@@ -71,7 +81,7 @@ export function MobileNav() {
             onClick={close}
             className="mt-3 rounded-lg bg-primary px-3 py-2.5 text-center text-base font-semibold text-primary-foreground"
           >
-            List Your Property or Business
+            {dictionary.header.listPropertyLong}
           </Link>
         </nav>
       </SheetContent>

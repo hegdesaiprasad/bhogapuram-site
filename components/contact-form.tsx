@@ -20,24 +20,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-
-/**
- * The site is statically generated and has no server-side mail handler, so this
- * form validates in the browser and confirms locally. To make it deliver, post
- * `formData` in `handleSubmit` to a route handler or a form service and only
- * move to the "sent" state once that request resolves.
- */
-
-const enquiryTypes = [
-  { value: "property", label: "Property listing" },
-  { value: "hotel", label: "Hotel / homestay listing" },
-  { value: "advertising", label: "Advertising" },
-  { value: "news-tip", label: "News tip" },
-  { value: "general", label: "General enquiry" },
-] as const;
+import { useI18n } from "@/lib/i18n/context";
 
 export function ContactForm() {
   const uid = useId();
+  const { dictionary } = useI18n();
+  const t = dictionary.contactForm;
+  const enquiryTypes = t.enquiryTypes;
   const [enquiryType, setEnquiryType] = useState("");
   const [sentTo, setSentTo] = useState<{ name: string; email: string } | null>(null);
 
@@ -57,8 +46,8 @@ export function ContactForm() {
     const email = String(formData.get("email") ?? "").trim();
 
     if (!enquiryType) {
-      toast.error("Choose an enquiry type", {
-        description: "It tells us who should pick up your message.",
+      toast.error(t.chooseType, {
+        description: t.chooseTypeDesc,
       });
       return;
     }
@@ -66,12 +55,14 @@ export function ContactForm() {
     setSentTo({ name, email });
     setEnquiryType("");
 
-    toast.success("Message sent", {
-      description: "We reply to most enquiries within two working days.",
+    toast.success(t.sentTitle, {
+      description: t.sentToast,
     });
   }
 
   if (sentTo) {
+    const first = sentTo.name ? `, ${sentTo.name.split(" ")[0]}` : "";
+    const emailBit = sentTo.email ? `, ${sentTo.email}` : "";
     return (
       <div
         role="status"
@@ -83,18 +74,14 @@ export function ContactForm() {
         </span>
         <div className="flex flex-col gap-2">
           <h3 className="font-heading text-lg font-bold">
-            Thank you{sentTo.name ? `, ${sentTo.name.split(" ")[0]}` : ""} — your message is with us.
+            {t.thankYou.replace("{name}", first)}
           </h3>
           <p className="leading-relaxed text-foreground/85">
-            We read every enquiry and reply to most within two working days
-            {sentTo.email ? `, to ${sentTo.email}` : ""}. Listing and advertising enquiries take a
-            little longer because we check the property or business first. If your message is time
-            sensitive — a flight change or a news tip about the airport — say so in the first line
-            and we will move it up the queue.
+            {t.thankYouBody.replace("{email}", emailBit)}
           </p>
         </div>
         <Button type="button" variant="outline" onClick={() => setSentTo(null)}>
-          Send another message
+          {t.sendAnother}
         </Button>
       </div>
     );
@@ -105,12 +92,12 @@ export function ContactForm() {
       <FieldGroup>
         <div className="grid gap-5 sm:grid-cols-2">
           <Field>
-            <FieldLabel htmlFor={nameId}>Your name</FieldLabel>
+            <FieldLabel htmlFor={nameId}>{t.yourName}</FieldLabel>
             <Input id={nameId} name="name" autoComplete="name" required placeholder="Ramesh Kumar" />
           </Field>
 
           <Field>
-            <FieldLabel htmlFor={emailId}>Email address</FieldLabel>
+            <FieldLabel htmlFor={emailId}>{t.email}</FieldLabel>
             <Input
               id={emailId}
               name="email"
@@ -122,7 +109,7 @@ export function ContactForm() {
           </Field>
 
           <Field>
-            <FieldLabel htmlFor={phoneId}>Phone number</FieldLabel>
+            <FieldLabel htmlFor={phoneId}>{t.phone}</FieldLabel>
             <Input
               id={phoneId}
               name="phone"
@@ -131,27 +118,27 @@ export function ContactForm() {
               inputMode="tel"
               placeholder="+91 98480 00000"
             />
-            <FieldDescription>Optional. Useful for listing and site-visit enquiries.</FieldDescription>
+            <FieldDescription>{t.phoneHint}</FieldDescription>
           </Field>
 
           <Field>
-            <FieldLabel htmlFor={cityId}>City</FieldLabel>
+            <FieldLabel htmlFor={cityId}>{t.city}</FieldLabel>
             <Input
               id={cityId}
               name="city"
               autoComplete="address-level2"
               placeholder="Visakhapatnam"
             />
-            <FieldDescription>Where you are writing from, so we can answer locally.</FieldDescription>
+            <FieldDescription>{t.cityHint}</FieldDescription>
           </Field>
         </div>
 
         <Field>
           <FieldLabel htmlFor={typeId} id={typeLabelId}>
-            Enquiry type
+            {t.enquiryType}
           </FieldLabel>
           <Select
-            items={enquiryTypes}
+            items={[...enquiryTypes]}
             name="enquiryType"
             value={enquiryType}
             onValueChange={(value) => setEnquiryType(typeof value === "string" ? value : "")}
@@ -161,7 +148,7 @@ export function ContactForm() {
               aria-labelledby={`${typeLabelId} ${typeId}`}
               className="w-full"
             >
-              <SelectValue placeholder="Choose the closest match" />
+              <SelectValue placeholder={t.chooseMatch} />
             </SelectTrigger>
             <SelectContent>
               {enquiryTypes.map((type) => (
@@ -171,35 +158,29 @@ export function ContactForm() {
               ))}
             </SelectContent>
           </Select>
-          <FieldDescription>
-            Property and hotel listings go to the editorial desk; advertising goes to partnerships.
-          </FieldDescription>
+          <FieldDescription>{t.typeHint}</FieldDescription>
         </Field>
 
         <Field>
-          <FieldLabel htmlFor={messageId}>Message</FieldLabel>
+          <FieldLabel htmlFor={messageId}>{t.message}</FieldLabel>
           <Textarea
             id={messageId}
             name="message"
             required
             rows={6}
             className="min-h-32"
-            placeholder="Tell us what you need. For a property or hotel listing, include the locality, the approval status and a link to photos if you have one."
+            placeholder={t.messagePlaceholder}
           />
-          <FieldDescription>
-            Please do not send documents, payment details or identity proofs through this form.
-          </FieldDescription>
+          <FieldDescription>{t.messageHint}</FieldDescription>
         </Field>
       </FieldGroup>
 
       <div className="flex flex-wrap items-center gap-4">
         <Button type="submit" size="lg">
           <SendIcon data-icon="inline-start" />
-          Send message
+          {t.send}
         </Button>
-        <p className="text-sm text-muted-foreground">
-          We reply to most enquiries within two working days.
-        </p>
+        <p className="text-sm text-muted-foreground">{t.replyNote}</p>
       </div>
     </form>
   );

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, JetBrains_Mono, Noto_Sans_Telugu, Plus_Jakarta_Sans } from "next/font/google";
 
 import { JsonLd } from "@/components/json-ld";
 import {
@@ -9,6 +9,10 @@ import {
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Toaster } from "@/components/ui/sonner";
+import { LocaleProvider } from "@/lib/i18n/context";
+import { htmlLang } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionary";
+import { getLocale } from "@/lib/i18n/get-locale";
 import {
   airportSchema,
   graph,
@@ -20,15 +24,22 @@ import { allKeywords, siteConfig } from "@/lib/site";
 import "./globals.css";
 
 const sans = Inter({
-  variable: "--font-sans",
+  variable: "--font-sans-latin",
   subsets: ["latin"],
   display: "swap",
 });
 
 const heading = Plus_Jakarta_Sans({
-  variable: "--font-heading",
+  variable: "--font-heading-latin",
   subsets: ["latin"],
   weight: ["600", "700", "800"],
+  display: "swap",
+});
+
+const telugu = Noto_Sans_Telugu({
+  variable: "--font-telugu",
+  subsets: ["telugu"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -97,13 +108,17 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const locale = await getLocale();
+  const dictionary = await getDictionary(locale);
+  const lang = htmlLang(locale);
+
   return (
     <html
-      lang="en-IN"
-      className={`${sans.variable} ${heading.variable} ${mono.variable} h-full antialiased`}
+      lang={lang}
+      className={`${sans.variable} ${heading.variable} ${telugu.variable} ${mono.variable} h-full antialiased`}
       // The motion bootstrap script may add `.motion` before hydration based on
       // prefers-reduced-motion. That intentional class delta must not warn.
       suppressHydrationWarning
@@ -112,20 +127,28 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: motionBootstrapScript }} />
       </head>
       <body className="flex min-h-full flex-col">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-100 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
-        >
-          Skip to content
-        </a>
-        <SiteHeader />
-        <main id="main" className="flex flex-1 flex-col">
-          {children}
-        </main>
-        <SiteFooter />
-        <MotionProvider />
-        <Toaster />
-        <JsonLd data={graph(organizationSchema(), websiteSchema(), airportSchema())} />
+        <LocaleProvider locale={locale} dictionary={dictionary}>
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-100 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+          >
+            {dictionary.skipToContent}
+          </a>
+          <SiteHeader />
+          <main id="main" className="flex flex-1 flex-col">
+            {children}
+          </main>
+          <SiteFooter />
+          <MotionProvider />
+          <Toaster />
+          <JsonLd
+            data={graph(
+              organizationSchema(),
+              { ...websiteSchema(), inLanguage: lang },
+              airportSchema(),
+            )}
+          />
+        </LocaleProvider>
       </body>
     </html>
   );

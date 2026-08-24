@@ -55,4 +55,6 @@ export type PostMeta = {
 
 export type Post = PostMeta & {
   Body: ComponentType;
+  /** Optional Telugu article body. Falls back to `Body` when missing. */
+  BodyTe?: ComponentType;
 };

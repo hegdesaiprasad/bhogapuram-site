@@ -28,6 +28,10 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { getFeaturedPosts } from "@/lib/blog";
+import { getDictionary } from "@/lib/i18n/dictionary";
+import { getLocale } from "@/lib/i18n/get-locale";
+import { localizePosts } from "@/lib/i18n/localize-post";
+import { pickCopy } from "@/lib/i18n/pick";
 import {
   AIRPORT_ID,
   ORG_ID,
@@ -39,9 +43,6 @@ import {
   graph,
   itemListSchema,
 } from "@/lib/seo";
-import { getDictionary } from "@/lib/i18n/dictionary";
-import { getLocale } from "@/lib/i18n/get-locale";
-import { pickCopy } from "@/lib/i18n/pick";
 import { airport, keywordsFor } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
@@ -647,7 +648,7 @@ export default async function NewsPage() {
   const locale = await getLocale();
   const dict = await getDictionary(locale);
   const copy = pickCopy(locale, enCopy, teCopy);
-  const posts = getFeaturedPosts(6);
+  const posts = localizePosts(getFeaturedPosts(6), locale);
   const crumbs = [
     { name: dict.common.home, href: "/" },
     { name: copy.crumb, href: "/news" },

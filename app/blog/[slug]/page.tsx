@@ -11,6 +11,10 @@ import { PostCard } from "@/components/post-card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { allPosts, formatPostDate, getRelatedPosts } from "@/lib/blog";
+import { getDictionary } from "@/lib/i18n/dictionary";
+import { getLocale } from "@/lib/i18n/get-locale";
+import { localizePost, localizePosts } from "@/lib/i18n/localize-post";
+import { translateCategory } from "@/lib/i18n/nav";
 import { cmsToPost, getMergedPosts, resolvePost } from "@/lib/posts";
 import {
   absoluteUrl,
@@ -54,24 +58,28 @@ export default async function BlogPostPage({ params }: Params) {
   const resolved = await resolvePost(slug);
   if (!resolved) notFound();
 
-  const post = resolved.kind === "cms" ? cmsToPost(resolved.post) : resolved.post;
-  const related =
+  const locale = await getLocale();
+  const dict = await getDictionary(locale);
+  const raw = resolved.kind === "cms" ? cmsToPost(resolved.post) : resolved.post;
+  const post = localizePost(raw, locale);
+  const relatedRaw =
     resolved.kind === "static"
       ? getRelatedPosts(resolved.post)
       : (await getMergedPosts())
           .filter((p) => p.slug !== post.slug && p.category === post.category)
           .slice(0, 3);
+  const related = localizePosts(relatedRaw, locale);
 
   const crumbs = [
-    { name: "Home", href: "/" },
-    { name: "Blog", href: "/blog" },
+    { name: dict.common.home, href: "/" },
+    { name: dict.common.blog, href: "/blog" },
     { name: post.title, href: `/blog/${post.slug}` },
   ];
 
   return (
     <>
       <PageHeader
-        eyebrow={post.category}
+        eyebrow={translateCategory(dict, post.category)}
         title={post.title}
         crumbs={crumbs}
         description={post.description}
@@ -79,11 +87,11 @@ export default async function BlogPostPage({ params }: Params) {
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-foreground/70">
           <span className="inline-flex items-center gap-1.5">
             <CalendarDaysIcon className="size-4" />
-            <time dateTime={post.datePublished}>{formatPostDate(post.datePublished)}</time>
+            <time dateTime={post.datePublished}>{formatPostDate(post.datePublished, locale)}</time>
           </span>
           <span className="inline-flex items-center gap-1.5">
             <ClockIcon className="size-4" />
-            {post.readingMinutes} min read
+            {post.readingMinutes} {dict.common.minRead}
           </span>
           <span className="inline-flex flex-wrap items-center gap-1.5">
             <TagIcon className="size-4" />
@@ -95,12 +103,12 @@ export default async function BlogPostPage({ params }: Params) {
       <article className="container-page py-12 sm:py-16">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_260px]">
           <div className="min-w-0">
-            <QuickAnswer className="mb-8">
+            <QuickAnswer className="mb-8" label={dict.common.inShort}>
               <p>{post.quickAnswer}</p>
             </QuickAnswer>
 
             {post.keyTakeaways?.length ? (
-              <KeyTakeaways items={post.keyTakeaways} />
+              <KeyTakeaways items={post.keyTakeaways} title={dict.common.keyTakeaways} />
             ) : null}
 
             <div className="mt-10">
@@ -116,7 +124,7 @@ export default async function BlogPostPage({ params }: Params) {
             {post.sources?.length ? (
               <section aria-labelledby="sources" className="mt-12 rounded-2xl border bg-muted/40 p-5 sm:p-6">
                 <h2 id="sources" className="mb-3 font-heading text-base font-bold">
-                  Sources &amp; further reading
+                  {dict.common.sources}
                 </h2>
                 <ul className="flex flex-col gap-2">
                   {post.sources.map((source) => (
@@ -143,7 +151,10 @@ export default async function BlogPostPage({ params }: Params) {
               <FaqSection
                 items={post.faqs}
                 className="mt-14"
-                description={`Common questions about ${post.tags[0] ?? "Bhogapuram"}, answered concisely.`}
+                description={dict.blogPost.faqDesc.replace(
+                  "{topic}",
+                  post.tags[0] ?? "Bhogapuram",
+                )}
               />
             ) : null}
           </div>
@@ -156,7 +167,7 @@ export default async function BlogPostPage({ params }: Params) {
                     id="toc"
                     className="text-xs font-bold tracking-[0.14em] text-muted-foreground uppercase"
                   >
-                    On this page
+                    {dict.common.onThisPage}
                   </h2>
                   <ul className="flex flex-col gap-2 border-l">
                     {post.toc.map((entry) => (
@@ -175,7 +186,7 @@ export default async function BlogPostPage({ params }: Params) {
 
               <div className="flex flex-col gap-3">
                 <h2 className="text-xs font-bold tracking-[0.14em] text-muted-foreground uppercase">
-                  Topics
+                  {dict.common.topics}
                 </h2>
                 <div className="flex flex-wrap gap-1.5">
                   {post.tags.map((tag) => (
@@ -194,7 +205,7 @@ export default async function BlogPostPage({ params }: Params) {
         {related.length ? (
           <section aria-labelledby="related">
             <h2 id="related" className="mb-8 text-2xl font-bold sm:text-3xl">
-              Keep reading
+              {dict.common.keepReading}
             </h2>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((item) => (
@@ -206,10 +217,10 @@ export default async function BlogPostPage({ params }: Params) {
 
         <div className="mt-16">
           <CtaBand
-            title="Planning a move, a trip or an investment in Bhogapuram?"
-            description="Tell us what you need — property, a place to stay, or airport travel help — and we'll point you to the right local contacts."
-            primary={{ label: "Get in touch", href: "/contact" }}
-            secondary={{ label: "Browse all guides", href: "/blog" }}
+            title={dict.blogPost.ctaTitle}
+            description={dict.blogPost.ctaDesc}
+            primary={{ label: dict.blogPost.getInTouch, href: "/contact" }}
+            secondary={{ label: dict.blogPost.browseGuides, href: "/blog" }}
           />
         </div>
       </article>

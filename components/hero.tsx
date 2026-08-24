@@ -5,14 +5,15 @@ import { Countdown } from "@/components/countdown";
 import { HeroVideo } from "@/components/hero-video";
 import { WordReveal } from "@/components/motion/reveal";
 import { buttonVariants } from "@/components/ui/button";
+import { getDictionary } from "@/lib/i18n/dictionary";
+import { getLocale } from "@/lib/i18n/get-locale";
 import { airport } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-/**
- * Full-bleed cinematic hero with optimised background video.
- * LCP is the poster; stats sit bottom-right on desktop like a SaaS product shell.
- */
-export function Hero() {
+export async function Hero() {
+  const dict = await getDictionary();
+  const h = dict.hero;
+
   return (
     <section className="hero flex items-center">
       <link
@@ -46,7 +47,7 @@ export function Hero() {
           <source type="image/webp" srcSet="/hero/bhogapuram-airport-hero-poster.webp" />
           <img
             src="/hero/bhogapuram-airport-hero-poster.jpg"
-            alt={`Passenger aircraft taking off from the runway at ${airport.officialName}, Bhogapuram`}
+            alt={h.posterAlt}
             width={1600}
             height={900}
             fetchPriority="high"
@@ -66,25 +67,20 @@ export function Hero() {
             style={{ "--reveal-delay": "0ms" } as React.CSSProperties}
           >
             <RadioTowerIcon className="size-3.5" aria-hidden />
-            Now open · Inaugurated {airport.inaugurationDateLabel}
+            {h.nowOpen} {airport.inaugurationDateLabel}
           </p>
 
           <h1 className="text-[2.55rem] leading-[1.02] font-extrabold tracking-tight text-balance sm:text-6xl lg:text-7xl">
-            <WordReveal text="Bhogapuram land," />{" "}
-            <WordReveal
-              text="airport & travel"
-              offset={2}
-              highlight="airport & travel"
-            />{" "}
-            <WordReveal text="— one clear guide." offset={5} />
+            <WordReveal text={h.line1} />{" "}
+            <WordReveal text={h.line2} offset={2} highlight={h.line2Highlight} />{" "}
+            <WordReveal text={h.line3} offset={5} />
           </h1>
 
           <p
             className="hero__enter max-w-xl text-base leading-relaxed text-ink-foreground/80 sm:text-lg"
             style={{ "--reveal-delay": "760ms" } as React.CSSProperties}
           >
-            Track real estate in Bhogapuram before and after the ASR International Airport
-            opened — plot rates, VMRDA checks, stays nearby, and flights under the VTZ code.
+            {h.blurb}
           </p>
 
           <div
@@ -98,7 +94,7 @@ export function Hero() {
                 "group h-12 bg-gold px-6 text-[0.95rem] font-semibold text-gold-foreground shadow-lg shadow-gold/20 transition-all hover:-translate-y-0.5 hover:bg-gold/90 hover:shadow-xl hover:shadow-gold/25",
               )}
             >
-              Bhogapuram land prices
+              {h.landPrices}
               <ArrowUpRightIcon data-icon="inline-end" />
             </Link>
             <Link
@@ -108,7 +104,7 @@ export function Hero() {
                 "group h-12 border-white/25 bg-white/5 px-6 text-[0.95rem] font-semibold text-ink-foreground backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/12 hover:text-ink-foreground",
               )}
             >
-              Airport guide
+              {h.airportGuide}
             </Link>
           </div>
 
@@ -123,7 +119,7 @@ export function Hero() {
 
       <a
         href="#overview"
-        aria-label="Skip to the page content"
+        aria-label={h.skipToContent}
         className="hero__cue absolute inset-x-0 bottom-4 mx-auto grid size-9 place-items-center rounded-full border border-white/20 text-ink-foreground/70 transition-colors hover:border-white/40 hover:text-ink-foreground"
       >
         <ChevronDownIcon className="size-4" aria-hidden />

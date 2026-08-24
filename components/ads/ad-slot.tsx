@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { getActiveAdForSlot } from "@/lib/cms";
+import { getDictionary } from "@/lib/i18n/dictionary";
 import { youtubeEmbedUrl, type HomeAdSlotKey } from "@/lib/cms-types";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -18,17 +19,21 @@ export async function AdSlot({ slotKey, className }: Props) {
   const ad = await getActiveAdForSlot(slotKey);
   if (!ad) return null;
 
+  const dict = await getDictionary();
   const embed = ad.youtube_url ? youtubeEmbedUrl(ad.youtube_url) : null;
+  const sponsored = ad.sponsor_name
+    ? `${dict.common.sponsored} · ${ad.sponsor_name}`
+    : dict.common.sponsored;
 
   return (
     <aside
       className={cn("border-y bg-ink text-ink-foreground", className)}
-      aria-label="Sponsored"
+      aria-label={dict.common.sponsored}
     >
       <div className="container-page grid gap-6 py-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
         <div className="flex flex-col items-start gap-4">
           <p className="text-[0.7rem] font-semibold tracking-[0.18em] text-gold uppercase">
-            Sponsored{ad.sponsor_name ? ` · ${ad.sponsor_name}` : ""}
+            {sponsored}
           </p>
           <h2 className="font-heading text-2xl font-bold text-balance sm:text-3xl">
             {ad.title}
@@ -48,7 +53,7 @@ export async function AdSlot({ slotKey, className }: Props) {
               rel={ad.cta_href.startsWith("http") ? "noopener noreferrer sponsored" : undefined}
               target={ad.cta_href.startsWith("http") ? "_blank" : undefined}
             >
-              {ad.cta_label || "Learn more"}
+              {ad.cta_label || dict.common.learnMore}
             </Link>
           ) : null}
         </div>
