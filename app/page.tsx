@@ -37,6 +37,9 @@ export const metadata: Metadata = buildMetadata({
   keywords: keywordsFor("realEstate", "airport", "stay", "local"),
 });
 
+/** Ads + CMS posts are live data. */
+export const dynamic = "force-dynamic";
+
 const homeFaqs = [
   {
     question: "How much is land in Bhogapuram after the airport opened?",
