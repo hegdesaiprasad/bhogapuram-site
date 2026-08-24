@@ -6,7 +6,6 @@ import { HeroVideo } from "@/components/hero-video";
 import { WordReveal } from "@/components/motion/reveal";
 import { buttonVariants } from "@/components/ui/button";
 import { getDictionary } from "@/lib/i18n/dictionary";
-import { getLocale } from "@/lib/i18n/get-locale";
 import { airport } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
