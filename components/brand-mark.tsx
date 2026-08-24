@@ -21,14 +21,18 @@ type BrandWordmarkProps = {
   priority?: boolean;
 };
 
-/** Primary brand logo for the header, footer, and mobile sheet. */
+/**
+ * Primary brand logo for the header, footer, and mobile sheet.
+ * White plate behind the PNG so a white-bg lockup is not crushed onto navy
+ * (footer / dark-mode header). Artwork pixels are not recolored.
+ */
 export function BrandWordmark({
   className,
   variant = "header",
   priority = false,
 }: BrandWordmarkProps) {
-  if (variant === "footer") {
-    return (
+  const image =
+    variant === "footer" ? (
       <Image
         src={brandLogo}
         alt="Bhogaapuram.com — Visakhapatnam, Andhra Pradesh. New runways. Bigger dreams."
@@ -37,24 +41,34 @@ export function BrandWordmark({
         sizes="(max-width: 640px) 248px, 320px"
         priority={priority}
         className={cn(
-          "h-auto w-full max-w-[17.5rem] rounded-xl ring-1 ring-white/10 sm:max-w-[20rem]",
+          "h-auto w-full max-w-[17.5rem] sm:max-w-[20rem]",
+          className,
+        )}
+      />
+    ) : (
+      <Image
+        src={brandLogo}
+        alt="Bhogaapuram.com"
+        width={220}
+        height={128}
+        priority={priority}
+        className={cn(
+          "h-11 w-auto max-w-[min(100%,9.5rem)] object-contain object-left sm:h-12 sm:max-w-[11rem]",
           className,
         )}
       />
     );
-  }
 
   return (
-    <Image
-      src={brandLogo}
-      alt="Bhogaapuram.com"
-      width={220}
-      height={128}
-      priority={priority}
+    <span
       className={cn(
-        "h-11 w-auto max-w-[min(100%,9.5rem)] rounded-lg object-contain object-left sm:h-12 sm:max-w-[11rem]",
-        className,
+        "inline-flex items-center justify-center bg-white ring-1 ring-black/5",
+        variant === "footer"
+          ? "rounded-xl p-2 sm:p-2.5"
+          : "rounded-lg px-1.5 py-1",
       )}
-    />
+    >
+      {image}
+    </span>
   );
 }
