@@ -22,8 +22,9 @@ import { Hero } from "@/components/hero";
 import { JsonLd } from "@/components/json-ld";
 import { Reveal, Stagger } from "@/components/motion/reveal";
 import { PostCard } from "@/components/post-card";
+import { AdSlot } from "@/components/ads/ad-slot";
 import { buttonVariants } from "@/components/ui/button";
-import { getFeaturedPosts, getPostsByCategory } from "@/lib/blog";
+import { getMergedFeaturedPosts, getMergedPosts } from "@/lib/posts";
 import { breadcrumbSchema, buildMetadata, faqSchema, graph } from "@/lib/seo";
 import { airport, keywordsFor } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -64,9 +65,10 @@ const homeFaqs = [
   },
 ];
 
-export default function HomePage() {
-  const posts = getFeaturedPosts(3);
-  const rePosts = getPostsByCategory("Real Estate").slice(0, 4);
+export default async function HomePage() {
+  const posts = await getMergedFeaturedPosts(3);
+  const all = await getMergedPosts();
+  const rePosts = all.filter((p) => p.category === "Real Estate").slice(0, 4);
   const crumbs = [{ name: "Home", href: "/" }];
 
   return (
@@ -113,6 +115,8 @@ export default function HomePage() {
           </Reveal>
         </div>
       </Section>
+
+      <AdSlot slotKey="home_after_overview" />
 
       {/* -------------------- Real estate spotlight (not a 4-card template) */}
       <Section className="relative overflow-hidden">
@@ -303,6 +307,8 @@ export default function HomePage() {
         </div>
       </Section>
 
+      <AdSlot slotKey="home_before_guides" />
+
       {/* -------------------- Real-estate guides rail */}
       <Section>
         <div className="container-page">
@@ -349,6 +355,8 @@ export default function HomePage() {
           <FaqSection items={homeFaqs} title="" headingId="home-faq" />
         </div>
       </Section>
+
+      <AdSlot slotKey="home_cta" />
 
       <Section className="pt-0">
         <div className="container-page">

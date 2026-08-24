@@ -3,13 +3,15 @@ import type { Metadata } from "next";
 import { CalendarDaysIcon, ClockIcon, ExternalLinkIcon, TagIcon } from "lucide-react";
 
 import { CtaBand, KeyTakeaways, QuickAnswer } from "@/components/content-blocks";
+import { ContentBlocks } from "@/components/content-blocks-render";
 import { FaqSection } from "@/components/faq-section";
 import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
 import { PostCard } from "@/components/post-card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { allPosts, formatPostDate, getPost, getRelatedPosts } from "@/lib/blog";
+import { allPosts, formatPostDate, getRelatedPosts } from "@/lib/blog";
+import { cmsToPost, getMergedPosts, resolvePost } from "@/lib/posts";
 import {
   absoluteUrl,
   articleSchema,
@@ -21,14 +23,18 @@ import {
 
 type Params = { params: Promise<{ slug: string }> };
 
+export const dynamicParams = true;
+
 export function generateStaticParams() {
   return allPosts.map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPost(slug);
-  if (!post) return { title: "Article not found" };
+  const resolved = await resolvePost(slug);
+  if (!resolved) return { title: "Article not found" };
+
+  const post = resolved.kind === "cms" ? cmsToPost(resolved.post) : resolved.post;
 
   return buildMetadata({
     title: post.metaTitle ?? post.title,
@@ -45,10 +51,17 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Params) {
   const { slug } = await params;
-  const post = getPost(slug);
-  if (!post) notFound();
+  const resolved = await resolvePost(slug);
+  if (!resolved) notFound();
 
-  const related = getRelatedPosts(post);
+  const post = resolved.kind === "cms" ? cmsToPost(resolved.post) : resolved.post;
+  const related =
+    resolved.kind === "static"
+      ? getRelatedPosts(resolved.post)
+      : (await getMergedPosts())
+          .filter((p) => p.slug !== post.slug && p.category === post.category)
+          .slice(0, 3);
+
   const crumbs = [
     { name: "Home", href: "/" },
     { name: "Blog", href: "/blog" },
@@ -90,8 +103,14 @@ export default async function BlogPostPage({ params }: Params) {
               <KeyTakeaways items={post.keyTakeaways} />
             ) : null}
 
-            <div className="article mt-10">
-              <post.Body />
+            <div className="mt-10">
+              {resolved.kind === "cms" ? (
+                <ContentBlocks blocks={resolved.post.body_blocks ?? []} />
+              ) : (
+                <div className="article">
+                  <post.Body />
+                </div>
+              )}
             </div>
 
             {post.sources?.length ? (
@@ -129,7 +148,6 @@ export default async function BlogPostPage({ params }: Params) {
             ) : null}
           </div>
 
-          {/* Sticky rail: table of contents + tag cloud */}
           <aside className="hidden lg:block">
             <div className="sticky top-24 flex flex-col gap-8">
               {post.toc?.length ? (
@@ -208,7 +226,7 @@ export default async function BlogPostPage({ params }: Params) {
             section: post.category,
           }),
           breadcrumbSchema(crumbs),
-          ...(post.faqs.length ? [faqSchema(post.faqs)] : [])
+          ...(post.faqs.length ? [faqSchema(post.faqs)] : []),
         )}
       />
     </>

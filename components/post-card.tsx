@@ -3,7 +3,7 @@ import { ArrowUpRightIcon, ClockIcon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import type { Post } from "@/lib/blog-types";
+import type { Post, PostMeta } from "@/lib/blog-types";
 import { formatPostDate } from "@/lib/blog";
 import { cn } from "@/lib/utils";
 
@@ -19,7 +19,7 @@ export function PostCard({
   featured = false,
   className,
 }: {
-  post: Post;
+  post: PostMeta;
   featured?: boolean;
   className?: string;
 }) {

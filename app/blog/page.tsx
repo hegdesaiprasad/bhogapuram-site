@@ -6,7 +6,8 @@ import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
 import { PostCard } from "@/components/post-card";
 import { Separator } from "@/components/ui/separator";
-import { allCategories, allPosts, getFeaturedPosts } from "@/lib/blog";
+import { allCategories } from "@/lib/blog";
+import { getMergedPosts } from "@/lib/posts";
 import { breadcrumbSchema, buildMetadata, graph, itemListSchema } from "@/lib/seo";
 import { keywordsFor } from "@/lib/site";
 
@@ -18,8 +19,11 @@ export const metadata: Metadata = buildMetadata({
   keywords: keywordsFor("airport", "realEstate", "stay", "travel"),
 });
 
-export default function BlogIndexPage() {
-  const [lead, ...rest] = getFeaturedPosts(allPosts.length);
+export const dynamic = "force-dynamic";
+
+export default async function BlogIndexPage() {
+  const posts = await getMergedPosts();
+  const [lead, ...rest] = posts;
   const crumbs = [
     { name: "Home", href: "/" },
     { name: "Blog", href: "/blog" },
@@ -73,12 +77,12 @@ export default function BlogIndexPage() {
           },
           itemListSchema(
             "Bhogapuram guides",
-            allPosts.map((post) => ({
+            posts.map((post) => ({
               name: post.title,
               url: `/blog/${post.slug}`,
               description: post.description,
-            }))
-          )
+            })),
+          ),
         )}
       />
     </>
