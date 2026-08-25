@@ -30,7 +30,7 @@ node scripts/verify-seo.mjs http://localhost:3000
 
 ---
 
-## Before you go live — 5 required edits
+## Before you go live — 6 required edits
 
 Everything below lives in **`lib/site.ts`** unless stated otherwise.
 
@@ -41,7 +41,7 @@ Everything below lives in **`lib/site.ts`** unless stated otherwise.
 | 3 | `bingSiteVerification` | `lib/site.ts` / `NEXT_PUBLIC_BING_SITE_VERIFICATION` | Same for Bing Webmaster Tools. Optional but cheap. |
 | 4 | `url` | `lib/site.ts` | Set to your canonical host — `https://www.bhogaapuram.com` or `https://bhogaapuram.com`. **Pick one and never change it.** Every canonical, sitemap entry and JSON-LD `@id` derives from this. |
 | 5 | `email`, `phone`, `socials` | `lib/site.ts` | Real contact details are an E-E-A-T signal and feed the `Organization` schema. |
-| 6 | Contact form endpoint | `components/contact-form.tsx` | The form is currently front-end only. Wire it to Resend, Formspree or an API route. |
+| 6 | Supabase leads migration | `supabase/migrations/20260825112207_leads.sql` | Apply it so validated contact, property, hotel and advertising enquiries are stored and visible at `/admin/leads`. |
 
 ---
 

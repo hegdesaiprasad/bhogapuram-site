@@ -5,15 +5,17 @@ import { CheckCircle2Icon, SendIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useI18n } from "@/lib/i18n/context";
 
 export function NewsletterForm() {
   const [done, setDone] = useState(false);
+  const { dictionary } = useI18n();
 
   if (done) {
     return (
       <p className="flex items-center gap-2 text-sm text-gold">
         <CheckCircle2Icon className="size-4" />
-        You&apos;re subscribed. Watch your inbox for Bhogapuram updates.
+        {dictionary.newsletter.success}
       </p>
     );
   }
@@ -27,7 +29,7 @@ export function NewsletterForm() {
       }}
     >
       <label htmlFor="newsletter-email" className="sr-only">
-        Email address
+        {dictionary.newsletter.emailLabel}
       </label>
       <Input
         id="newsletter-email"
@@ -38,7 +40,7 @@ export function NewsletterForm() {
       />
       <Button type="submit" size="lg" className="h-10 bg-gold text-gold-foreground hover:bg-gold/85">
         <SendIcon data-icon="inline-start" />
-        Subscribe
+        {dictionary.newsletter.subscribe}
       </Button>
     </form>
   );

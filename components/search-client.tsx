@@ -19,9 +19,19 @@ export type SearchDoc = {
 export function SearchClient({
   docs,
   initialQuery = "",
+  placeholder,
+  ariaLabel,
+  resultLabel,
+  resultsLabel,
+  forQueryLabel,
 }: {
   docs: SearchDoc[];
   initialQuery?: string;
+  placeholder: string;
+  ariaLabel: string;
+  resultLabel: string;
+  resultsLabel: string;
+  forQueryLabel: string;
 }) {
   const [query, setQuery] = useState(initialQuery);
 
@@ -60,15 +70,15 @@ export function SearchClient({
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search the airport, land prices, hotels, tourist places…"
-          aria-label="Search Bhogaapuram.com"
+          placeholder={placeholder}
+          aria-label={ariaLabel}
           className="h-12 pl-11 text-base"
         />
       </div>
 
       <p className="text-sm text-muted-foreground" role="status">
-        {results.length} {results.length === 1 ? "result" : "results"}
-        {query.trim() ? ` for “${query.trim()}”` : ""}
+        {results.length} {results.length === 1 ? resultLabel : resultsLabel}
+        {query.trim() ? ` ${forQueryLabel} “${query.trim()}”` : ""}
       </p>
 
       <div className="grid gap-4 sm:grid-cols-2">

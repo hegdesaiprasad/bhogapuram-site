@@ -2,27 +2,34 @@ import Link from "next/link";
 import { ArrowUpRightIcon, PlaneIcon } from "lucide-react";
 
 import { BrandWordmark } from "@/components/brand-mark";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { MobileNav } from "@/components/mobile-nav";
 import { buttonVariants } from "@/components/ui/button";
-import { airport, mainNav } from "@/lib/site";
+import { getDictionary } from "@/lib/i18n/dictionary";
+import { getLocale } from "@/lib/i18n/get-locale";
+import { getMainNav } from "@/lib/i18n/nav";
+import { airport } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  const locale = await getLocale();
+  const dict = await getDictionary(locale);
+  const nav = getMainNav(dict);
+
   return (
     <>
-      {/* Announcement rail — carries the highest-intent keyword above the fold */}
       <div className="bg-ink text-ink-foreground">
         <div className="container-page flex h-9 items-center justify-center gap-2 text-center text-[0.78rem] sm:text-xs">
           <PlaneIcon className="hidden size-3.5 shrink-0 text-gold sm:block" strokeWidth={1.75} />
           <p className="truncate">
-            <span className="font-semibold text-gold">Now open:</span>{" "}
-            {airport.shortName} ({airport.iata}) — commercial flights from{" "}
+            <span className="font-semibold text-gold">{dict.header.nowOpen}</span>{" "}
+            {airport.shortName} ({airport.iata}) — {dict.header.flightsFrom}{" "}
             {airport.commercialOpsLabel}.{" "}
             <Link
               href="/airport"
               className="inline-flex items-center gap-0.5 font-medium underline underline-offset-2 hover:text-gold"
             >
-              Full guide
+              {dict.header.fullGuide}
               <ArrowUpRightIcon className="size-3" aria-hidden />
             </Link>
           </p>
@@ -36,14 +43,14 @@ export function SiteHeader() {
         <div className="container-page flex h-[4.5rem] items-center justify-between gap-4 sm:h-[4.75rem]">
           <Link
             href="/"
-            aria-label="Bhogaapuram.com home"
+            aria-label={dict.header.homeAria}
             className="group shrink-0 transition-transform hover:scale-[1.02]"
           >
             <BrandWordmark variant="header" priority />
           </Link>
 
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
-            {mainNav.map((item) => (
+          <nav className="hidden items-center gap-1 lg:flex" aria-label={dict.common.primaryNav}>
+            {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -55,14 +62,15 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <LanguageSwitcher locale={locale} />
             <Link
-              href="/contact"
+              href="/contact?type=property&source=%2Fheader"
               className={cn(
                 buttonVariants({ size: "lg" }),
                 "hidden transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/20 sm:inline-flex",
               )}
             >
-              List Your Property
+              {dict.header.listProperty}
             </Link>
             <MobileNav />
           </div>

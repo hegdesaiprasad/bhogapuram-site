@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { CompassIcon } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
-import { mainNav } from "@/lib/site";
+import { getDictionary } from "@/lib/i18n/dictionary";
+import { getMainNav } from "@/lib/i18n/nav";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -11,20 +12,20 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-export default function NotFound() {
+export default async function NotFound() {
+  const dict = await getDictionary();
+  const nav = getMainNav(dict);
+
   return (
     <div className="bg-aurora flex flex-1 items-center bg-ink text-ink-foreground">
       <div className="container-page flex flex-col items-center gap-6 py-24 text-center">
         <div className="grid size-14 place-items-center rounded-2xl bg-gold/15 text-gold">
           <CompassIcon className="size-7" />
         </div>
-        <h1 className="text-4xl font-extrabold sm:text-5xl">This route doesn&apos;t exist</h1>
-        <p className="max-w-md text-ink-foreground/70">
-          The page you were looking for has moved or never existed. Try one of these
-          instead.
-        </p>
+        <h1 className="text-4xl font-extrabold sm:text-5xl">{dict.notFound.title}</h1>
+        <p className="max-w-md text-ink-foreground/70">{dict.notFound.body}</p>
         <div className="flex flex-wrap justify-center gap-2">
-          {mainNav.map((item) => (
+          {nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -38,10 +39,10 @@ export default function NotFound() {
           href="/"
           className={cn(
             buttonVariants({ size: "lg" }),
-            "mt-2 bg-gold text-gold-foreground hover:bg-gold/85"
+            "mt-2 bg-gold text-gold-foreground hover:bg-gold/85",
           )}
         >
-          Back to home
+          {dict.notFound.backHome}
         </Link>
       </div>
     </div>

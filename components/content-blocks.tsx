@@ -87,23 +87,26 @@ export function QuickAnswer({
   question,
   children,
   className,
+  label,
 }: {
   question?: string;
   children: ReactNode;
   className?: string;
+  label?: string;
 }) {
+  const heading = label ?? (question ? "Quick answer" : "In short");
   return (
     <aside
       className={cn(
         "quick-answer relative overflow-hidden rounded-2xl border border-gold/35 bg-accent/50 p-5 sm:p-6",
         className
       )}
-      aria-label="Quick answer"
+      aria-label={heading}
     >
       <div className="flex items-center gap-2 pb-2">
         <ScanSearchIcon className="size-4 text-gold" strokeWidth={1.75} />
         <span className="text-xs font-bold tracking-[0.14em] text-accent-foreground uppercase">
-          {question ? "Quick answer" : "In short"}
+          {heading}
         </span>
       </div>
       {question ? (
@@ -116,11 +119,17 @@ export function QuickAnswer({
   );
 }
 
-export function KeyTakeaways({ items }: { items: string[] }) {
+export function KeyTakeaways({
+  items,
+  title = "Key takeaways",
+}: {
+  items: string[];
+  title?: string;
+}) {
   return (
     <section aria-labelledby="key-takeaways" className="rounded-2xl border bg-card p-5 sm:p-6">
       <h2 id="key-takeaways" className="mb-3 font-heading text-base font-bold">
-        Key takeaways
+        {title}
       </h2>
       <Stagger as="ul" step={55} className="flex flex-col gap-2.5">
         {items.map((item) => (

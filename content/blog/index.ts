@@ -31,4 +31,5 @@ const modules = [
 export const posts: Post[] = modules.map((mod) => ({
   ...mod.meta,
   Body: mod.default,
+  BodyTe: "BodyTe" in mod ? (mod.BodyTe as Post["BodyTe"]) : undefined,
 }));

@@ -1,9 +1,14 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
-import { CircleCheckIcon, SendIcon } from "lucide-react";
+import { useActionState, useEffect, useId, useState } from "react";
+import { CircleAlertIcon, CircleCheckIcon, LoaderCircleIcon, SendIcon } from "lucide-react";
 import { toast } from "sonner";
 
+import {
+  initialLeadFormState,
+  submitLead,
+  type EnquiryType,
+} from "@/app/contact/actions";
 import { Button } from "@/components/ui/button";
 import {
   Field,
@@ -20,26 +25,36 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { useI18n } from "@/lib/i18n/context";
 
-/**
- * The site is statically generated and has no server-side mail handler, so this
- * form validates in the browser and confirms locally. To make it deliver, post
- * `formData` in `handleSubmit` to a route handler or a form service and only
- * move to the "sent" state once that request resolves.
- */
+type ContactFormProps = {
+  defaultEnquiryType?: EnquiryType;
+  source?: string;
+};
 
-const enquiryTypes = [
-  { value: "property", label: "Property listing" },
-  { value: "hotel", label: "Hotel / homestay listing" },
-  { value: "advertising", label: "Advertising" },
-  { value: "news-tip", label: "News tip" },
-  { value: "general", label: "General enquiry" },
-] as const;
+export function ContactForm(props: ContactFormProps) {
+  const [formKey, setFormKey] = useState(0);
 
-export function ContactForm() {
+  return (
+    <ContactFormFields
+      key={formKey}
+      {...props}
+      onReset={() => setFormKey((key) => key + 1)}
+    />
+  );
+}
+
+function ContactFormFields({
+  defaultEnquiryType = "general",
+  source = "/contact",
+  onReset,
+}: ContactFormProps & { onReset: () => void }) {
   const uid = useId();
-  const [enquiryType, setEnquiryType] = useState("");
-  const [sentTo, setSentTo] = useState<{ name: string; email: string } | null>(null);
+  const { dictionary } = useI18n();
+  const t = dictionary.contactForm;
+  const enquiryTypeOptions = t.enquiryTypes;
+  const [enquiryType, setEnquiryType] = useState<EnquiryType>(defaultEnquiryType);
+  const [state, formAction, pending] = useActionState(submitLead, initialLeadFormState);
 
   const nameId = `${uid}-name`;
   const emailId = `${uid}-email`;
@@ -49,29 +64,17 @@ export function ContactForm() {
   const cityId = `${uid}-city`;
   const messageId = `${uid}-message`;
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-
-    const formData = new FormData(event.currentTarget);
-    const name = String(formData.get("name") ?? "").trim();
-    const email = String(formData.get("email") ?? "").trim();
-
-    if (!enquiryType) {
-      toast.error("Choose an enquiry type", {
-        description: "It tells us who should pick up your message.",
-      });
-      return;
+  useEffect(() => {
+    if (state.status === "success") {
+      toast.success(t.sentTitle, { description: t.sentToast });
+    } else if (state.status === "error") {
+      toast.error(t.submitFailed, { description: state.message });
     }
+  }, [state, t.sentTitle, t.sentToast, t.submitFailed]);
 
-    setSentTo({ name, email });
-    setEnquiryType("");
-
-    toast.success("Message sent", {
-      description: "We reply to most enquiries within two working days.",
-    });
-  }
-
-  if (sentTo) {
+  if (state.status === "success") {
+    const first = state.name ? `, ${state.name.split(" ")[0]}` : "";
+    const emailBit = state.email ? `, ${state.email}` : "";
     return (
       <div
         role="status"
@@ -83,123 +86,163 @@ export function ContactForm() {
         </span>
         <div className="flex flex-col gap-2">
           <h3 className="font-heading text-lg font-bold">
-            Thank you{sentTo.name ? `, ${sentTo.name.split(" ")[0]}` : ""} — your message is with us.
+            {t.thankYou.replace("{name}", first)}
           </h3>
           <p className="leading-relaxed text-foreground/85">
-            We read every enquiry and reply to most within two working days
-            {sentTo.email ? `, to ${sentTo.email}` : ""}. Listing and advertising enquiries take a
-            little longer because we check the property or business first. If your message is time
-            sensitive — a flight change or a news tip about the airport — say so in the first line
-            and we will move it up the queue.
+            {t.thankYouBody.replace("{email}", emailBit)}
           </p>
         </div>
-        <Button type="button" variant="outline" onClick={() => setSentTo(null)}>
-          Send another message
+        <Button type="button" variant="outline" onClick={onReset}>
+          {t.sendAnother}
         </Button>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+    <form action={formAction} className="flex flex-col gap-6">
+      <input type="hidden" name="enquiry_type" value={enquiryType} />
+      <input type="hidden" name="source" value={source} />
+      <div className="absolute -left-[10000px] top-auto size-px overflow-hidden" aria-hidden>
+        <label htmlFor={`${uid}-website`}>Website</label>
+        <input
+          id={`${uid}-website`}
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+
       <FieldGroup>
         <div className="grid gap-5 sm:grid-cols-2">
           <Field>
-            <FieldLabel htmlFor={nameId}>Your name</FieldLabel>
-            <Input id={nameId} name="name" autoComplete="name" required placeholder="Ramesh Kumar" />
+            <FieldLabel htmlFor={nameId}>{t.yourName}</FieldLabel>
+            <Input
+              id={nameId}
+              name="name"
+              autoComplete="name"
+              required
+              minLength={2}
+              maxLength={120}
+              placeholder="Ramesh Kumar"
+            />
           </Field>
 
           <Field>
-            <FieldLabel htmlFor={emailId}>Email address</FieldLabel>
+            <FieldLabel htmlFor={emailId}>{t.email}</FieldLabel>
             <Input
               id={emailId}
               name="email"
               type="email"
               autoComplete="email"
               required
+              maxLength={320}
               placeholder="you@example.com"
             />
           </Field>
 
           <Field>
-            <FieldLabel htmlFor={phoneId}>Phone number</FieldLabel>
+            <FieldLabel htmlFor={phoneId}>{t.phone}</FieldLabel>
             <Input
               id={phoneId}
               name="phone"
               type="tel"
               autoComplete="tel"
               inputMode="tel"
+              maxLength={40}
               placeholder="+91 98480 00000"
             />
-            <FieldDescription>Optional. Useful for listing and site-visit enquiries.</FieldDescription>
+            <FieldDescription>{t.phoneHint}</FieldDescription>
           </Field>
 
           <Field>
-            <FieldLabel htmlFor={cityId}>City</FieldLabel>
+            <FieldLabel htmlFor={cityId}>{t.city}</FieldLabel>
             <Input
               id={cityId}
               name="city"
               autoComplete="address-level2"
+              maxLength={120}
               placeholder="Visakhapatnam"
             />
-            <FieldDescription>Where you are writing from, so we can answer locally.</FieldDescription>
+            <FieldDescription>{t.cityHint}</FieldDescription>
           </Field>
         </div>
 
         <Field>
           <FieldLabel htmlFor={typeId} id={typeLabelId}>
-            Enquiry type
+            {t.enquiryType}
           </FieldLabel>
           <Select
-            items={enquiryTypes}
-            name="enquiryType"
+            items={[...enquiryTypeOptions]}
             value={enquiryType}
-            onValueChange={(value) => setEnquiryType(typeof value === "string" ? value : "")}
+            onValueChange={(value) => {
+              if (
+                value === "property" ||
+                value === "hotel" ||
+                value === "advertising" ||
+                value === "news-tip" ||
+                value === "general"
+              ) {
+                setEnquiryType(value);
+              }
+            }}
           >
             <SelectTrigger
               id={typeId}
               aria-labelledby={`${typeLabelId} ${typeId}`}
               className="w-full"
             >
-              <SelectValue placeholder="Choose the closest match" />
+              <SelectValue placeholder={t.chooseMatch} />
             </SelectTrigger>
             <SelectContent>
-              {enquiryTypes.map((type) => (
+              {enquiryTypeOptions.map((type) => (
                 <SelectItem key={type.value} value={type.value}>
                   {type.label}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
-          <FieldDescription>
-            Property and hotel listings go to the editorial desk; advertising goes to partnerships.
-          </FieldDescription>
+          <FieldDescription>{t.typeHint}</FieldDescription>
         </Field>
 
         <Field>
-          <FieldLabel htmlFor={messageId}>Message</FieldLabel>
+          <FieldLabel htmlFor={messageId}>{t.message}</FieldLabel>
           <Textarea
             id={messageId}
             name="message"
             required
+            minLength={10}
+            maxLength={5000}
             rows={6}
             className="min-h-32"
-            placeholder="Tell us what you need. For a property or hotel listing, include the locality, the approval status and a link to photos if you have one."
+            placeholder={t.messagePlaceholder}
           />
-          <FieldDescription>
-            Please do not send documents, payment details or identity proofs through this form.
-          </FieldDescription>
+          <FieldDescription>{t.messageHint}</FieldDescription>
         </Field>
       </FieldGroup>
 
+      {state.status === "error" ? (
+        <div
+          role="alert"
+          aria-live="polite"
+          className="flex items-start gap-3 rounded-xl border border-destructive/30 bg-destructive/8 p-4 text-sm text-foreground"
+        >
+          <CircleAlertIcon className="mt-0.5 size-4 shrink-0 text-destructive" />
+          <p>{state.message}</p>
+        </div>
+      ) : null}
+
       <div className="flex flex-wrap items-center gap-4">
-        <Button type="submit" size="lg">
-          <SendIcon data-icon="inline-start" />
-          Send message
+        <Button type="submit" size="lg" disabled={pending}>
+          {pending ? (
+            <LoaderCircleIcon className="animate-spin" data-icon="inline-start" />
+          ) : (
+            <SendIcon data-icon="inline-start" />
+          )}
+          {pending ? t.sending : t.send}
         </Button>
-        <p className="text-sm text-muted-foreground">
-          We reply to most enquiries within two working days.
-        </p>
+        <p className="text-sm text-muted-foreground">{t.replyNote}</p>
       </div>
     </form>
   );

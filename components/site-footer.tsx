@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { MailIcon, PhoneIcon } from "lucide-react";
 
 import { BrandWordmark } from "@/components/brand-mark";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import {
   FacebookIcon,
   InstagramIcon,
@@ -9,29 +11,10 @@ import {
 } from "@/components/social-icons";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { Separator } from "@/components/ui/separator";
-import { footerNav, siteConfig } from "@/lib/site";
-
-/**
- * High-intent long-tail queries, surfaced as crawlable internal links.
- * This is deliberate: it gives Google an anchor-text map of the whole site.
- */
-const popularSearches: { label: string; href: string }[] = [
-  { label: "Bhogapuram airport opening date", href: "/airport" },
-  { label: "Bhogapuram airport flights", href: "/blog/bhogapuram-airport-flights-vtz-code-shift" },
-  { label: "Hotels near Bhogapuram airport", href: "/hotels" },
-  { label: "OYO near Bhogapuram airport", href: "/hotels" },
-  { label: "Airbnb near Bhogapuram", href: "/hotels" },
-  { label: "Bhogapuram land price per square yard", href: "/blog/bhogapuram-land-plot-prices-investment-guide" },
-  { label: "Plots for sale in Bhogapuram", href: "/real-estate" },
-  { label: "Real estate in Bhogapuram", href: "/real-estate" },
-  { label: "Visakhapatnam to Bhogapuram airport distance", href: "/blog/how-to-reach-bhogapuram-airport-from-visakhapatnam" },
-  { label: "Tourist places near Bhogapuram", href: "/tourist-places" },
-  { label: "Bhogapuram surroundings", href: "/tourist-places" },
-  { label: "VTZ airport code", href: "/blog/bhogapuram-airport-flights-vtz-code-shift" },
-  { label: "GMR Bhogapuram airport", href: "/airport" },
-  { label: "Alluri Sitarama Raju airport", href: "/blog/who-was-alluri-sitarama-raju" },
-  { label: "Bhogapuram jobs", href: "/blog/bhogapuram-aerotropolis-jobs-economic-impact" },
-];
+import { getDictionary } from "@/lib/i18n/dictionary";
+import { getFooterNav } from "@/lib/i18n/nav";
+import { getLocale } from "@/lib/i18n/get-locale";
+import { siteConfig } from "@/lib/site";
 
 const socials = [
   { href: siteConfig.socials.facebook, label: "Facebook", Icon: FacebookIcon },
@@ -40,39 +23,60 @@ const socials = [
   { href: siteConfig.socials.youtube, label: "YouTube", Icon: YoutubeIcon },
 ];
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const locale = await getLocale();
+  const dict = await getDictionary(locale);
+  const footerNav = getFooterNav(dict);
+
   return (
     <footer className="mt-auto bg-ink text-ink-foreground">
       <div className="container-page py-14">
         <div className="grid gap-10 lg:grid-cols-[1.6fr_repeat(4,1fr)]">
           <div className="flex flex-col gap-5">
-            <Link href="/" aria-label="Bhogaapuram.com home" className="w-fit">
+            <Link href="/" aria-label={dict.header.homeAria} className="w-fit">
               <BrandWordmark variant="footer" />
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-ink-foreground/70">
-              The independent guide to Bhogapuram, Andhra Pradesh — airport news,
-              real estate and land prices, hotels and stays, and the best places
-              to visit across North Andhra.
+              {dict.footer.blurb}
             </p>
+            <div className="flex flex-col gap-2 text-sm">
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="inline-flex w-fit items-center gap-2 text-ink-foreground/75 transition-colors hover:text-gold"
+              >
+                <MailIcon className="size-4 text-gold" />
+                {siteConfig.email}
+              </a>
+              <a
+                href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
+                className="inline-flex w-fit items-center gap-2 text-ink-foreground/75 transition-colors hover:text-gold"
+              >
+                <PhoneIcon className="size-4 text-gold" />
+                {siteConfig.phone}
+              </a>
+            </div>
             <div className="flex flex-col gap-2">
               <p className="text-xs font-semibold tracking-widest text-gold uppercase">
-                Get Bhogapuram updates
+                {dict.footer.getUpdates}
               </p>
               <NewsletterForm />
             </div>
-            <div className="flex gap-2">
-              {socials.map(({ href, label, Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                  className="grid size-9 place-items-center rounded-lg bg-white/8 text-ink-foreground/80 transition-colors hover:bg-gold hover:text-gold-foreground"
-                >
-                  <Icon className="size-4" />
-                </a>
-              ))}
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex gap-2">
+                {socials.map(({ href, label, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    aria-label={label}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    className="grid size-9 place-items-center rounded-lg bg-white/8 text-ink-foreground/80 transition-colors hover:bg-gold hover:text-gold-foreground"
+                  >
+                    <Icon className="size-4" />
+                  </a>
+                ))}
+              </div>
+              <LanguageSwitcher locale={locale} tone="dark" />
             </div>
           </div>
 
@@ -102,10 +106,10 @@ export function SiteFooter() {
             id="popular-searches"
             className="text-xs font-semibold tracking-widest text-gold uppercase"
           >
-            Popular searches
+            {dict.footer.popularSearches}
           </h2>
           <ul className="flex flex-wrap gap-2">
-            {popularSearches.map((item) => (
+            {dict.footer.searches.map((item) => (
               <li key={item.label}>
                 <Link
                   href={item.href}
@@ -122,15 +126,30 @@ export function SiteFooter() {
 
         <div className="flex flex-col gap-4 text-xs text-ink-foreground/55 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {siteConfig.name}. Independent information
-            portal — not affiliated with GMR, AAI or any government body.
+            © {new Date().getFullYear()} {siteConfig.name}. {dict.footer.copyright}
           </p>
           <div className="flex flex-wrap gap-4">
-            <Link href="/about" className="hover:text-gold">About</Link>
-            <Link href="/contact" className="hover:text-gold">Contact</Link>
-            <Link href="/privacy" className="hover:text-gold">Privacy</Link>
-            <Link href="/sitemap.xml" className="hover:text-gold">Sitemap</Link>
-            <Link href="/feed.xml" className="hover:text-gold">RSS</Link>
+            <Link href="/about" className="hover:text-gold">
+              {dict.common.about}
+            </Link>
+            <Link href="/contact?type=general&source=%2Ffooter" className="hover:text-gold">
+              {dict.common.contact}
+            </Link>
+            <Link
+              href="/contact?type=advertising&source=%2Ffooter"
+              className="hover:text-gold"
+            >
+              {dict.footer.advertise}
+            </Link>
+            <Link href="/privacy" className="hover:text-gold">
+              {dict.common.privacy}
+            </Link>
+            <Link href="/sitemap.xml" className="hover:text-gold">
+              {dict.common.sitemap}
+            </Link>
+            <Link href="/feed.xml" className="hover:text-gold">
+              {dict.common.rss}
+            </Link>
           </div>
         </div>
       </div>
