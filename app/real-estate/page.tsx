@@ -55,11 +55,12 @@ import { pickCopy } from "@/lib/i18n/pick";
 import { keywordsFor } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Bhogapuram Real Estate: Land & Plot Prices",
+  title: "Bhogapuram Real Estate 2026: Land & Plot Prices",
   description:
     "Bhogapuram real estate 2026: land rates near the airport (about ₹22,000 per sq yd), plot and flat prices, micro-markets, VMRDA and RERA checks, and the risks.",
   path: "/real-estate",
   keywords: keywordsFor("realEstate", "local"),
+  absoluteTitle: true,
 });
 
 const microMarkets = [
@@ -1168,7 +1169,10 @@ export default async function RealEstatePage() {
           <CtaBand
             title={page.ctaTitle}
             description={page.ctaDescription}
-            primary={{ label: page.ctaPrimary, href: "/contact" }}
+            primary={{
+              label: page.ctaPrimary,
+              href: "/contact?type=property&source=%2Freal-estate",
+            }}
             secondary={{
               label: page.ctaSecondary,
               href: "/blog/bhogapuram-land-plot-prices-investment-guide",

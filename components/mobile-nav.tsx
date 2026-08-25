@@ -77,7 +77,7 @@ export function MobileNav() {
             </Link>
           ))}
           <Link
-            href="/contact"
+            href="/contact?type=property&source=%2Fmobile-nav"
             onClick={close}
             className="mt-3 rounded-lg bg-primary px-3 py-2.5 text-center text-base font-semibold text-primary-foreground"
           >

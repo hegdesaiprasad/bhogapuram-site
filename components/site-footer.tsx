@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MailIcon, PhoneIcon } from "lucide-react";
 
 import { BrandWordmark } from "@/components/brand-mark";
 import { LanguageSwitcher } from "@/components/language-switcher";
@@ -38,6 +39,22 @@ export async function SiteFooter() {
             <p className="max-w-sm text-sm leading-relaxed text-ink-foreground/70">
               {dict.footer.blurb}
             </p>
+            <div className="flex flex-col gap-2 text-sm">
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="inline-flex w-fit items-center gap-2 text-ink-foreground/75 transition-colors hover:text-gold"
+              >
+                <MailIcon className="size-4 text-gold" />
+                {siteConfig.email}
+              </a>
+              <a
+                href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
+                className="inline-flex w-fit items-center gap-2 text-ink-foreground/75 transition-colors hover:text-gold"
+              >
+                <PhoneIcon className="size-4 text-gold" />
+                {siteConfig.phone}
+              </a>
+            </div>
             <div className="flex flex-col gap-2">
               <p className="text-xs font-semibold tracking-widest text-gold uppercase">
                 {dict.footer.getUpdates}
@@ -115,8 +132,14 @@ export async function SiteFooter() {
             <Link href="/about" className="hover:text-gold">
               {dict.common.about}
             </Link>
-            <Link href="/contact" className="hover:text-gold">
+            <Link href="/contact?type=general&source=%2Ffooter" className="hover:text-gold">
               {dict.common.contact}
+            </Link>
+            <Link
+              href="/contact?type=advertising&source=%2Ffooter"
+              className="hover:text-gold"
+            >
+              {dict.footer.advertise}
             </Link>
             <Link href="/privacy" className="hover:text-gold">
               {dict.common.privacy}

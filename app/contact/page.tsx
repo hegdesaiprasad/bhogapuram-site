@@ -6,10 +6,12 @@ import {
   MailIcon,
   MapPinnedIcon,
   MegaphoneIcon,
+  PhoneIcon,
   ShieldCheckIcon,
   TrendingUpIcon,
 } from "lucide-react";
 
+import type { EnquiryType } from "@/app/contact/actions";
 import { ContactForm } from "@/components/contact-form";
 import { CtaBand, QuickAnswer, Section, SectionHeading } from "@/components/content-blocks";
 import { JsonLd } from "@/components/json-ld";
@@ -39,11 +41,12 @@ import { keywordsFor, siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Contact Us & List Your Property",
+  title: "Contact Bhogaapuram: Listings, Hotels & Advertising",
   description:
     "Contact Bhogaapuram.com to list a property or hotel near ASR International Airport, advertise to travellers and buyers, send a news tip, or suggest a correction.",
   path: "/contact",
   keywords: keywordsFor("local", "stay", "realEstate"),
+  absoluteTitle: true,
 });
 
 const proseLink =
@@ -107,8 +110,9 @@ const enCopy = {
     privacyLink: "privacy policy",
     privacyEnd: "for how enquiries are stored and how long we keep them.",
     detailsTitle: "Contact details",
-    detailsDescription: "The fastest route is email.",
+    detailsDescription: "Email us or call for listing and advertising enquiries.",
     email: "Email",
+    phone: "Phone",
     serviceArea: "Service area",
     serviceAreaBody:
       "Bhogapuram and Vizianagaram district, Visakhapatnam and Srikakulam — the three districts of North Andhra, plus the airport corridor along NH-16.",
@@ -197,8 +201,9 @@ const teCopy: typeof enCopy = {
     privacyLink: "గోప్యతా విధానంలో",
     privacyEnd: "చూడండి.",
     detailsTitle: "సంప్రదింపు వివరాలు",
-    detailsDescription: "ఇమెయిల్ అత్యంత వేగమైన మార్గం.",
+    detailsDescription: "లిస్టింగ్, ప్రకటన విచారణల కోసం ఇమెయిల్ చేయండి లేదా కాల్ చేయండి.",
     email: "ఇమెయిల్",
+    phone: "ఫోన్",
     serviceArea: "సేవా ప్రాంతం",
     serviceAreaBody:
       "Bhogapuram మరియు Vizianagaram జిల్లా, Visakhapatnam, Srikakulam — ఉత్తరాంధ్రలోని మూడు జిల్లాలు, అలాగే NH-16 వెంబడి విమానాశ్రయ కారిడార్.",
@@ -229,7 +234,23 @@ const teCopy: typeof enCopy = {
   },
 };
 
-export default async function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ type?: string; source?: string }>;
+}) {
+  const params = await searchParams;
+  const allowedTypes: EnquiryType[] = [
+    "property",
+    "hotel",
+    "advertising",
+    "news-tip",
+    "general",
+  ];
+  const defaultEnquiryType = allowedTypes.includes(params.type as EnquiryType)
+    ? (params.type as EnquiryType)
+    : "general";
+  const source = params.source?.startsWith("/") ? params.source : "/contact";
   const locale = await getLocale();
   const dict = await getDictionary(locale);
   const copy = pickCopy(locale, enCopy, teCopy);
@@ -263,7 +284,7 @@ export default async function ContactPage() {
                 <h2 className="text-2xl font-bold sm:text-3xl">{page.formTitle}</h2>
                 <p className="text-muted-foreground">{page.formDescription}</p>
               </div>
-              <ContactForm />
+              <ContactForm defaultEnquiryType={defaultEnquiryType} source={source} />
               <p className="text-sm text-muted-foreground">
                 {page.privacyStart}{" "}
                 <Link href="/privacy" className={proseLink}>
@@ -288,6 +309,23 @@ export default async function ContactPage() {
                       <span className="text-sm font-medium text-foreground">{page.email}</span>
                       <a href={`mailto:${siteConfig.email}`} className={cn("text-sm", proseLink)}>
                         {siteConfig.email}
+                      </a>
+                    </div>
+                  </div>
+
+                  <Separator />
+
+                  <div className="flex items-start gap-3">
+                    <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                      <PhoneIcon className="size-4" />
+                    </span>
+                    <div className="flex flex-col gap-0.5">
+                      <span className="text-sm font-medium text-foreground">{page.phone}</span>
+                      <a
+                        href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
+                        className={cn("text-sm", proseLink)}
+                      >
+                        {siteConfig.phone}
                       </a>
                     </div>
                   </div>
@@ -439,6 +477,7 @@ export default async function ContactPage() {
             "@id": `${siteConfig.url}/contact#contactpoint`,
             contactType: "Editorial, listings and advertising",
             email: siteConfig.email,
+            telephone: siteConfig.phone,
             url: absoluteUrl("/contact"),
             areaServed: [
               { "@type": "Place", name: "Bhogapuram, Vizianagaram District, Andhra Pradesh" },
@@ -453,7 +492,7 @@ export default async function ContactPage() {
             name: "Contact Bhogaapuram.com — List Your Property, Hotel or Advertise",
             description:
               "Contact Bhogaapuram.com to list a property or hotel near ASR International Airport, advertise to travellers and buyers, send a news tip, or suggest a correction.",
-            inLanguage: "en-IN",
+            inLanguage: locale === "te" ? "te-IN" : "en-IN",
             isPartOf: { "@id": SITE_ID },
             about: { "@id": ORG_ID },
             mainEntity: { "@id": ORG_ID },

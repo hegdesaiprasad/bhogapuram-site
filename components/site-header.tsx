@@ -64,7 +64,7 @@ export async function SiteHeader() {
           <div className="flex items-center gap-2">
             <LanguageSwitcher locale={locale} />
             <Link
-              href="/contact"
+              href="/contact?type=property&source=%2Fheader"
               className={cn(
                 buttonVariants({ size: "lg" }),
                 "hidden transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/20 sm:inline-flex",

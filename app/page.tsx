@@ -38,6 +38,7 @@ export const metadata: Metadata = buildMetadata({
     "Bhogapuram real estate before and after the ASR airport — land rates per sq yd, plots near VTZ, Denkada prices, VMRDA checks, hotels and North Andhra travel.",
   path: "/",
   keywords: keywordsFor("realEstate", "airport", "stay", "local"),
+  absoluteTitle: true,
 });
 
 /** Ads + CMS posts are live data. */
@@ -279,8 +280,14 @@ export default async function HomePage() {
           <CtaBand
             title={h.ctaTitle}
             description={h.ctaDesc}
-            primary={{ label: h.ctaPrimary, href: "/contact" }}
-            secondary={{ label: h.ctaSecondary, href: "/about" }}
+            primary={{
+              label: h.ctaPrimary,
+              href: "/contact?type=property&source=%2F",
+            }}
+            secondary={{
+              label: h.ctaSecondary,
+              href: "/contact?type=advertising&source=%2F",
+            }}
           />
         </div>
       </Section>

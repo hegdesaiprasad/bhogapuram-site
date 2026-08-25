@@ -52,11 +52,12 @@ import { pickCopy } from "@/lib/i18n/pick";
 import { keywordsFor } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Hotels & Stays Near Bhogapuram Airport",
+  title: "Hotels Near Bhogapuram Airport (VTZ): Stay Guide",
   description:
     "Where to stay near Bhogapuram airport (VTZ): area-by-area drive times, indicative room rates, OYO and Airbnb options, beach resorts, homestays and long stays.",
   path: "/hotels",
   keywords: keywordsFor("stay", "travel"),
+  absoluteTitle: true,
 });
 
 type StayArea = {
@@ -1167,7 +1168,10 @@ export default async function HotelsPage() {
           <CtaBand
             title={copy.cta.title}
             description={copy.cta.description}
-            primary={{ label: copy.cta.primary, href: "/contact" }}
+            primary={{
+              label: copy.cta.primary,
+              href: "/contact?type=hotel&source=%2Fhotels",
+            }}
             secondary={{
               label: copy.cta.secondary,
               href: "/blog/hotels-near-bhogapuram-airport",
