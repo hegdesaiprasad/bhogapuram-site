@@ -45,7 +45,7 @@ import { keywordsFor } from "@/lib/site";
 export const metadata: Metadata = buildMetadata({
   title: "Bhogapuram Airport (VTZ): ASR Complete Travel Guide",
   description:
-    "Alluri Sitarama Raju International Airport, Bhogapuram: opening date, IATA code VTZ, 3,800 m runway, 78,000 sq m terminal, capacity and how to reach it from Vizag.",
+    "Alluri Sitarama Raju International Airport at Bhogapuram: IATA code VTZ, 3,800 m runway, terminal capacity, flights, hotels and routes from Vizag.",
   path: "/airport",
   keywords: keywordsFor("airport", "local", "travel"),
   absoluteTitle: true,

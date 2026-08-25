@@ -43,7 +43,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = buildMetadata({
   title: "Contact Bhogaapuram: Listings, Hotels & Advertising",
   description:
-    "Contact Bhogaapuram.com to list a property or hotel near ASR International Airport, advertise to travellers and buyers, send a news tip, or suggest a correction.",
+    "Contact Bhogaapuram.com to list a property or hotel near ASR International Airport, advertise to travellers and buyers, send news tips, or suggest corrections.",
   path: "/contact",
   keywords: keywordsFor("local", "stay", "realEstate"),
   absoluteTitle: true,
@@ -491,7 +491,7 @@ export default async function ContactPage({
             url: absoluteUrl("/contact"),
             name: "Contact Bhogaapuram.com — List Your Property, Hotel or Advertise",
             description:
-              "Contact Bhogaapuram.com to list a property or hotel near ASR International Airport, advertise to travellers and buyers, send a news tip, or suggest a correction.",
+              "Contact Bhogaapuram.com to list a property or hotel near ASR International Airport, advertise to travellers and buyers, send news tips, or suggest corrections.",
             inLanguage: locale === "te" ? "te-IN" : "en-IN",
             isPartOf: { "@id": SITE_ID },
             about: { "@id": ORG_ID },

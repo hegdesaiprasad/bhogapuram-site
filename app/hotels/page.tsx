@@ -52,7 +52,7 @@ import { pickCopy } from "@/lib/i18n/pick";
 import { keywordsFor } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Hotels Near Bhogapuram Airport (VTZ): Stay Guide",
+  title: "Hotels Near Bhogapuram Airport (VTZ): 2026 Stay Guide",
   description:
     "Where to stay near Bhogapuram airport (VTZ): area-by-area drive times, indicative room rates, OYO and Airbnb options, beach resorts, homestays and long stays.",
   path: "/hotels",
