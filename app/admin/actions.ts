@@ -4,24 +4,9 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import type { ContentBlock } from "@/lib/cms-types";
-import { createServiceClient } from "@/lib/supabase/admin";
 import { isAdminEmail } from "@/lib/supabase/env";
+import { requireAdmin } from "@/lib/supabase/require-admin";
 import { createClient } from "@/lib/supabase/server";
-
-async function requireAdmin() {
-  const supabase = await createClient();
-  const { data, error } = await supabase.auth.getUser();
-  if (error || !data.user?.email) {
-    throw new Error("Not authenticated");
-  }
-  const role = (data.user.app_metadata as { role?: string } | undefined)?.role;
-  if (role !== "admin" && !isAdminEmail(data.user.email)) {
-    throw new Error("Not authorized");
-  }
-  // Service role for writes so ADMIN_EMAILS works without waiting on JWT app_metadata.
-  const admin = createServiceClient();
-  return { supabase, admin, user: data.user };
-}
 
 function slugify(input: string) {
   return input
@@ -176,6 +161,25 @@ export async function deleteAd(formData: FormData) {
   revalidatePath("/");
   revalidatePath("/admin/ads");
   redirect("/admin/ads");
+}
+
+export async function setLeadRead(formData: FormData) {
+  const { admin } = await requireAdmin();
+  const id = String(formData.get("id") ?? "");
+  const isRead = String(formData.get("is_read") ?? "") === "true";
+  const { error } = await admin.from("leads").update({ is_read: isRead }).eq("id", id);
+  if (error) throw new Error(error.message);
+  revalidatePath("/admin");
+  revalidatePath("/admin/leads");
+}
+
+export async function deleteLead(formData: FormData) {
+  const { admin } = await requireAdmin();
+  const id = String(formData.get("id") ?? "");
+  const { error } = await admin.from("leads").delete().eq("id", id);
+  if (error) throw new Error(error.message);
+  revalidatePath("/admin");
+  revalidatePath("/admin/leads");
 }
 
 export async function uploadMedia(formData: FormData) {

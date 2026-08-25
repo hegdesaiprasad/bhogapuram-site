@@ -3,16 +3,19 @@
 ## What you get
 
 - `/admin` — sign-in protected admin panel
+- `/admin/leads` — newest-first enquiry inbox with type filters, read state and delete
 - **Blog posts** with body blocks: paragraph, heading, image upload, video upload, YouTube URL
 - **Commercial ads** for homepage slots:
   - `home_after_overview`
   - `home_before_guides`
   - `home_cta`
 - Existing in-repo TSX blog posts still work; CMS published posts are merged in
+- Contact, property, hotel, advertising and news-tip forms persist to `public.leads`
 
 ## Credentials to provide
 
-Create a Supabase project, then send / set these in `.env.local` (and Vercel env):
+Create a Supabase project, then set these in `.env.local` and in the matching
+Vercel project environments (Production, Preview and Development as needed):
 
 ```bash
 NEXT_PUBLIC_SUPABASE_URL=
@@ -24,7 +27,9 @@ ADMIN_EMAILS=you@example.com
 ## One-time Supabase setup
 
 1. Open **SQL Editor** in Supabase
-2. Paste and run `supabase/migrations/20260824170637_cms_posts_ads.sql`
+2. Run these migrations in order:
+   - `supabase/migrations/20260824170637_cms_posts_ads.sql`
+   - `supabase/migrations/20260825112207_leads.sql`
 3. **Authentication → Users** → add your admin user (email/password)
 4. Set admin role (SQL Editor):
 
@@ -42,3 +47,8 @@ where email = 'you@example.com';
 - Media uploads go to Storage buckets `post-media` and `ad-media` (created by the migration)
 - Homepage ad bands render only when an active ad exists for that slot
 - Marking `app_metadata.role = admin` is required for RLS write policies
+- Public lead submissions use a validated Server Action, service role, a honeypot and
+  a ten-minute email/user-agent rate limit. The browser never receives the service key.
+- `public.leads` has RLS enabled and no public insert/select policy. Admin reads,
+  read-state updates and deletes happen only after a fresh session + `ADMIN_EMAILS`
+  or `app_metadata.role = admin` check.

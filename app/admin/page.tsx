@@ -2,12 +2,17 @@ import Link from "next/link";
 
 import { listAdsForAdmin, listAllCmsPostsForAdmin } from "@/lib/cms";
 import { buttonVariants } from "@/components/ui/button";
+import { countUnreadLeadsForAdmin } from "@/lib/leads";
 import { cn } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminDashboardPage() {
-  const [posts, ads] = await Promise.all([listAllCmsPostsForAdmin(), listAdsForAdmin()]);
+  const [posts, ads, unreadLeads] = await Promise.all([
+    listAllCmsPostsForAdmin(),
+    listAdsForAdmin(),
+    countUnreadLeadsForAdmin().catch(() => null),
+  ]);
   const published = posts.filter((p) => p.status === "published").length;
   const activeAds = ads.filter((a) => a.active).length;
 
@@ -20,11 +25,12 @@ export default async function AdminDashboardPage() {
         </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[
           { label: "Posts", value: posts.length },
           { label: "Published", value: published },
           { label: "Active ads", value: activeAds },
+          { label: "Unread leads", value: unreadLeads ?? "Run SQL" },
         ].map((card) => (
           <div key={card.label} className="rounded-2xl border bg-background p-5 shadow-sm">
             <p className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
@@ -36,6 +42,9 @@ export default async function AdminDashboardPage() {
       </div>
 
       <div className="flex flex-wrap gap-3">
+        <Link href="/admin/leads" className={cn(buttonVariants({ size: "lg" }))}>
+          View leads
+        </Link>
         <Link href="/admin/posts/new" className={cn(buttonVariants({ size: "lg" }))}>
           New blog post
         </Link>

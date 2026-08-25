@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { signOutAdmin } from "@/app/admin/actions";
@@ -9,8 +10,14 @@ import { cn } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
+export const metadata: Metadata = {
+  title: "Bhogaapuram Admin",
+  robots: { index: false, follow: false },
+};
+
 const nav = [
   { href: "/admin", label: "Dashboard" },
+  { href: "/admin/leads", label: "Leads" },
   { href: "/admin/posts", label: "Blog posts" },
   { href: "/admin/ads", label: "Commercial ads" },
 ];

@@ -76,6 +76,7 @@ export const en = {
       "The independent guide to Bhogapuram, Andhra Pradesh — airport news, real estate and land prices, hotels and stays, and the best places to visit across North Andhra.",
     getUpdates: "Get Bhogapuram updates",
     popularSearches: "Popular searches",
+    advertise: "Advertise with us",
     copyright:
       "Independent information portal — not affiliated with GMR, AAI or any government body.",
     columns: {
@@ -249,7 +250,7 @@ export const en = {
     ctaDesc:
       "Reach buyers and travellers already searching Bhogapuram real estate, hotels near VTZ and land rates per square yard.",
     ctaPrimary: "List your property",
-    ctaSecondary: "About this desk",
+    ctaSecondary: "Advertise with us",
     faqs: [
       {
         question: "How much is land in Bhogapuram after the airport opened?",
@@ -346,6 +347,8 @@ export const en = {
     messageHint:
       "Please do not send documents, payment details or identity proofs through this form.",
     send: "Send message",
+    sending: "Saving enquiry…",
+    submitFailed: "Message not sent",
     replyNote: "We reply to most enquiries within two working days.",
   },
   airportFacts: {

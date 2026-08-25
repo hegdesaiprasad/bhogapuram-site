@@ -1,9 +1,14 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
-import { CircleCheckIcon, SendIcon } from "lucide-react";
+import { useActionState, useEffect, useId, useState } from "react";
+import { CircleAlertIcon, CircleCheckIcon, LoaderCircleIcon, SendIcon } from "lucide-react";
 import { toast } from "sonner";
 
+import {
+  initialLeadFormState,
+  submitLead,
+  type EnquiryType,
+} from "@/app/contact/actions";
 import { Button } from "@/components/ui/button";
 import {
   Field,
@@ -22,13 +27,34 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { useI18n } from "@/lib/i18n/context";
 
-export function ContactForm() {
+type ContactFormProps = {
+  defaultEnquiryType?: EnquiryType;
+  source?: string;
+};
+
+export function ContactForm(props: ContactFormProps) {
+  const [formKey, setFormKey] = useState(0);
+
+  return (
+    <ContactFormFields
+      key={formKey}
+      {...props}
+      onReset={() => setFormKey((key) => key + 1)}
+    />
+  );
+}
+
+function ContactFormFields({
+  defaultEnquiryType = "general",
+  source = "/contact",
+  onReset,
+}: ContactFormProps & { onReset: () => void }) {
   const uid = useId();
   const { dictionary } = useI18n();
   const t = dictionary.contactForm;
-  const enquiryTypes = t.enquiryTypes;
-  const [enquiryType, setEnquiryType] = useState("");
-  const [sentTo, setSentTo] = useState<{ name: string; email: string } | null>(null);
+  const enquiryTypeOptions = t.enquiryTypes;
+  const [enquiryType, setEnquiryType] = useState<EnquiryType>(defaultEnquiryType);
+  const [state, formAction, pending] = useActionState(submitLead, initialLeadFormState);
 
   const nameId = `${uid}-name`;
   const emailId = `${uid}-email`;
@@ -38,31 +64,17 @@ export function ContactForm() {
   const cityId = `${uid}-city`;
   const messageId = `${uid}-message`;
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-
-    const formData = new FormData(event.currentTarget);
-    const name = String(formData.get("name") ?? "").trim();
-    const email = String(formData.get("email") ?? "").trim();
-
-    if (!enquiryType) {
-      toast.error(t.chooseType, {
-        description: t.chooseTypeDesc,
-      });
-      return;
+  useEffect(() => {
+    if (state.status === "success") {
+      toast.success(t.sentTitle, { description: t.sentToast });
+    } else if (state.status === "error") {
+      toast.error(t.submitFailed, { description: state.message });
     }
+  }, [state, t.sentTitle, t.sentToast, t.submitFailed]);
 
-    setSentTo({ name, email });
-    setEnquiryType("");
-
-    toast.success(t.sentTitle, {
-      description: t.sentToast,
-    });
-  }
-
-  if (sentTo) {
-    const first = sentTo.name ? `, ${sentTo.name.split(" ")[0]}` : "";
-    const emailBit = sentTo.email ? `, ${sentTo.email}` : "";
+  if (state.status === "success") {
+    const first = state.name ? `, ${state.name.split(" ")[0]}` : "";
+    const emailBit = state.email ? `, ${state.email}` : "";
     return (
       <div
         role="status"
@@ -80,7 +92,7 @@ export function ContactForm() {
             {t.thankYouBody.replace("{email}", emailBit)}
           </p>
         </div>
-        <Button type="button" variant="outline" onClick={() => setSentTo(null)}>
+        <Button type="button" variant="outline" onClick={onReset}>
           {t.sendAnother}
         </Button>
       </div>
@@ -88,12 +100,33 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+    <form action={formAction} className="flex flex-col gap-6">
+      <input type="hidden" name="enquiry_type" value={enquiryType} />
+      <input type="hidden" name="source" value={source} />
+      <div className="absolute -left-[10000px] top-auto size-px overflow-hidden" aria-hidden>
+        <label htmlFor={`${uid}-website`}>Website</label>
+        <input
+          id={`${uid}-website`}
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+
       <FieldGroup>
         <div className="grid gap-5 sm:grid-cols-2">
           <Field>
             <FieldLabel htmlFor={nameId}>{t.yourName}</FieldLabel>
-            <Input id={nameId} name="name" autoComplete="name" required placeholder="Ramesh Kumar" />
+            <Input
+              id={nameId}
+              name="name"
+              autoComplete="name"
+              required
+              minLength={2}
+              maxLength={120}
+              placeholder="Ramesh Kumar"
+            />
           </Field>
 
           <Field>
@@ -104,6 +137,7 @@ export function ContactForm() {
               type="email"
               autoComplete="email"
               required
+              maxLength={320}
               placeholder="you@example.com"
             />
           </Field>
@@ -116,6 +150,7 @@ export function ContactForm() {
               type="tel"
               autoComplete="tel"
               inputMode="tel"
+              maxLength={40}
               placeholder="+91 98480 00000"
             />
             <FieldDescription>{t.phoneHint}</FieldDescription>
@@ -127,6 +162,7 @@ export function ContactForm() {
               id={cityId}
               name="city"
               autoComplete="address-level2"
+              maxLength={120}
               placeholder="Visakhapatnam"
             />
             <FieldDescription>{t.cityHint}</FieldDescription>
@@ -138,10 +174,19 @@ export function ContactForm() {
             {t.enquiryType}
           </FieldLabel>
           <Select
-            items={[...enquiryTypes]}
-            name="enquiryType"
+            items={[...enquiryTypeOptions]}
             value={enquiryType}
-            onValueChange={(value) => setEnquiryType(typeof value === "string" ? value : "")}
+            onValueChange={(value) => {
+              if (
+                value === "property" ||
+                value === "hotel" ||
+                value === "advertising" ||
+                value === "news-tip" ||
+                value === "general"
+              ) {
+                setEnquiryType(value);
+              }
+            }}
           >
             <SelectTrigger
               id={typeId}
@@ -151,7 +196,7 @@ export function ContactForm() {
               <SelectValue placeholder={t.chooseMatch} />
             </SelectTrigger>
             <SelectContent>
-              {enquiryTypes.map((type) => (
+              {enquiryTypeOptions.map((type) => (
                 <SelectItem key={type.value} value={type.value}>
                   {type.label}
                 </SelectItem>
@@ -167,6 +212,8 @@ export function ContactForm() {
             id={messageId}
             name="message"
             required
+            minLength={10}
+            maxLength={5000}
             rows={6}
             className="min-h-32"
             placeholder={t.messagePlaceholder}
@@ -175,10 +222,25 @@ export function ContactForm() {
         </Field>
       </FieldGroup>
 
+      {state.status === "error" ? (
+        <div
+          role="alert"
+          aria-live="polite"
+          className="flex items-start gap-3 rounded-xl border border-destructive/30 bg-destructive/8 p-4 text-sm text-foreground"
+        >
+          <CircleAlertIcon className="mt-0.5 size-4 shrink-0 text-destructive" />
+          <p>{state.message}</p>
+        </div>
+      ) : null}
+
       <div className="flex flex-wrap items-center gap-4">
-        <Button type="submit" size="lg">
-          <SendIcon data-icon="inline-start" />
-          {t.send}
+        <Button type="submit" size="lg" disabled={pending}>
+          {pending ? (
+            <LoaderCircleIcon className="animate-spin" data-icon="inline-start" />
+          ) : (
+            <SendIcon data-icon="inline-start" />
+          )}
+          {pending ? t.sending : t.send}
         </Button>
         <p className="text-sm text-muted-foreground">{t.replyNote}</p>
       </div>
