@@ -239,7 +239,7 @@ export default function AirportPage() {
 
       <Section>
         <div className="container-page grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-start">
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-5 lg:sticky lg:top-24">
             <SectionHeading
               eyebrow="Overview"
               title="Why this airport matters"
@@ -339,6 +339,28 @@ export default function AirportPage() {
                   <p className="pt-1 text-sm font-semibold text-foreground">{item.v}</p>
                 </Link>
               ))}
+            </div>
+
+            <div className="overflow-hidden rounded-2xl border bg-card">
+              <iframe
+                title="Map of Alluri Sitarama Raju International Airport, Bhogapuram"
+                src={`https://maps.google.com/maps?q=${encodeURIComponent(
+                  `${airport.officialName} Bhogapuram`
+                )}&z=11&output=embed`}
+                className="h-52 w-full border-0 sm:h-60"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+              <p className="px-4 py-3 text-xs leading-relaxed text-muted-foreground">
+                Bhogapuram, Vizianagaram district, off NH-16 — about 40–45 km from
+                Visakhapatnam.{" "}
+                <Link
+                  href="/blog/bhogapuram-airport-to-vizag-distance"
+                  className="font-medium text-primary hover:underline"
+                >
+                  Distance from Vizag →
+                </Link>
+              </p>
             </div>
           </div>
 
