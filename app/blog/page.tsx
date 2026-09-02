@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
 import { PostCard } from "@/components/post-card";
 import { Separator } from "@/components/ui/separator";
-import { allCategories, allPosts, getFeaturedPosts } from "@/lib/blog";
+import { allCategories, allPosts } from "@/lib/blog";
 import { breadcrumbSchema, buildMetadata, graph, itemListSchema } from "@/lib/seo";
 import { keywordsFor } from "@/lib/site";
 
@@ -19,7 +19,8 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function BlogIndexPage() {
-  const [lead, ...rest] = getFeaturedPosts(allPosts.length);
+  const lead = allPosts[0];
+  const rest = allPosts.slice(1);
   const crumbs = [
     { name: "Home", href: "/" },
     { name: "Blog", href: "/blog" },

@@ -36,5 +36,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: post.featured ? 0.85 : 0.75,
   }));
 
-  return [...pages, ...posts];
+  const discovery: MetadataRoute.Sitemap = [
+    {
+      url: `${siteConfig.url}/llms.txt`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.4,
+    },
+    {
+      url: `${siteConfig.url}/llm.txt`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.3,
+    },
+    {
+      url: `${siteConfig.url}/feed.xml`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.4,
+    },
+  ];
+
+  return [...pages, ...posts, ...discovery];
 }

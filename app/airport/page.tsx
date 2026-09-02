@@ -146,7 +146,17 @@ const faqs = [
   {
     question: "What is the IATA code of Bhogapuram airport?",
     answer:
-      "The IATA code is VTZ. That code previously belonged to the Visakhapatnam civil enclave at INS Dega and was transferred to the Alluri Sitarama Raju International Airport at Bhogapuram with effect from 12:01 am on 17 August 2026, so VTZ now resolves to the new airport in airline and booking systems.",
+      "The IATA code is VTZ and the ICAO code is VOVI. VTZ previously belonged to the Visakhapatnam civil enclave at INS Dega and was transferred to Alluri Sitarama Raju International Airport at Bhogapuram at 12:01 am on 17 August 2026.",
+  },
+  {
+    question: "Is Bhogapuram airport started?",
+    answer:
+      "Yes. Scheduled commercial flights have been operating from 17 August 2026. The ceremonial inauguration was on 1 August 2026. Book using VTZ.",
+  },
+  {
+    question: "Which airlines offer flights from Bhogapuram Airport?",
+    answer:
+      "IndiGo, Air India, Air India Express, Scoot and India One Air have operated from Bhogapuram since opening day. IndiGo flew the first arrival from Hyderabad; Scoot flies Singapore; IndiGo also flies Abu Dhabi. Confirm your date on the airline website.",
   },
   {
     question: "Where exactly is Bhogapuram airport located?",
@@ -200,8 +210,9 @@ export default function AirportPage() {
         crumbs={crumbs}
         badges={[
           "Inaugurated 1 August 2026",
-          "Flights from 17 August 2026",
           "IATA: VTZ",
+          "ICAO: VOVI",
+          "Open for flights",
           "Vizianagaram district",
         ]}
       >
@@ -442,6 +453,28 @@ export default function AirportPage() {
             >
               Full transport guide: distances, routes and travel times →
             </Link>
+          </div>
+
+          <div className="mt-10">
+            <h2 className="mb-4 text-xl font-bold sm:text-2xl">Most searched Bhogapuram airport questions</h2>
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {[
+                { href: "/blog/flights-from-bhogapuram-airport", label: "Flights from Bhogapuram Airport" },
+                { href: "/blog/bhogapuram-airport-code", label: "Bhogapuram airport code (VTZ / VOVI)" },
+                { href: "/blog/bhogapuram-airport-to-vizag-distance", label: "Bhogapuram airport to Vizag distance" },
+                { href: "/blog/bhogapuram-airport-opening-date", label: "Bhogapuram airport opening date" },
+                { href: "/blog/is-bhogapuram-airport-started", label: "Is Bhogapuram airport started?" },
+                { href: "/blog/bhogapuram-airport-which-district", label: "Bhogapuram airport which district" },
+                { href: "/blog/where-is-bhogapuram-airport-situated", label: "Where is Bhogapuram Airport situated?" },
+                { href: "/blog/which-airlines-offer-flights-from-bhogapuram-airport", label: "Which airlines offer flights?" },
+              ].map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="text-sm font-medium text-primary hover:underline">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </Section>

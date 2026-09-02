@@ -49,6 +49,31 @@ const faqGroups: FaqGroup[] = [
           "The official name is Alluri Sitarama Raju International Airport, shortened to ASR International Airport. The Ministry of Civil Aviation confirmed the renaming in a gazette notification in July 2026; until then the project was known as Bhogapuram International Airport or the Bhogapuram Greenfield Airport. It is named after Alluri Sitarama Raju, the tribal freedom fighter of Andhra Pradesh, and it operates under the IATA code VTZ.",
       },
       {
+        question: "Is Bhogapuram airport started?",
+        answer:
+          "Yes. Alluri Sitarama Raju International Airport at Bhogapuram is open. It was inaugurated on 1 August 2026 by Prime Minister Narendra Modi, and scheduled commercial flights began on 17 August 2026 under the IATA code VTZ. The old Visakhapatnam civil enclave at INS Dega no longer handles scheduled passenger flights.",
+      },
+      {
+        question: "Bhogapuram airport started in which year?",
+        answer:
+          "2026. The airport was inaugurated on 1 August 2026 and started scheduled commercial flights on 17 August 2026. Main construction ran from November 2023 through 2026.",
+      },
+      {
+        question: "Where is Bhogapuram Airport situated?",
+        answer:
+          "Alluri Sitarama Raju International Airport is situated at Bhogapuram in Vizianagaram district, Andhra Pradesh, India, off National Highway 16, PIN 535216, about 40 to 45 km north-east of Visakhapatnam. Coordinates are approximately 17°58′34″N 83°30′14″E.",
+      },
+      {
+        question: "Bhogapuram airport which district?",
+        answer:
+          "Vizianagaram district, Andhra Pradesh — not Visakhapatnam district. Tickets often still say Visakhapatnam (VTZ) because that IATA city label transferred with the code on 17 August 2026.",
+      },
+      {
+        question: "Which city is near to Bhogapuram airport?",
+        answer:
+          "Visakhapatnam (Vizag) is the nearest major city, about 40 to 45 km away. Vizianagaram town is closer by drive time, roughly 20 to 30 minutes. Bheemunipatnam (Bhimli) is about 30 minutes, and Srikakulam about 75 to 85 km north on NH-16.",
+      },
+      {
         question: "Where exactly is Alluri Sitarama Raju International Airport?",
         answer:
           "Alluri Sitarama Raju International Airport (ASR International Airport, IATA: VTZ) is at Bhogapuram in Vizianagaram district, Andhra Pradesh, PIN code 535216. The site lies on the coastal belt between Visakhapatnam and Srikakulam, roughly 40 to 45 km north-east of Visakhapatnam city and about an hour by road along NH-16. The airport occupies 2,203 acres, including around 500 acres held back for future expansion.",
@@ -56,7 +81,7 @@ const faqGroups: FaqGroup[] = [
       {
         question: "When did Bhogapuram airport open?",
         answer:
-          "Alluri Sitarama Raju International Airport at Bhogapuram was inaugurated on Saturday, 1 August 2026 by Prime Minister Narendra Modi. Scheduled commercial flights begin a fortnight later, on Sunday, 17 August 2026, when the IATA code VTZ transfers across from the existing Visakhapatnam airport. The inauguration date and the first-flight date are two separate events, two weeks apart.",
+          "Alluri Sitarama Raju International Airport at Bhogapuram was inaugurated on Saturday, 1 August 2026 by Prime Minister Narendra Modi. Scheduled commercial flights began a fortnight later, on Sunday, 17 August 2026, when the IATA code VTZ transferred across from the existing Visakhapatnam airport. The inauguration date and the first-flight date are two separate events, two weeks apart.",
       },
       {
         question: "Who inaugurated Bhogapuram airport and what was the programme?",
@@ -71,7 +96,7 @@ const faqGroups: FaqGroup[] = [
       {
         question: "What is the airport code for Bhogapuram airport?",
         answer:
-          "The IATA code for Alluri Sitarama Raju International Airport at Bhogapuram is VTZ. The code was not newly created: it transferred from the existing Visakhapatnam airport at 12:01 am on 17 August 2026, the day scheduled commercial operations moved to Bhogapuram. If you are booking a flight to or from Visakhapatnam after that date, VTZ now means Bhogapuram rather than the civil enclave at INS Dega.",
+          "The IATA code is VTZ and the ICAO code is VOVI. VTZ transferred from the existing Visakhapatnam airport at 12:01 am on 17 August 2026. If you are booking a flight to or from Visakhapatnam after that date, VTZ means Bhogapuram rather than the civil enclave at INS Dega.",
       },
       {
         question: "How long is the runway at Bhogapuram airport?",
@@ -105,6 +130,8 @@ const faqGroups: FaqGroup[] = [
       },
     ],
     further: [
+      { label: "Is the airport started?", href: "/blog/is-bhogapuram-airport-started" },
+      { label: "Opening date", href: "/blog/bhogapuram-airport-opening-date" },
       { label: "Full ASR International Airport guide", href: "/airport" },
       { label: "Complete airport guide", href: "/blog/asr-international-airport-complete-guide" },
       { label: "Inauguration day explained", href: "/blog/bhogapuram-airport-inauguration-pm-modi" },
@@ -119,9 +146,9 @@ const faqGroups: FaqGroup[] = [
       "When flights start, what happens to the old Visakhapatnam airport, and how to actually reach Bhogapuram by road or rail.",
     items: [
       {
-        question: "When do flights start from Bhogapuram airport?",
+        question: "When did flights start from Bhogapuram airport?",
         answer:
-          "Scheduled commercial flights start from Alluri Sitarama Raju International Airport at Bhogapuram on Sunday, 17 August 2026. That is the date the IATA code VTZ moves across from the existing Visakhapatnam airport, so tickets issued for VTZ from 17 August 2026 onwards are for Bhogapuram. Always confirm the departure airport shown on your booking, and with your airline, before you travel.",
+          "Scheduled commercial flights started from Alluri Sitarama Raju International Airport at Bhogapuram on Sunday, 17 August 2026. The IATA code VTZ moved across from the existing Visakhapatnam airport at 12:01 am that day. The first arrival was IndiGo 6E 6408 from Hyderabad. Always confirm the departure airport shown on your booking before you travel.",
       },
       {
         question: "What happens to the old Visakhapatnam airport at INS Dega?",
@@ -149,9 +176,9 @@ const faqGroups: FaqGroup[] = [
           "Alluri Sitarama Raju International Airport has kerbside drop-off and on-site car parking as part of its Phase 1 landside plan, alongside the 78,000 sq m passenger terminal. Detailed parking tariffs and long-stay options had not been published by the operator, GMR Visakhapatnam International Airport Limited, as of 31 July 2026. If you are leaving a car for several days, confirm current rates with the operator first.",
       },
       {
-        question: "Which airlines will fly from Bhogapuram airport?",
+        question: "Which airlines offer flights from Bhogapuram Airport?",
         answer:
-          "Airlines publish schedules for Alluri Sitarama Raju International Airport close to the 17 August 2026 start of commercial operations. Because the IATA code VTZ transfers from the existing Visakhapatnam airport, services currently listed as Visakhapatnam flights are expected to operate from Bhogapuram from that date. Routes and timings change, so check your airline directly or follow our news page before booking.",
+          "IndiGo, Air India, Air India Express, Scoot and India One Air have offered flights from Bhogapuram since 17 August 2026. IndiGo operated the first arrival from Hyderabad and flies Abu Dhabi; Scoot operates Singapore; Air India shifted its Visakhapatnam network including Delhi. Confirm live timings on the airline website — routes change.",
       },
       {
         question: "Will Bhogapuram airport have international flights?",
@@ -160,6 +187,9 @@ const faqGroups: FaqGroup[] = [
       },
     ],
     further: [
+      { label: "Flights from Bhogapuram", href: "/blog/flights-from-bhogapuram-airport" },
+      { label: "Airport code VTZ / VOVI", href: "/blog/bhogapuram-airport-code" },
+      { label: "Which airlines fly", href: "/blog/which-airlines-offer-flights-from-bhogapuram-airport" },
       { label: "Flights and the VTZ code shift", href: "/blog/bhogapuram-airport-flights-vtz-code-shift" },
       { label: "How to reach the airport from Vizag", href: "/blog/how-to-reach-bhogapuram-airport-from-visakhapatnam" },
       { label: "Airport facilities and terminal", href: "/airport" },

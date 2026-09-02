@@ -25,7 +25,7 @@ const nextConfig: NextConfig = {
       {
         // Crawlers re-request these constantly; a short shared cache keeps them
         // fresh on publish while sparing the origin during a traffic spike.
-        source: "/:path(sitemap.xml|robots.txt|feed.xml|llms.txt)",
+        source: "/:path(sitemap.xml|robots.txt|feed.xml|llms.txt|llm.txt)",
         headers: [
           {
             key: "Cache-Control",
@@ -46,6 +46,7 @@ const nextConfig: NextConfig = {
       { source: "/realestate", destination: "/real-estate", permanent: true },
       { source: "/tourism", destination: "/tourist-places", permanent: true },
       { source: "/faqs", destination: "/faq", permanent: true },
+      { source: "/llms-full.txt", destination: "/llms.txt", permanent: false },
     ];
   },
 };

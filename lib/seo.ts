@@ -166,8 +166,10 @@ export function airportSchema(): Json {
     name: airport.officialName,
     alternateName: [...airport.aliases],
     iataCode: airport.iata,
+    icaoCode: airport.icao,
     url: absoluteUrl("/airport"),
-    description: `${airport.officialName} (${airport.iata}) at Bhogapuram, Vizianagaram district, is Andhra Pradesh's first greenfield international airport after state bifurcation. Inaugurated by ${airport.inauguratedBy} on ${airport.inaugurationDateLabel}, with commercial flights from ${airport.commercialOpsLabel}.`,
+    sameAs: [airport.wikipedia],
+    description: `${airport.officialName} (${airport.iata} / ${airport.icao}) at Bhogapuram, Vizianagaram district, is Andhra Pradesh's first greenfield international airport after state bifurcation. Inaugurated by ${airport.inauguratedBy} on ${airport.inaugurationDateLabel}, with commercial flights from ${airport.commercialOpsLabel}.`,
     address: {
       "@type": "PostalAddress",
       streetAddress: "Bhogapuram",
@@ -180,6 +182,10 @@ export function airportSchema(): Json {
       "@type": "GeoCoordinates",
       latitude: geo.latitude,
       longitude: geo.longitude,
+    },
+    containedInPlace: {
+      "@type": "AdministrativeArea",
+      name: "Vizianagaram district, Andhra Pradesh, India",
     },
     openingDate: airport.commercialOpsDate,
   };

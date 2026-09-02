@@ -28,6 +28,10 @@ const routes = [
   "/blog/tourist-places-near-bhogapuram-airport",
   "/blog/who-was-alluri-sitarama-raju",
   "/blog/bhogapuram-aerotropolis-jobs-economic-impact",
+  "/blog/flights-from-bhogapuram-airport",
+  "/blog/bhogapuram-airport-code",
+  "/blog/is-bhogapuram-airport-started",
+  "/blog/bhogapuram-airport-opening-date",
 ];
 
 const pick = (html, re) => {
@@ -102,4 +106,33 @@ console.log(
     ? `\nAll ${routes.length} routes passed SEO checks.`
     : `\n${failures} route(s) have problems.`
 );
+
+const crawlerFiles = ["/robots.txt", "/llms.txt", "/llm.txt", "/sitemap.xml"];
+for (const path of crawlerFiles) {
+  const res = await fetch(base + path);
+  const text = await res.text();
+  const crawlerProblems = [];
+  if (res.status !== 200) crawlerProblems.push(`status ${res.status}`);
+  if (path === "/robots.txt") {
+    if (!/Allow:\s*\//i.test(text)) crawlerProblems.push("missing Allow: /");
+    if (!/Sitemap:/i.test(text)) crawlerProblems.push("missing Sitemap");
+    if (!/GPTBot/i.test(text)) crawlerProblems.push("missing GPTBot");
+  }
+  if (path === "/llms.txt" || path === "/llm.txt") {
+    if (!/Bhogaapuram\.com/.test(text)) crawlerProblems.push("missing site title");
+    if (!/VTZ/.test(text)) crawlerProblems.push("missing VTZ");
+    if (!/Canonical answers/.test(text)) crawlerProblems.push("missing canonical answers");
+  }
+  if (path === "/sitemap.xml") {
+    if (!/bhogapuram-airport-code/.test(text)) crawlerProblems.push("missing new blog slugs");
+    if (!/llms\.txt/.test(text)) crawlerProblems.push("missing llms.txt");
+  }
+  if (crawlerProblems.length) {
+    failures++;
+    console.error(`${path}: ${crawlerProblems.join(", ")}`);
+  } else {
+    console.log(`${path}: ok (${text.length} bytes)`);
+  }
+}
+
 process.exit(failures === 0 ? 0 : 1);

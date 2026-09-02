@@ -49,8 +49,8 @@ export const metadata: Metadata = buildMetadata({
   keywords: keywordsFor("airport", "local"),
 });
 
-const LAST_UPDATED = "2026-07-31";
-const LAST_UPDATED_LABEL = "31 July 2026";
+const LAST_UPDATED = "2026-09-02";
+const LAST_UPDATED_LABEL = "2 September 2026";
 
 /* -------------------------------------------------------------------------- */
 /*  News timeline — every entry traceable to the verified fact sheet           */
@@ -75,6 +75,20 @@ type NewsItem = {
 };
 
 const newsItems: NewsItem[] = [
+  {
+    id: "commercial-ops",
+    date: "2026-08-17",
+    dateLabel: "17 August 2026",
+    category: "Flights",
+    headline:
+      "Commercial flights start at Bhogapuram: IndiGo 6E 6408 from Hyderabad is the first arrival",
+    summary:
+      "Alluri Sitarama Raju International Airport begins scheduled commercial operations. The IATA code VTZ transfers from INS Dega at 12:01 am. IndiGo 6E 6408 from Hyderabad is the first arrival; 6E 9051 to Hyderabad is listed as the first departure. Scoot operates Singapore and IndiGo operates Abu Dhabi among the opening international services. Air India, Air India Express and India One Air also operate. The last scheduled flight from the old Visakhapatnam airport was IndiGo 6E 2018 to Delhi at 10:45 pm on 16 August.",
+    link: {
+      label: "Flights from Bhogapuram Airport",
+      href: "/blog/flights-from-bhogapuram-airport",
+    },
+  },
   {
     id: "inauguration",
     date: "2026-08-01",
@@ -205,7 +219,12 @@ const faqs = [
   {
     question: "When do commercial flights start at Bhogapuram airport?",
     answer:
-      "Commercial flights begin on Sunday, 17 August 2026, sixteen days after the inauguration. The gap between the two dates is normal for a new airport: it allows the operator to complete trials, staffing and systems checks before passengers arrive. Until 16 August 2026, scheduled flights continue to operate from the Visakhapatnam civil enclave at INS Dega.",
+      "Commercial flights began on Sunday, 17 August 2026, sixteen days after the inauguration. The first arrival was IndiGo 6E 6408 from Hyderabad. The IATA code VTZ transferred at 12:01 am that day. Scheduled flights no longer operate from the Visakhapatnam civil enclave at INS Dega.",
+  },
+  {
+    question: "Is Bhogapuram airport started?",
+    answer:
+      "Yes. The airport is open for scheduled commercial flights from 17 August 2026. Book using code VTZ. IndiGo, Air India, Air India Express, Scoot and India One Air have been among the airlines operating.",
   },
   {
     question: "Which airport does the VTZ code refer to now?",
@@ -306,10 +325,11 @@ export default function NewsPage() {
           <QuickAnswer question="What is the latest on Bhogapuram airport?">
             <p>
               Alluri Sitarama Raju International Airport (ASR International Airport, IATA: VTZ) at
-              Bhogapuram is inaugurated by Prime Minister Narendra Modi on Saturday, 1 August
-              2026, alongside projects worth over ₹17,900 crore. Commercial flights begin on
-              Sunday, 17 August 2026, when the VTZ code transfers from the Visakhapatnam civil
-              enclave at INS Dega at 12:01 am.
+              Bhogapuram was inaugurated by Prime Minister Narendra Modi on Saturday, 1 August
+              2026, alongside projects worth over ₹17,900 crore. Commercial flights began on
+              Sunday, 17 August 2026, when the VTZ code transferred from the Visakhapatnam civil
+              enclave at INS Dega at 12:01 am. IndiGo, Air India, Air India Express, Scoot and
+              India One Air have been operating from the new terminal.
             </p>
           </QuickAnswer>
 

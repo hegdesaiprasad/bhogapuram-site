@@ -54,7 +54,10 @@ export const metadata: Metadata = {
   category: "travel",
   alternates: {
     canonical: "/",
-    types: { "application/rss+xml": "/feed.xml" },
+    types: {
+      "application/rss+xml": "/feed.xml",
+      "text/plain": "/llms.txt",
+    },
   },
   robots: {
     index: true,

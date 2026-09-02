@@ -16,21 +16,21 @@ import { footerNav, siteConfig } from "@/lib/site";
  * This is deliberate: it gives Google an anchor-text map of the whole site.
  */
 const popularSearches: { label: string; href: string }[] = [
-  { label: "Bhogapuram airport opening date", href: "/airport" },
-  { label: "Bhogapuram airport flights", href: "/blog/bhogapuram-airport-flights-vtz-code-shift" },
+  { label: "Flights from Bhogapuram airport", href: "/blog/flights-from-bhogapuram-airport" },
+  { label: "Bhogapuram airport code", href: "/blog/bhogapuram-airport-code" },
+  { label: "Bhogapuram airport to Vizag distance", href: "/blog/bhogapuram-airport-to-vizag-distance" },
+  { label: "Bhogapuram airport opening date", href: "/blog/bhogapuram-airport-opening-date" },
+  { label: "Bhogapuram airport started in which year", href: "/blog/bhogapuram-airport-started-in-which-year" },
+  { label: "Is Bhogapuram airport started?", href: "/blog/is-bhogapuram-airport-started" },
+  { label: "Bhogapuram airport which district", href: "/blog/bhogapuram-airport-which-district" },
+  { label: "Where is Bhogapuram Airport situated?", href: "/blog/where-is-bhogapuram-airport-situated" },
+  { label: "Which city is near to Bhogapuram airport?", href: "/blog/which-city-is-near-to-bhogapuram-airport" },
+  { label: "Which airlines offer flights from Bhogapuram?", href: "/blog/which-airlines-offer-flights-from-bhogapuram-airport" },
+  { label: "Bhogapuram airport Wikipedia", href: "/blog/bhogapuram-airport-wikipedia" },
+  { label: "Bhogapuram airport distance", href: "/blog/bhogapuram-airport-distance" },
   { label: "Hotels near Bhogapuram airport", href: "/hotels" },
-  { label: "OYO near Bhogapuram airport", href: "/hotels" },
-  { label: "Airbnb near Bhogapuram", href: "/hotels" },
   { label: "Bhogapuram land price per square yard", href: "/blog/bhogapuram-land-plot-prices-investment-guide" },
-  { label: "Plots for sale in Bhogapuram", href: "/real-estate" },
-  { label: "Real estate in Bhogapuram", href: "/real-estate" },
-  { label: "Visakhapatnam to Bhogapuram airport distance", href: "/blog/how-to-reach-bhogapuram-airport-from-visakhapatnam" },
-  { label: "Tourist places near Bhogapuram", href: "/tourist-places" },
-  { label: "Bhogapuram surroundings", href: "/tourist-places" },
-  { label: "VTZ airport code", href: "/blog/bhogapuram-airport-flights-vtz-code-shift" },
-  { label: "GMR Bhogapuram airport", href: "/airport" },
-  { label: "Alluri Sitarama Raju airport", href: "/blog/who-was-alluri-sitarama-raju" },
-  { label: "Bhogapuram jobs", href: "/blog/bhogapuram-aerotropolis-jobs-economic-impact" },
+  { label: "VTZ airport code", href: "/blog/bhogapuram-airport-code" },
 ];
 
 const socials = [

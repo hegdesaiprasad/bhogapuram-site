@@ -38,7 +38,7 @@ export const meta: PostMeta = {
     "vizag airport moving to bhogapuram",
   ],
   datePublished: "2026-07-31",
-  dateModified: "2026-07-31",
+  dateModified: "2026-09-02",
   readingMinutes: 9,
   featured: true,
   quickAnswer:
@@ -90,7 +90,7 @@ export const meta: PostMeta = {
     {
       question: "Which airlines will operate from Bhogapuram airport?",
       answer:
-        "Airlines were migrating their Visakhapatnam schedules to Bhogapuram ahead of 17 August 2026, but a confirmed carrier-by-carrier list of routes and timings from day one has not been published. Rather than rely on unverified timetables, check your specific airline's website or app for flights on your travel date. As a scale reference, the old airport had been handling roughly 30 flights a day.",
+        "IndiGo, Air India, Air India Express, Scoot and India One Air have operated from Bhogapuram since 17 August 2026. IndiGo flew the first arrival from Hyderabad; Scoot operates Singapore; Air India shifted its Delhi and other Visakhapatnam services. Check your airline’s website or app for the live schedule on your travel date.",
     },
     {
       question: "How much extra travel time should I allow for Bhogapuram airport?",
@@ -132,8 +132,9 @@ export const meta: PostMeta = {
     },
   ],
   related: [
-    "bhogapuram-airport-inauguration-pm-modi",
-    "asr-international-airport-complete-guide",
+    "flights-from-bhogapuram-airport",
+    "which-airlines-offer-flights-from-bhogapuram-airport",
+    "bhogapuram-airport-code",
     "how-to-reach-bhogapuram-airport-from-visakhapatnam",
   ],
   tone: "azure",
@@ -344,11 +345,24 @@ export default function Body() {
       <h2 id="which-airlines">Which airlines and routes will fly from Bhogapuram?</h2>
 
       <p>
-        Airlines were migrating their Visakhapatnam schedules to Bhogapuram ahead of 17
-        August 2026, but a confirmed carrier-by-carrier list of routes, flight numbers and
-        timings from day one has not been published. We are not going to publish a
-        speculative timetable, because a wrong departure time on a page like this costs
-        someone a flight.
+        Opening-day operations named <strong>IndiGo</strong>, <strong>Air India</strong>,{" "}
+        <strong>Air India Express</strong>, <strong>Scoot</strong> and{" "}
+        <strong>India One Air</strong>. IndiGo flew the first arrival from Hyderabad and
+        the first Indian international service to Abu Dhabi; Scoot flew Singapore; Air
+        India shifted its Visakhapatnam network, including Delhi. The domestic routes
+        that used VTZ at INS Dega moved with the code.
+      </p>
+      <p>
+        For the carrier-by-carrier write-up, see{" "}
+        <Link href="/blog/which-airlines-offer-flights-from-bhogapuram-airport">
+          which airlines offer flights from Bhogapuram Airport
+        </Link>
+        . For how to search a ticket, see{" "}
+        <Link href="/blog/flights-from-bhogapuram-airport">
+          flights from Bhogapuram Airport
+        </Link>
+        . We still do not publish a full timetable, because a wrong time costs someone a
+        flight — confirm your date on the airline website or app.
       </p>
 
       <p>
@@ -367,10 +381,14 @@ export default function Body() {
           day at the old civil enclave. A new airport does not create demand overnight.
         </li>
         <li>
-          <strong>Treat long-haul international routes as a later development.</strong> The
-          3,800 m Code 4E runway makes Boeing 777, Boeing 787, Airbus A350 and Airbus A330
-          operations technically possible, but actual services depend on airline commercial
-          decisions and traffic rights. Capability is not a schedule.
+          <strong>International routes have started, but they still change.</strong> Opening
+          coverage included Scoot to Singapore and IndiGo to Abu Dhabi. Treat those as
+          operating services to verify on the airline site, not as a permanent timetable.
+          See{" "}
+          <Link href="/blog/international-flights-from-bhogapuram-airport">
+            international flights from Bhogapuram Airport
+          </Link>
+          .
         </li>
       </ul>
 

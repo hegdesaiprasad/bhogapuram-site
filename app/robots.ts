@@ -30,6 +30,13 @@ const AI_CRAWLERS = [
   "Diffbot",
   "cohere-ai",
   "Timpibot",
+  "Bytespider",
+  "GoogleOther",
+  "Google-CloudVertexBot",
+  "YouBot",
+  "FacebookBot",
+  "Meta-ExternalAds",
+  "LinkedInBot",
 ];
 
 export default function robots(): MetadataRoute.Robots {
