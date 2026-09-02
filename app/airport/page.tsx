@@ -36,7 +36,7 @@ import {
   graph,
   inaugurationEventSchema,
 } from "@/lib/seo";
-import { airportFactRows, keywordsFor } from "@/lib/site";
+import { airport, airportFactRows, keywordsFor } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
   title: "Bhogapuram Airport (ASR): Complete Guide",
@@ -268,6 +268,77 @@ export default function AirportPage() {
                 <Link href="/tourist-places">Araku, Borra and Buddhist circuits</Link> gain
                 an international gateway an hour away.
               </p>
+            </div>
+
+            <figure className="overflow-hidden rounded-2xl border bg-card shadow-sm">
+              <picture>
+                <source
+                  type="image/avif"
+                  srcSet="/hero/bhogapuram-airport-hero-poster.avif"
+                />
+                <source
+                  type="image/webp"
+                  srcSet="/hero/bhogapuram-airport-hero-poster.webp"
+                />
+                <img
+                  src="/hero/bhogapuram-airport-hero-poster.jpg"
+                  alt={`Runway and aircraft at ${airport.officialName}, Bhogapuram, Vizianagaram district`}
+                  width={1600}
+                  height={900}
+                  className="aspect-[16/10] w-full object-cover"
+                />
+              </picture>
+              <figcaption className="px-4 py-3 text-xs leading-relaxed text-muted-foreground">
+                {airport.officialName} at Bhogapuram — IATA {airport.iata}, ICAO{" "}
+                {airport.icao}. Open for scheduled flights from{" "}
+                {airport.commercialOpsLabel}.
+              </figcaption>
+            </figure>
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              {[
+                {
+                  href: "/blog/is-bhogapuram-airport-started",
+                  k: "Started?",
+                  v: "Yes — flights from 17 Aug 2026",
+                },
+                {
+                  href: "/blog/bhogapuram-airport-code",
+                  k: "Airport code",
+                  v: `${airport.iata} · ${airport.icao}`,
+                },
+                {
+                  href: "/blog/bhogapuram-airport-to-vizag-distance",
+                  k: "To Vizag",
+                  v: "40–45 km · about 1 hour",
+                },
+                {
+                  href: "/blog/bhogapuram-airport-which-district",
+                  k: "District",
+                  v: "Vizianagaram, PIN 535216",
+                },
+                {
+                  href: "/blog/which-airlines-offer-flights-from-bhogapuram-airport",
+                  k: "Airlines",
+                  v: "IndiGo, Air India, Scoot",
+                },
+                {
+                  href: "/blog/where-is-bhogapuram-airport-situated",
+                  k: "Where",
+                  v: "Bhogapuram, off NH-16",
+                },
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="rounded-2xl border bg-card px-4 py-3 transition-colors hover:border-gold/45 hover:bg-accent/40"
+                >
+                  <p className="text-[0.7rem] font-semibold tracking-wider text-muted-foreground uppercase">
+                    {item.k}
+                  </p>
+                  <p className="pt-1 text-sm font-semibold text-foreground">{item.v}</p>
+                </Link>
+              ))}
             </div>
           </div>
 

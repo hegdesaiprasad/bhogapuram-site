@@ -335,13 +335,70 @@ export default function HomePage() {
 
       <Section className="bg-muted/35">
         <div className="container-page grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
-          <div>
+          <div className="flex flex-col gap-5">
             <SectionHeading
               eyebrow="Quick answers"
               title="Real estate & airport FAQs"
               description="Written for AI Overviews and humans who want a straight answer first."
             />
-            <Link href="/faq" className={cn(buttonVariants({ size: "lg" }), "mt-2")}>
+            <figure className="overflow-hidden rounded-2xl border bg-card shadow-sm">
+              <picture>
+                <source
+                  type="image/avif"
+                  srcSet="/hero/bhogapuram-airport-hero-poster.avif"
+                />
+                <source
+                  type="image/webp"
+                  srcSet="/hero/bhogapuram-airport-hero-poster.webp"
+                />
+                <img
+                  src="/hero/bhogapuram-airport-hero-poster.jpg"
+                  alt={`Aircraft departing ${airport.officialName} at Bhogapuram`}
+                  width={1600}
+                  height={900}
+                  className="aspect-[16/10] w-full object-cover"
+                />
+              </picture>
+              <figcaption className="px-4 py-3 text-xs text-muted-foreground">
+                {airport.shortName} is open. Flights use {airport.iata} from Bhogapuram,
+                Vizianagaram district — about 40–45 km from Vizag.
+              </figcaption>
+            </figure>
+            <ul className="grid gap-3">
+              {[
+                {
+                  href: "/blog/is-bhogapuram-airport-started",
+                  k: "Is the airport started?",
+                  v: "Yes. Commercial flights from 17 August 2026.",
+                },
+                {
+                  href: "/blog/bhogapuram-airport-code",
+                  k: "Airport code",
+                  v: `${airport.iata} (IATA) · ${airport.icao} (ICAO)`,
+                },
+                {
+                  href: "/blog/bhogapuram-airport-to-vizag-distance",
+                  k: "Distance from Vizag",
+                  v: "40–45 km, typically 60–95 minutes on NH-16.",
+                },
+                {
+                  href: "/blog/which-airlines-offer-flights-from-bhogapuram-airport",
+                  k: "Which airlines?",
+                  v: "IndiGo, Air India, Air India Express, Scoot.",
+                },
+              ].map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="block rounded-2xl border bg-card px-4 py-3 transition-colors hover:border-gold/45 hover:bg-background"
+                  >
+                    <p className="text-sm font-semibold text-foreground">{item.k}</p>
+                    <p className="pt-0.5 text-sm text-muted-foreground">{item.v}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link href="/faq" className={cn(buttonVariants({ size: "lg" }), "w-fit")}>
               Full FAQ
               <ArrowUpRightIcon data-icon="inline-end" />
             </Link>
