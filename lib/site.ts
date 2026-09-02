@@ -39,7 +39,32 @@ export const siteConfig = {
    */
   googleSiteVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "",
   bingSiteVerification: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ?? "",
+  /**
+   * AdSense publisher ID, e.g. `pub-1234567890123456`, from AdSense → Account →
+   * Settings → Account information. Drives both `/ads.txt` and the
+   * `google-adsense-account` verification tag. Left empty, neither is emitted:
+   * an ads.txt containing a placeholder ID is worse than no ads.txt, because
+   * Google reads it as an authorisation record and flags the file as invalid.
+   */
+  adsensePublisherId: normalisePublisherId(
+    process.env.NEXT_PUBLIC_ADSENSE_PUBLISHER_ID
+  ),
 } as const;
+
+/** Accepts `pub-123…`, `ca-pub-123…` or a bare ID; returns the `pub-123…` form. */
+function normalisePublisherId(raw: string | undefined): string {
+  const id = (raw ?? "").trim().replace(/^ca-/, "");
+  if (!id) return "";
+  const digits = id.replace(/^pub-/, "");
+  return /^\d{16}$/.test(digits) ? `pub-${digits}` : "";
+}
+
+/**
+ * Sellers.json / ads.txt records for this domain. Google's certification
+ * authority ID is a fixed public constant, identical for every AdSense
+ * publisher — only the publisher ID differs.
+ */
+export const GOOGLE_ADS_CERTIFICATION_AUTHORITY_ID = "f08c47fec0942fa0";
 
 export const geo = {
   region: "IN-AP",

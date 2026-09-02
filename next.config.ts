@@ -25,7 +25,7 @@ const nextConfig: NextConfig = {
       {
         // Crawlers re-request these constantly; a short shared cache keeps them
         // fresh on publish while sparing the origin during a traffic spike.
-        source: "/:path(sitemap.xml|robots.txt|feed.xml|llms.txt|llm.txt)",
+        source: "/:path(sitemap.xml|robots.txt|feed.xml|llms.txt|llm.txt|ads.txt)",
         headers: [
           {
             key: "Cache-Control",

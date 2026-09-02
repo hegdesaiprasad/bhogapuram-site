@@ -74,9 +74,15 @@ export const metadata: Metadata = {
     ...(siteConfig.googleSiteVerification
       ? { google: siteConfig.googleSiteVerification }
       : {}),
-    ...(siteConfig.bingSiteVerification
-      ? { other: { "msvalidate.01": siteConfig.bingSiteVerification } }
-      : {}),
+    other: {
+      ...(siteConfig.bingSiteVerification
+        ? { "msvalidate.01": siteConfig.bingSiteVerification }
+        : {}),
+      // AdSense matches this against the ads.txt publisher ID during site review.
+      ...(siteConfig.adsensePublisherId
+        ? { "google-adsense-account": `ca-${siteConfig.adsensePublisherId}` }
+        : {}),
+    },
   },
   openGraph: {
     type: "website",
