@@ -362,6 +362,38 @@ export default function AirportPage() {
                 </Link>
               </p>
             </div>
+
+            <nav aria-label="Related airport guides" className="rounded-2xl border bg-card p-4">
+              <p className="text-[0.7rem] font-semibold tracking-wider text-muted-foreground uppercase">
+                Related guides
+              </p>
+              <ul className="mt-2 flex flex-col gap-2 text-sm font-medium">
+                {[
+                  {
+                    href: "/blog/bhogapuram-airport-opening-date",
+                    label: "Bhogapuram airport opening date",
+                  },
+                  {
+                    href: "/blog/flights-from-bhogapuram-airport",
+                    label: "Flights from Bhogapuram Airport",
+                  },
+                  {
+                    href: "/blog/bhogapuram-airport-wikipedia",
+                    label: "Bhogapuram airport Wikipedia facts",
+                  },
+                  {
+                    href: "/blog/international-flights-from-bhogapuram-airport",
+                    label: "International flights from VTZ",
+                  },
+                ].map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} className="text-primary hover:underline">
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
 
           <KeyFacts
