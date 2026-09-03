@@ -17,6 +17,9 @@ import {
   faqSchema,
   graph,
 } from "@/lib/seo";
+import { getDictionary } from "@/lib/i18n/dictionary";
+import { getLocale } from "@/lib/i18n/get-locale";
+import { pickCopy } from "@/lib/i18n/pick";
 import { keywordsFor } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -36,7 +39,8 @@ type FaqGroup = {
   further: { label: string; href: string }[];
 };
 
-const faqGroups: FaqGroup[] = [
+const enCopy = {
+  faqGroups: [
   {
     id: "faq-airport",
     title: "The airport: name, location, dates and specifications",
@@ -338,30 +342,395 @@ const faqGroups: FaqGroup[] = [
       { label: "About Bhogaapuram.com", href: "/about" },
     ],
   },
-];
+  ] as FaqGroup[],
 
-const allFaqItems = faqGroups.flatMap((group) => group.items);
+  fastFacts: [
+    { label: "Official name", value: "Alluri Sitarama Raju International Airport (ASR International Airport)" },
+    { label: "IATA code", value: "VTZ — transferred from Visakhapatnam at 12:01 am on 17 August 2026" },
+    { label: "Location", value: "Bhogapuram, Vizianagaram district, Andhra Pradesh — PIN 535216" },
+    { label: "Inaugurated", value: "Saturday, 1 August 2026 by Prime Minister Narendra Modi" },
+    { label: "Commercial flights from", value: "Sunday, 17 August 2026" },
+    { label: "Distance from Visakhapatnam", value: "40–45 km, about 1 hour by road on NH-16" },
+    { label: "Runway", value: "3,800 m, Code 4E, with CAT I ILS and a full-length parallel taxiway" },
+    { label: "Terminal & capacity", value: "78,000 sq m terminal, 6 million passengers a year in Phase 1" },
+    { label: "Developer", value: "GMR Visakhapatnam International Airport Limited (GVIAL), PPP on DBFOT basis" },
+    { label: "Project cost", value: "₹5,640 crore" },
+  ],
+  page: {
+    crumb: "FAQ",
+    eyebrow: "Answers, not marketing",
+    title: "Bhogapuram & ASR Airport FAQ",
+    description:
+      "Forty questions about Bhogapuram and Alluri Sitarama Raju International Airport, answered plainly and sourced from Ministry of Civil Aviation notifications and established national press.",
+    badges: [
+      "40 questions answered",
+      "Updated 31 July 2026",
+      "Airport · Flights · Hotels · Property",
+    ],
+    quickQuestion: "What is Bhogapuram airport, and when does it start flying?",
+    quickAnswer:
+      "Alluri Sitarama Raju International Airport (ASR International Airport, IATA: VTZ) at Bhogapuram in Vizianagaram district, Andhra Pradesh, was inaugurated by Prime Minister Narendra Modi on Saturday, 1 August 2026, and scheduled commercial flights begin on Sunday, 17 August 2026. It is 40 to 45 km from Visakhapatnam, built by GMR for ₹5,640 crore, and has a 3,800 m runway and capacity for 6 million passengers a year.",
+    introStart:
+      "This page collects the questions people actually ask about Bhogapuram — the airport, the flights, the hotels, the land prices and the region itself. Every answer is written to stand on its own, so you can read a single one and stop. Where a topic deserves more room, we link to the full guide: the",
+    airportLink: "ASR International Airport guide",
+    afterAirportLink: ", the",
+    realEstateLink: "Bhogapuram real estate hub",
+    afterRealEstateLink: ", our",
+    hotelsLink: "hotels and stays directory",
+    beforeTouristLink: "and the",
+    touristLink: "tourist places round-up",
+    sourcesStart:
+      "Airport facts come from Ministry of Civil Aviation notifications and national press reporting. Property prices are market estimates, not official rates — please verify them before you make a decision. Spotted something out of date?",
+    tellUs: "Tell us",
+    sourcesEnd: "and we will correct it.",
+    factsCaption: "Bhogapuram airport at a glance",
+    navAria: "Jump to an FAQ topic",
+    jumpTo: "Jump to a topic",
+    ctaTitle: "Still have a question about Bhogapuram?",
+    ctaDescription:
+      "Ask us directly, or send a correction if you spot something out of date. We read everything and update the page.",
+    ctaPrimary: "Contact us",
+    ctaSecondary: "Read the airport guide",
+  },
+};
 
-const fastFacts = [
-  { label: "Official name", value: "Alluri Sitarama Raju International Airport (ASR International Airport)" },
-  { label: "IATA code", value: "VTZ — transferred from Visakhapatnam at 12:01 am on 17 August 2026" },
-  { label: "Location", value: "Bhogapuram, Vizianagaram district, Andhra Pradesh — PIN 535216" },
-  { label: "Inaugurated", value: "Saturday, 1 August 2026 by Prime Minister Narendra Modi" },
-  { label: "Commercial flights from", value: "Sunday, 17 August 2026" },
-  { label: "Distance from Visakhapatnam", value: "40–45 km, about 1 hour by road on NH-16" },
-  { label: "Runway", value: "3,800 m, Code 4E, with CAT I ILS and a full-length parallel taxiway" },
-  { label: "Terminal & capacity", value: "78,000 sq m terminal, 6 million passengers a year in Phase 1" },
-  { label: "Developer", value: "GMR Visakhapatnam International Airport Limited (GVIAL), PPP on DBFOT basis" },
-  { label: "Project cost", value: "₹5,640 crore" },
-];
+const teCopy: typeof enCopy = {
+  faqGroups: [
+    {
+      id: "faq-airport",
+      title: "విమానాశ్రయం: పేరు, స్థానం, తేదీలు మరియు సాంకేతిక వివరాలు",
+      description:
+        "Bhogapuramలోని Alluri Sitarama Raju International Airport (ASR అంతర్జాతీయ విమానాశ్రయం, IATA: VTZ) గురించి అన్నీ — దాని పేరు, ఎప్పుడు తెరుచుకుంది, ఎంత పెద్దది.",
+      items: [
+        {
+          question: "Bhogapuram విమానాశ్రయం అధికారిక పేరు ఏమిటి?",
+          answer:
+            "దాని అధికారిక పేరు Alluri Sitarama Raju International Airport; సంక్షిప్తంగా ASR అంతర్జాతీయ విమానాశ్రయం. పౌర విమానయాన మంత్రిత్వ శాఖ 2026 జూలైలో గెజిట్ నోటిఫికేషన్ ద్వారా పేరు మార్పును ధృవీకరించింది; అప్పటివరకు ఈ ప్రాజెక్టును Bhogapuram అంతర్జాతీయ విమానాశ్రయం లేదా Bhogapuram గ్రీన్‌ఫీల్డ్ విమానాశ్రయం అని పిలిచేవారు. ఆంధ్రప్రదేశ్ గిరిజన స్వాతంత్ర్య సమరయోధుడు అల్లూరి సీతారామరాజు పేరును దీనికి పెట్టారు; ఇది IATA కోడ్ VTZతో పనిచేస్తుంది.",
+        },
+        {
+          question: "Alluri Sitarama Raju International Airport సరిగ్గా ఎక్కడ ఉంది?",
+          answer:
+            "Alluri Sitarama Raju International Airport (ASR అంతర్జాతీయ విమానాశ్రయం, IATA: VTZ) ఆంధ్రప్రదేశ్‌లోని Vizianagaram జిల్లా Bhogapuramలో, పిన్ కోడ్ 535216 వద్ద ఉంది. Visakhapatnam, Srikakulam మధ్య తీర ప్రాంతంలో ఉన్న ఈ స్థలం Visakhapatnam నగరానికి ఈశాన్యంగా సుమారు 40 నుంచి 45 కి.మీ, NH-16పై రోడ్డు మార్గంలో దాదాపు గంట దూరంలో ఉంది. భవిష్యత్ విస్తరణ కోసం నిల్వ ఉంచిన సుమారు 500 ఎకరాలతో కలిపి విమానాశ్రయం 2,203 ఎకరాల్లో విస్తరించింది.",
+        },
+        {
+          question: "Bhogapuram విమానాశ్రయం ఎప్పుడు తెరుచుకుంది?",
+          answer:
+            "Bhogapuramలోని Alluri Sitarama Raju International Airportను ప్రధానమంత్రి నరేంద్ర మోదీ శనివారం, 1 ఆగస్టు 2026న ప్రారంభించారు. రెండు వారాల తర్వాత ఆదివారం, 17 ఆగస్టు 2026న షెడ్యూల్డ్ వాణిజ్య విమానాలు మొదలవుతాయి; అదే రోజు IATA కోడ్ VTZ ప్రస్తుత Visakhapatnam విమానాశ్రయం నుంచి ఇక్కడికి బదిలీ అవుతుంది. ప్రారంభోత్సవ తేదీ, మొదటి విమాన తేదీ వేర్వేరు; వాటి మధ్య రెండు వారాల వ్యత్యాసం ఉంది.",
+        },
+        {
+          question: "Bhogapuram విమానాశ్రయాన్ని ఎవరు ప్రారంభించారు, కార్యక్రమం ఎలా జరిగింది?",
+          answer:
+            "Bhogapuramలోని Alluri Sitarama Raju International Airportను ప్రధానమంత్రి నరేంద్ర మోదీ శనివారం, 1 ఆగస్టు 2026న ప్రారంభించారు. ప్రధానమంత్రి ఉదయం 10:45కు చేరుకుని, సుమారు 11:00 నుంచి టెర్మినల్‌ను పరిశీలించారు, దాదాపు 11:30కు విమానాశ్రయాన్ని ప్రారంభించి మధ్యాహ్నం 12:55 వరకు బహిరంగ సభలో ప్రసంగించారు; మధ్యాహ్నం 1:10కు బయలుదేరారు. ముఖ్యమంత్రి ఎన్. చంద్రబాబు నాయుడు, ఉప ముఖ్యమంత్రి పవన్ కళ్యాణ్, గవర్నర్ ఎస్. అబ్దుల్ నజీర్, కేంద్ర పౌర విమానయాన మంత్రి కె. రామ్మోహన్ నాయుడు హాజరయ్యారు.",
+        },
+        {
+          question: "1 ఆగస్టు 2026న Bhogapuramలో ప్రధానమంత్రి మరేం ప్రారంభించారు?",
+          answer:
+            "Alluri Sitarama Raju International Airportతో పాటు, ప్రధానమంత్రి నరేంద్ర మోదీ 1 ఆగస్టు 2026న ఆంధ్రప్రదేశ్ వ్యాప్తంగా ₹17,900 కోట్లకు పైగా విలువైన అభివృద్ధి ప్రాజెక్టులను జాతికి అంకితం చేశారు. Bhogapuramలో కార్యక్రమాన్ని భారీ స్థాయిలో నిర్వహించారు; సుమారు 13,000 నుంచి 13,500 మంది గిరిజన మహిళలు, విద్యార్థులు హాజరైన ప్రముఖులు, ప్రజల ముందు తూర్పు కనుమల సంప్రదాయ ధింసా నృత్యం ప్రదర్శించారు.",
+        },
+        {
+          question: "Bhogapuram విమానాశ్రయ కోడ్ ఏమిటి?",
+          answer:
+            "Bhogapuramలోని Alluri Sitarama Raju International Airport IATA కోడ్ VTZ. ఈ కోడ్ కొత్తగా సృష్టించలేదు: షెడ్యూల్డ్ వాణిజ్య కార్యకలాపాలు Bhogapuramకు మారే రోజు 17 ఆగస్టు 2026 అర్ధరాత్రి 12:01కు ప్రస్తుత Visakhapatnam విమానాశ్రయం నుంచి బదిలీ అయింది. ఆ తేదీ తర్వాత Visakhapatnamకు లేదా అక్కడి నుంచి విమానం బుక్ చేస్తే, VTZ అంటే INS Degaలోని సివిల్ ఎన్‌క్లేవ్ కాకుండా Bhogapuram.",
+        },
+        {
+          question: "Bhogapuram విమానాశ్రయ రన్‌వే పొడవు ఎంత?",
+          answer:
+            "Alluri Sitarama Raju International Airportలో భారతదేశంలోని పొడవైన రన్‌వేలలో ఒకటైన 3,800 మీటర్ల Code 4E రన్‌వే, పూర్తి పొడవు సమాంతర టాక్సీవే ఉన్నాయి. దీనికి CAT I Instrument Landing System, ఆధునిక LED ఎయిర్‌ఫీల్డ్ లైటింగ్ అమర్చారు. రన్‌వే, ఏప్రాన్‌లు Boeing 777, Boeing 787 Dreamliner, Airbus A350, Airbus A330 సహా వైడ్-బాడీ విమానాలకు అనుకూలంగా నిర్మించారు.",
+        },
+        {
+          question: "ASR అంతర్జాతీయ విమానాశ్రయ టెర్మినల్ ఎంత పెద్దది?",
+          answer:
+            "Alluri Sitarama Raju International Airport ఫేజ్ 1లో ప్రాంతీయ వారసత్వ డిజైన్ అంశాలతో 78,000 చ.మీ సమీకృత ప్రయాణికుల టెర్మినల్, సంవత్సరానికి సుమారు 25,000 మెట్రిక్ టన్నుల సరుకు నిర్వహించగల ప్రత్యేక 5,000 చ.మీ కార్గో టెర్మినల్ ఉన్నాయి. బంగాళాఖాతం తీరంలోని ఈ ప్రాంతానికి ముఖ్యమైన విధంగా, టెర్మినల్ గాజు ముఖభాగం గంటకు 275 కి.మీ వరకు తుపాను గాలులను తట్టుకునేలా రూపొందించారు.",
+        },
+        {
+          question: "Bhogapuram విమానాశ్రయం ఎంతమంది ప్రయాణికులను నిర్వహించగలదు?",
+          answer:
+            "Alluri Sitarama Raju International Airport ఫేజ్ 1ను సంవత్సరానికి 60 లక్షల మంది ప్రయాణికుల కోసం రూపొందించారు. మాస్టర్ ప్లాన్ ప్రకారం ఫేజ్ 2లో 1.2 కోట్లు, ఫేజ్ 3లో 1.8 కోట్లకు సామర్థ్యం పెరుగుతుంది; చివరికి సంవత్సరానికి 4 కోట్లకు పైగా ప్రయాణికుల సామర్థ్యం ఉంటుంది. అందుకే 2,203 ఎకరాలు సేకరించి, విస్తరణ కోసం సుమారు 500 ఎకరాలు రిజర్వ్ చేశారు.",
+        },
+        {
+          question: "Bhogapuram విమానాశ్రయాన్ని ఎవరు నిర్మించి, నిర్వహిస్తున్నారు?",
+          answer:
+            "Alluri Sitarama Raju International Airportను GMR Groupలోని GMR Airports అనుబంధ సంస్థ GMR Visakhapatnam International Airport Limited (GVIAL) అభివృద్ధి చేసి నిర్వహిస్తోంది. DBFOT — డిజైన్, బిల్డ్, ఫైనాన్స్, ఆపరేట్, ట్రాన్స్‌ఫర్ — కన్సెషన్ కింద పబ్లిక్-ప్రైవేట్ భాగస్వామ్య పద్ధతిలో ప్రాజెక్ట్ అప్పగించారు; కన్సెషన్ కాలమంతా GMR విమానాశ్రయాన్ని వాణిజ్యపరంగా నిర్వహిస్తుంది.",
+        },
+        {
+          question: "Bhogapuram విమానాశ్రయ నిర్మాణ వ్యయం ఎంత?",
+          answer:
+            "Bhogapuramలోని Alluri Sitarama Raju International Airport ప్రాజెక్ట్ వ్యయం ₹5,640 కోట్లుగా నివేదించారు; అయితే ఏ అంశాలను లెక్కిస్తారనే దానిపై ఆధారపడి ప్రధాన ప్రాజెక్ట్ పరిధికి కొన్ని నివేదికలు సుమారు ₹4,700 కోట్లని పేర్కొంటాయి. పూర్తిగా ప్రభుత్వ నిధులతో కాకుండా, GMR Visakhapatnam International Airport Limited DBFOT పద్ధతిలో పబ్లిక్-ప్రైవేట్ భాగస్వామ్యంగా నిర్మించింది.",
+        },
+        {
+          question: "ఆంధ్రప్రదేశ్‌కు Bhogapuram విమానాశ్రయం ఎందుకు ముఖ్యమైనది?",
+          answer:
+            "Alluri Sitarama Raju International Airport 2014 రాష్ట్ర విభజన తర్వాత ఆంధ్రప్రదేశ్‌లో నిర్మించిన తొలి అంతర్జాతీయ విమానాశ్రయం. నౌకాదళ వైమానిక స్థావరంలోని సివిల్ ఎన్‌క్లేవ్ స్థానంలో విస్తరణకు స్థలమున్న పూర్తి వాణిజ్య విమానాశ్రయం వచ్చింది. AI ఆధారిత Airport Operations Control Centre, బయోమెట్రిక్ ప్రయాణికుల ప్రాసెసింగ్, ఆటోమేటెడ్ బ్యాగేజ్ హ్యాండ్లింగ్ ఇక్కడ ఉన్నాయి; విమానయాన విశ్వవిద్యాలయం, ఆతిథ్య అభివృద్ధి ప్రతిపాదనలతో స్థలం చుట్టూ ఏరోట్రోపాలిస్‌ను GMR ప్రణాళిక చేస్తోంది.",
+        },
+      ],
+      further: [
+        { label: "పూర్తి ASR అంతర్జాతీయ విమానాశ్రయ గైడ్", href: "/airport" },
+        { label: "సమగ్ర విమానాశ్రయ గైడ్", href: "/blog/asr-international-airport-complete-guide" },
+        { label: "ప్రారంభోత్సవ రోజు వివరణ", href: "/blog/bhogapuram-airport-inauguration-pm-modi" },
+        { label: "అల్లూరి సీతారామరాజు ఎవరు?", href: "/blog/who-was-alluri-sitarama-raju" },
+        { label: "తాజా విమానాశ్రయ వార్తలు", href: "/news" },
+      ],
+    },
+    {
+      id: "faq-flights",
+      title: "విమానాలు, బదిలీలు మరియు విమానాశ్రయానికి చేరుకోవడం",
+      description:
+        "విమానాలు ఎప్పుడు మొదలవుతాయి, పాత Visakhapatnam విమానాశ్రయానికి ఏమవుతుంది, రోడ్డు లేదా రైలు మార్గంలో Bhogapuramకు ఎలా చేరుకోవాలి.",
+      items: [
+        {
+          question: "Bhogapuram విమానాశ్రయం నుంచి విమానాలు ఎప్పుడు మొదలవుతాయి?",
+          answer:
+            "Bhogapuramలోని Alluri Sitarama Raju International Airport నుంచి షెడ్యూల్డ్ వాణిజ్య విమానాలు ఆదివారం, 17 ఆగస్టు 2026న మొదలవుతాయి. అదే రోజు IATA కోడ్ VTZ ప్రస్తుత Visakhapatnam విమానాశ్రయం నుంచి బదిలీ అవుతుంది; కాబట్టి 17 ఆగస్టు 2026 నుంచి VTZకు జారీ చేసిన టికెట్లు Bhogapuramకే. ప్రయాణానికి ముందు మీ బుకింగ్‌లో చూపిన బయలుదేరే విమానాశ్రయాన్ని, మీ ఎయిర్‌లైన్‌తోనూ తప్పనిసరిగా నిర్ధారించండి.",
+        },
+        {
+          question: "INS Degaలోని పాత Visakhapatnam విమానాశ్రయానికి ఏమవుతుంది?",
+          answer:
+            "INS Degaలోని Visakhapatnam సివిల్ ఎన్‌క్లేవ్ 17 ఆగస్టు 2026 నుంచి షెడ్యూల్డ్ వాణిజ్య విమానాలను నిర్వహించడం ఆపుతుంది; 30 సంవత్సరాలు షెడ్యూల్డ్ వాణిజ్య కార్యకలాపాలకు మూసి ఉంచనున్నారు. నాన్-షెడ్యూల్డ్, చార్టర్ విమానాలు అక్కడ కొనసాగుతాయి; INS Dega క్రియాశీల సైనిక వైమానిక స్థావరంగానే ఉంటుంది. Visakhapatnamకు సంబంధించిన షెడ్యూల్డ్ ప్రయాణికుల రాకపోకలన్నీ Bhogapuramలోని Alluri Sitarama Raju International Airportకు మారతాయి.",
+        },
+        {
+          question: "Bhogapuram విమానాశ్రయం Visakhapatnam నుంచి ఎంత దూరంలో ఉంది?",
+          answer:
+            "Bhogapuramలోని Alluri Sitarama Raju International Airport Visakhapatnam నగరం నుంచి సుమారు 40 నుంచి 45 కి.మీ; సాధారణ ట్రాఫిక్‌లో NH-16పై రోడ్డు మార్గంలో దాదాపు గంట పడుతుంది. రద్దీ సమయాల్లో Madhurawada, Anandapuram మీదుగా ప్రయాణం ఎక్కువసేపు పడుతుంది కాబట్టి అదనపు సమయం ఉంచుకోండి. Bhogapuram, Visakhapatnamకు ఈశాన్యంగా Srikakulam వైపు తీరంలో Vizianagaram జిల్లాలో ఉంది.",
+        },
+        {
+          question: "Visakhapatnam నుంచి Bhogapuram విమానాశ్రయానికి ఎలా చేరుకోవాలి?",
+          answer:
+            "Bhogapuramలోని Alluri Sitarama Raju International Airportకు చేరుకోవడానికి ఆచరణాత్మక మార్గం రోడ్డు ప్రయాణమే. చాలా మంది Visakhapatnam నుంచి Madhurawada, Anandapuram మీదుగా NH-16పై ఈశాన్యంగా టాక్సీ, యాప్ క్యాబ్ లేదా సొంత వాహనంలో దాదాపు గంట ప్రయాణిస్తారు. తీరంలోని Bhimli బీచ్ రోడ్డు నెమ్మదైనప్పటికీ అందమైన ప్రత్యామ్నాయం. తెల్లవారుజాము విమానాల కోసం ముందురాత్రే వాహనం బుక్ చేసి, వర్షాకాలంలో అదనపు సమయం కేటాయించండి.",
+        },
+        {
+          question: "Bhogapuram విమానాశ్రయానికి దగ్గర రైల్వే స్టేషన్ ఏది?",
+          answer:
+            "Bhogapuramలో రైల్వే స్టేషన్ లేదు. ఉపయోగించదగిన దగ్గరి స్టేషన్లు Vizianagaram Junction (VZM), Nellimarla; రెండూ Alluri Sitarama Raju International Airport నుంచి సుమారు 20 నుంచి 30 నిమిషాల డ్రైవ్ దూరంలో ఉన్నాయి. Visakhapatnam Junction ఈ ప్రాంతంలో అతిపెద్ద స్టేషన్, కానీ రోడ్డు మార్గంలో దాదాపు గంట దూరం. చివరి దశ ప్రయాణానికి టాక్సీ లేదా ముందుగా బుక్ చేసిన బదిలీని ఏర్పాటు చేసుకోండి.",
+        },
+        {
+          question: "Bhogapuram విమానాశ్రయంలో పార్కింగ్ ఉందా?",
+          answer:
+            "Alluri Sitarama Raju International Airport ఫేజ్ 1 ల్యాండ్‌సైడ్ ప్రణాళికలో 78,000 చ.మీ ప్రయాణికుల టెర్మినల్‌తో పాటు కర్బ్‌సైడ్ డ్రాప్-ఆఫ్, ప్రాంగణంలో కార్ పార్కింగ్ ఉన్నాయి. 31 జూలై 2026 నాటికి ఆపరేటర్ GMR Visakhapatnam International Airport Limited వివరణాత్మక పార్కింగ్ టారిఫ్‌లు, దీర్ఘకాల పార్కింగ్ ఎంపికలను ప్రకటించలేదు. కారును కొన్ని రోజులు ఉంచాలనుకుంటే, ప్రస్తుత రేట్లను ముందుగా ఆపరేటర్‌తో నిర్ధారించండి.",
+        },
+        {
+          question: "Bhogapuram విమానాశ్రయం నుంచి ఏ ఎయిర్‌లైన్లు నడుస్తాయి?",
+          answer:
+            "17 ఆగస్టు 2026న వాణిజ్య కార్యకలాపాలు మొదలయ్యే సమయానికి దగ్గరగా Alluri Sitarama Raju International Airport షెడ్యూల్లను ఎయిర్‌లైన్లు ప్రకటిస్తాయి. IATA కోడ్ VTZ ప్రస్తుత Visakhapatnam విమానాశ్రయం నుంచి బదిలీ అవుతుంది కాబట్టి, ప్రస్తుతం Visakhapatnam విమానాలుగా చూపుతున్న సేవలు ఆ తేదీ నుంచి Bhogapuram నుంచి నడుస్తాయని భావిస్తున్నారు. రూట్లు, సమయాలు మారవచ్చు; బుకింగ్‌కు ముందు నేరుగా ఎయిర్‌లైన్‌తో తనిఖీ చేయండి లేదా మా వార్తల పేజీని చూడండి.",
+        },
+        {
+          question: "Bhogapuram విమానాశ్రయం నుంచి అంతర్జాతీయ విమానాలు ఉంటాయా?",
+          answer:
+            "Alluri Sitarama Raju International Airportకు అంతర్జాతీయ విమానాశ్రయ హోదా ఉంది; దీర్ఘదూర కార్యకలాపాలకు అనువుగా 3,800 మీటర్ల Code 4E రన్‌వే, CAT I Instrument Landing System, సంవత్సరానికి 60 లక్షల ప్రయాణికుల సామర్థ్యమున్న టెర్మినల్ ఉన్నాయి. Boeing 777, Boeing 787, Airbus A350, Airbus A330 విమానాలను నిర్వహించగలదు. నిర్దిష్ట అంతర్జాతీయ రూట్లు ఎయిర్‌లైన్ ప్రకటనలపై ఆధారపడతాయి కాబట్టి, సంబంధిత సంస్థతో నిర్ధారించండి.",
+        },
+      ],
+      further: [
+        { label: "విమానాలు మరియు VTZ కోడ్ మార్పు", href: "/blog/bhogapuram-airport-flights-vtz-code-shift" },
+        { label: "Vizag నుంచి విమానాశ్రయానికి ఎలా చేరాలి", href: "/blog/how-to-reach-bhogapuram-airport-from-visakhapatnam" },
+        { label: "విమానాశ్రయ సౌకర్యాలు మరియు టెర్మినల్", href: "/airport" },
+        { label: "తాజా విమాన వార్తలు", href: "/news" },
+      ],
+    },
+    {
+      id: "faq-stays",
+      title: "హోటళ్లు, OYO, Airbnb మరియు దగ్గరలో ఎక్కడ బస చేయాలి",
+      description:
+        "Bhogapuram ఇంకా సెమీ-గ్రామీణ ప్రాంతం; అందువల్ల స్టార్ రేటింగ్ కంటే ఏ పట్టణంలో బుక్ చేస్తున్నారనేదే ముఖ్యం.",
+      items: [
+        {
+          question: "Bhogapuram విమానాశ్రయం దగ్గర హోటళ్లు ఉన్నాయా?",
+          answer:
+            "Bhogapuram ఇంకా సెమీ-గ్రామీణ ప్రాంతం; బ్రాండెడ్ హోటళ్లు చాలా తక్కువ. అందువల్ల చాలామంది మూడు ప్రాంతాల్లో ఒకదానిలో బస చేస్తారు: విమానాశ్రయ కారిడార్‌కు దగ్గర బీచ్ పట్టణమైన Bheemunipatnam (Bhimli); రిసార్ట్‌లు ఉన్న Rushikonda; లేదా దాదాపు గంట దూరంలోని, బిజినెస్ మరియు బడ్జెట్ హోటళ్లు అత్యధికంగా దొరికే Visakhapatnam నగరం. టెర్మినల్‌కు దగ్గరలో తక్కువ ఖర్చుతో ఉండేందుకు Vizianagaram పట్టణం ఆచరణాత్మక ఎంపిక.",
+        },
+        {
+          question: "Bhogapuram విమానాశ్రయం దగ్గర OYO బుక్ చేయవచ్చా?",
+          answer:
+            "Alluri Sitarama Raju International Airport చుట్టూ OYOలో కనిపించే బడ్జెట్ గదులు Bhogapuram గ్రామంలో కాకుండా Vizianagaram పట్టణం, Bhimli, Visakhapatnamలో ఎక్కువగా ఉన్నాయి. వసతుల మధ్య నాణ్యతలో చాలా తేడా ఉంటుంది; తాజా సమీక్షలు చదవండి, మీ బుకింగ్‌ను వసతి అంగీకరిస్తోందో ఫోన్‌లో నిర్ధారించండి, యాప్ చూపే సరళరేఖ దూరం కాకుండా విమానాశ్రయానికి నిజమైన రోడ్డు దూరాన్ని తనిఖీ చేయండి.",
+        },
+        {
+          question: "Bhogapuram విమానాశ్రయం దగ్గర Airbnb ఉందా?",
+          answer:
+            "Alluri Sitarama Raju International Airport దగ్గర Airbnbలో ఉన్న హోమ్‌స్టేలు, సర్వీస్డ్ అపార్ట్‌మెంట్లు, విల్లాలు ఎక్కువగా Bhimli, Rushikonda, Visakhapatnamలో ఉన్నాయి; Bhogapuram, Tagarapuvalasa కారిడార్‌లో కొన్ని ఫార్మ్-స్టే తరహా వసతులు ఉన్నాయి. ఏదైనా బుక్ చేసే ముందు రద్దు విధానాన్ని నిర్ధారించండి, హోస్ట్ విమానాశ్రయ బదిలీ ఏర్పాటు చేస్తారా అని అడగండి, NH-16పై నిజమైన డ్రైవింగ్ సమయాన్ని తనిఖీ చేయండి.",
+        },
+        {
+          question: "ASR అంతర్జాతీయ విమానాశ్రయం దగ్గర బసకు ఉత్తమ ప్రాంతం ఏది?",
+          answer:
+            "బీచ్, ప్రశాంతత కోసం Alluri Sitarama Raju International Airportకు దగ్గర బీచ్ పట్టణమైన Bheemunipatnam (Bhimli)లో ఉండండి. రిసార్ట్‌లు, సముద్ర దృశ్యాల కోసం Rushikondaను ఎంచుకోండి. ఎక్కువ హోటల్ ఎంపికలు, రెస్టారెంట్లు, వ్యాపార సదుపాయాల కోసం NH-16పై దాదాపు గంట దూరంలోని Visakhapatnam నగరంలో ఉండండి. విమానాశ్రయం, రైల్వే రెండింటికీ దగ్గరలో చవకైన మంచం కావాలంటే Vizianagaram పట్టణం అనుకూలం.",
+        },
+        {
+          question: "Bhogapuram నుంచి తెల్లవారుజాము విమానానికి ఎక్కడ బస చేయాలి?",
+          answer:
+            "Alluri Sitarama Raju International Airport నుంచి ఉదయం 8 గంటలలోపు విమానం ఉంటే, దాదాపు గంట దూరంలోని మధ్య Visakhapatnamకు బదులు టెర్మినల్ నుంచి సుమారు 30 నిమిషాల పరిధిలోని Bhimli, Vizianagaram పట్టణం లేదా NH-16పై Tagarapuvalasa–Bhogapuram ప్రాంతంలో ఉండండి. 24 గంటల రిసెప్షన్ ఉందో నిర్ధారించండి, ముందస్తు చెక్-అవుట్ గురించి అడగండి, ముందురాత్రే క్యాబ్ బుక్ చేయండి.",
+        },
+        {
+          question: "Visakhapatnamలో బస చేసి Bhogapuram నుంచి విమానం అందుకోవచ్చా?",
+          answer:
+            "అవును. Alluri Sitarama Raju International Airport Visakhapatnam నగరం నుంచి సుమారు 40 నుంచి 45 కి.మీ, NH-16పై రోడ్డు మార్గంలో దాదాపు గంట దూరం. పగటి విమానాలకు Visakhapatnamలో బస సౌకర్యవంతం; హోటళ్లు, రెస్టారెంట్ల ఎంపిక కూడా చాలా ఎక్కువ. చాలా తెల్లవారుజామున బయలుదేరే విమానాలకు Madhurawada, Anandapuram ట్రాఫిక్‌ను పరిగణనలోకి తీసుకుని విమాన సమయానికి కనీసం రెండున్నర గంటల ముందు బయలుదేరండి.",
+        },
+      ],
+      further: [
+        { label: "విమానాశ్రయం దగ్గర హోటళ్లు మరియు బస", href: "/hotels" },
+        { label: "హోటల్ గైడ్: ఎక్కడ బుక్ చేయాలి", href: "/blog/hotels-near-bhogapuram-airport" },
+        { label: "దగ్గరలో చేయదగినవి", href: "/tourist-places" },
+        { label: "విమానాశ్రయ బదిలీల వివరణ", href: "/blog/how-to-reach-bhogapuram-airport-from-visakhapatnam" },
+      ],
+    },
+    {
+      id: "faq-property",
+      title: "రియల్ ఎస్టేట్, భూమి ధరలు మరియు పెట్టుబడి",
+      description:
+        "కింద ఇచ్చిన ధరలు స్థానిక లిస్టింగ్‌లు, బ్రోకర్ల నుంచి సేకరించిన మార్కెట్ అంచనాలు; అధికారిక రేట్లు కావు. కొనేముందు ప్రతిదాన్నీ క్షేత్రస్థాయిలో నిర్ధారించండి.",
+      items: [
+        {
+          question: "Bhogapuram విమానాశ్రయం దగ్గర భూమి ధర ఎంత?",
+          answer:
+            "Bhogapuram విమానాశ్రయ కారిడార్‌లో భూమిని చదరపు గజానికి సుమారు ₹22,000గా, దగ్గరి Denkadaలో సుమారు ₹15,000గా చెబుతున్నారు. ప్లాట్ రేట్లు సాధారణంగా చదరపు అడుగుకు ₹1,450 నుంచి ₹2,050 మధ్య, సగటు ఫ్లాట్ రేటు చదరపు అడుగుకు సుమారు ₹1,800. ఇవి స్థానిక లిస్టింగ్‌లు, బ్రోకర్ల నుంచి వచ్చిన మార్కెట్ అంచనాలు మాత్రమే; అధికారిక రేట్లు కావు. నిర్ణయం తీసుకునే ముందు ప్రస్తుత ధరలను నిర్ధారించండి.",
+        },
+        {
+          question: "Bhogapuram భూమి ధరలు ఎంత పెరిగాయి?",
+          answer:
+            "Alluri Sitarama Raju International Airport వాలిడేషన్ ఫ్లైట్ తర్వాత కీలక ప్రాంతాల్లో భూమి ధరలు సుమారు 20 నుంచి 30 శాతం పెరిగాయి; గత ఏడాదిలో సుమారు 12.5 శాతం పెరుగుదల ఉంది. 2028 వరకు 18 నుంచి 22 శాతం సమ్మిళిత వార్షిక వృద్ధి రేటు ఉంటుందని రియల్టర్లు అంచనా వేస్తున్నారు. దీనిని హామీగా కాకుండా ఆసక్తి ఉన్న వర్గాల అంచనాగా మాత్రమే చూడండి — సమీపకాల వార్తల్లో చాలా భాగం ఇప్పటికే ధరలో ప్రతిబింబించింది.",
+        },
+        {
+          question: "Bhogapuram దగ్గర ప్లాట్ లేదా ఫ్లాట్ నిజంగా ఎంత ఖర్చవుతుంది?",
+          answer:
+            "సూచనాత్మకంగా, ప్రస్తుత చదరపు అడుగు రేట్ల ప్రకారం Bhogapuram ప్రాంతంలో 1,000 చ.అ నివాస ప్లాట్ సుమారు ₹18 లక్షలు, 2BHK ఫ్లాట్ సుమారు ₹16.2 లక్షలు, 1BHK సుమారు ₹10.8 లక్షలు. అనుమతి స్థితి, రోడ్డు ముఖభాగం, NH-16 నుంచి దూరాన్ని బట్టి ధరల్లో పెద్ద తేడా ఉంటుంది; కాబట్టి వీటిని స్థిర ధరలుగా కాకుండా చర్చలకు ప్రారంభ అంచనాలుగా చూడండి.",
+        },
+        {
+          question: "Bhogapuram విమానాశ్రయం దగ్గర కొనడానికి ఉత్తమ ప్రాంతాలు ఏవి?",
+          answer:
+            "Alluri Sitarama Raju International Airport చుట్టూ చురుకైన కారిడార్లు Bhogapuram, Denkada, Natavalasa, Nellimarla, Kothavalasa, Tagarapuvalasa, Anandapuram, Bheemili (Bhimli) ప్రాంతం, అలాగే NH-16 రోడ్డు ముఖభాగం. Denkada ధర Bhogapuram కంటే తక్కువ; Anandapuram, Tagarapuvalasaలు Visakhapatnamకు దగ్గరగా, మరింత అభివృద్ధి చెందాయి. NH-16కు, Pusapatirega, Pydibhimavaram ఫార్మా కేంద్రాలకు దగ్గరగా ఉండటం అద్దె డిమాండ్‌కు మద్దతిస్తుంది.",
+        },
+        {
+          question: "Bhogapuram మంచి పెట్టుబడినా?",
+          answer:
+            "Bhogapuram ఐదు నుంచి ఏడు సంవత్సరాల పెట్టుబడి; వెంటనే నివసించడానికి సిద్ధమైన శివారు కాదు. ప్రేరకాలు నిజమైనవే: 60 లక్షల ప్రయాణికుల విమానాశ్రయం, GMR ప్రణాళికలోని ఏరోట్రోపాలిస్, Pusapatirega, Pydibhimavaramలో ఔషధ రంగ ఉద్యోగాలు. కానీ ప్రాంతం ఇంకా సెమీ-గ్రామీణం, సామాజిక మౌలిక సదుపాయాలు వెనుకబడి ఉన్నాయి, కీలక ప్రాంతాల్లో ధరలు ఇప్పటికే 20 నుంచి 30 శాతం పెరిగాయి. త్వరగా తిరిగి అమ్మాలనే ఉద్దేశంతో కాకుండా, దీర్ఘకాలం ఉంచగల అనుమతి పొందిన భూమినే కొనండి.",
+        },
+        {
+          question: "Bhogapuramలో ప్లాట్ కొనేముందు ఏ అనుమతులు తనిఖీ చేయాలి?",
+          answer:
+            "VMRDA ఆమోదించిన లేఅవుట్ తప్పనిసరిగా ఉండాలి; డెవలపర్ ప్రాజెక్టుగా విక్రయించే దేనికైనా RERA రిజిస్ట్రేషన్ ఉండాలి. టైటిల్ చైన్‌ను తనిఖీ చేసి, అనుమతించిన భూమి వినియోగం మీరు నిర్మించాలనుకునే దానికి సరిపోతుందో నిర్ధారించండి. CREDAI Vizianagaram సభ్య డెవలపర్లకు ప్రాధాన్యం ఇవ్వండి, ప్రతి పత్రాన్నీ స్వతంత్ర స్థానిక న్యాయవాదితో పరిశీలించండి; బ్రోచర్, లేఅవుట్ బోర్డు లేదా బ్రోకర్ మౌఖిక హామీపై ఎప్పుడూ ఆధారపడవద్దు.",
+        },
+        {
+          question: "Bhogapuram విమానాశ్రయం దగ్గర ఆస్తి కొనడంలో రిస్క్‌లు ఏమిటి?",
+          answer:
+            "ప్రధాన రిస్క్‌లు: అనుమతి లేని లేఅవుట్లను అనుమతి ఉన్నవిగా విక్రయించడం, మార్పిడి చేసిన వ్యవసాయ భూములపై అస్పష్టమైన టైటిళ్లు, 20 నుంచి 30 శాతం పెరుగుదల తర్వాత ఎన్నో ఏళ్ల భవిష్యత్ వృద్ధిని ముందే కలుపుకున్న ధర చెల్లించడం. Bhogapuram సెమీ-గ్రామీణ ప్రాంతం కాబట్టి అద్దె రాబడి తక్కువగా, తిరిగి అమ్మకం నెమ్మదిగా ఉండవచ్చు. కొనుగోలును ఐదు నుంచి ఏడు సంవత్సరాలు తాకకుండా ఉంచగల లిక్విడ్ కాని మూలధనంగా చూడండి.",
+        },
+        {
+          question: "Bhogapuram ఆస్తి ధరలు Visakhapatnamతో పోలిస్తే ఎలా ఉన్నాయి?",
+          answer:
+            "Bhogapuram చాలా చవక. Bhogapuram ప్రాంతంలో సగటు ఫ్లాట్ రేటు చదరపు అడుగుకు సుమారు ₹1,800; Visakhapatnam నగరమంతటా అది సుమారు ₹5,200. దాదాపు మూడో వంతు ధర చెల్లిస్తారు; ప్రతిగా విమానాశ్రయ ఆధారిత వృద్ధి వెంటనే కాకుండా వచ్చే ఐదు నుంచి ఏడు సంవత్సరాల్లో జరుగుతుందనే రిస్క్‌ను తీసుకుంటారు.",
+        },
+      ],
+      further: [
+        { label: "Bhogapuram రియల్ ఎస్టేట్ కేంద్రం", href: "/real-estate" },
+        { label: "భూమి మరియు ప్లాట్ ధరల గైడ్", href: "/blog/bhogapuram-land-plot-prices-investment-guide" },
+        { label: "కొనేముందు చట్టపరమైన చెక్‌లిస్ట్", href: "/blog/buying-plots-in-bhogapuram-legal-checklist" },
+        { label: "ఏరోట్రోపాలిస్, ఉద్యోగాలు మరియు ప్రభావం", href: "/blog/bhogapuram-aerotropolis-jobs-economic-impact" },
+      ],
+    },
+    {
+      id: "faq-bhogapuram",
+      title: "Bhogapuram పట్టణం మరియు ప్రాంతం గురించి",
+      description:
+        "Bhogapuram ఎక్కడ ఉంది, ఈ ప్రాంతం దేనికి ప్రసిద్ధి, టెర్మినల్ నుంచి కొన్ని గంటల్లో చూడదగినవి ఏమిటి.",
+      items: [
+        {
+          question: "Bhogapuram ఎక్కడ ఉంది?",
+          answer:
+            "Bhogapuram ఆంధ్రప్రదేశ్ ఉత్తర భాగంలోని Vizianagaram జిల్లాలో, బంగాళాఖాతం తీరంలో Visakhapatnam, Srikakulam మధ్య ఉన్న తీర మండలం. NH-16 వెంబడి Visakhapatnam నగరానికి ఈశాన్యంగా సుమారు 40 నుంచి 45 కి.మీ, రోడ్డు మార్గంలో దాదాపు గంట దూరంలో ఉంది; ఇప్పుడు Alluri Sitarama Raju International Airport ఉన్న ప్రాంతంగా ఎక్కువగా ప్రసిద్ధి చెందింది.",
+        },
+        {
+          question: "Bhogapuram ఏ జిల్లాలో ఉంది, దాని పిన్ కోడ్ ఏమిటి?",
+          answer:
+            "Bhogapuram ఆంధ్రప్రదేశ్‌లోని Vizianagaram జిల్లాలో ఉంది; దాని పిన్ కోడ్ 535216. ఈ ప్రాంతం ఉత్తరాంధ్రలో భాగం; Visakhapatnam, Vizianagaram, Srikakulam జిల్లాలు కలిపిన ప్రాంతాన్నే ఉత్తరాంధ్ర అంటారు. దగ్గరి పెద్ద పట్టణం Vizianagaram — రోడ్డు మార్గంలో సుమారు 20 నుంచి 30 నిమిషాలు; దగ్గరి పెద్ద నగరం Visakhapatnam.",
+        },
+        {
+          question: "Bhogapuram దేనికి ప్రసిద్ధి?",
+          answer:
+            "Bhogapuram ప్రస్తుతం 2014 రాష్ట్ర విభజన తర్వాత ఆంధ్రప్రదేశ్‌లో నిర్మించిన తొలి అంతర్జాతీయ విమానాశ్రయమైన Alluri Sitarama Raju International Airportకు ప్రసిద్ధి. విమానాశ్రయానికి ముందు ఇది వ్యవసాయ భూములు, మత్స్యకార గ్రామాలున్న ప్రశాంత తీర మండలం. విస్తృత ప్రాంతంలో Pusapatirega, Pydibhimavaram వద్ద ఔషధ తయారీ పరిశ్రమ ఉంది; పాత బీచ్ పట్టణం Bheemunipatnam (Bhimli) తీరంలో కొద్దిదూరంలోనే ఉంది.",
+        },
+        {
+          question: "Bhogapuram విమానాశ్రయం దగ్గర ఉత్తమ పర్యాటక ప్రదేశాలు ఏవి?",
+          answer:
+            "Alluri Sitarama Raju International Airportకు దగ్గరి ఆకర్షణలు Bheemunipatnam (Bhimli) బీచ్; Vizianagaramలో 15 ఎకరాల విల్లు ఆకారంలోని రామనారాయణం ఆలయ సముదాయం, Vizianagaram Fort. రెండు నుంచి మూడు గంటల డ్రైవ్‌లో సింహాచలం ఆలయం, Visakhapatnam నుంచి సుమారు 88 కి.మీ దూరంలోని అనంతగిరి కొండల బొర్రా గుహలు, 115 నుంచి 120 కి.మీ దూరంలోని అరకు లోయ, Srikakulamలోని శ్రీకూర్మం, అరసవల్లి ఆలయాలు ఉన్నాయి.",
+        },
+        {
+          question: "Bhogapuram దగ్గర బీచ్ ఉందా?",
+          answer:
+            "ఉంది. సాధారణంగా Bhimliగా పిలిచే Bheemunipatnam, Bhogapuram విమానాశ్రయ కారిడార్‌కు దగ్గర బీచ్ పట్టణం; టెర్మినల్ నుంచి సులభంగా చేరవచ్చు. దక్షిణంగా Visakhapatnam వైపు Rushikonda, RK Beach, Yarada ఉన్నాయి. ఉత్తరంగా Srikakulam జిల్లా తీరంలో ప్రశాంతమైన Kalingapatnam, Baruva బీచ్‌లు ఉన్నాయి. ఈ తీరంలో ప్రవాహాలు బలంగా ఉండవచ్చు; పర్యవేక్షణ ఉన్న చోట మాత్రమే ఈదండి.",
+        },
+        {
+          question: "Bhogapuram, ఉత్తరాంధ్రను సందర్శించడానికి ఉత్తమ సమయం ఎప్పుడు?",
+          answer:
+            "ఉత్తరాంధ్ర తీరంలో అక్టోబర్ నుంచి ఫిబ్రవరి వరకు వాతావరణం పొడిగా, మృదువుగా ఉంటుంది; Bhimli, Rushikonda, Vizianagaram, Srikakulam ఆలయాల సందర్శనకు ఇదే సరైన కాలం. అరకు లోయ, బొర్రా గుహలు ఏడాదిలో ఎక్కువ కాలం ఆహ్లాదకరంగా ఉంటాయి; ఆంధ్రప్రదేశ్‌లో అత్యంత చల్లని ప్రాంతమైన లంబసింగి డిసెంబర్, జనవరిలో అత్యుత్తమంగా ఉంటుంది.",
+        },
+      ],
+      further: [
+        { label: "ఉత్తరాంధ్రలో పర్యాటక ప్రదేశాలు", href: "/tourist-places" },
+        { label: "విమానాశ్రయం దగ్గర సందర్శించదగిన ప్రదేశాలు", href: "/blog/tourist-places-near-bhogapuram-airport" },
+        { label: "అల్లూరి సీతారామరాజు ఎవరు?", href: "/blog/who-was-alluri-sitarama-raju" },
+        { label: "Bhogaapuram.com గురించి", href: "/about" },
+      ],
+    },
+  ],
+  fastFacts: [
+    { label: "అధికారిక పేరు", value: "Alluri Sitarama Raju International Airport (ASR అంతర్జాతీయ విమానాశ్రయం)" },
+    { label: "IATA కోడ్", value: "VTZ — 17 ఆగస్టు 2026 అర్ధరాత్రి 12:01కు Visakhapatnam నుంచి బదిలీ" },
+    { label: "స్థానం", value: "Bhogapuram, Vizianagaram జిల్లా, ఆంధ్రప్రదేశ్ — పిన్ 535216" },
+    { label: "ప్రారంభోత్సవం", value: "శనివారం, 1 ఆగస్టు 2026న ప్రధానమంత్రి నరేంద్ర మోదీ" },
+    { label: "వాణిజ్య విమానాలు", value: "ఆదివారం, 17 ఆగస్టు 2026 నుంచి" },
+    { label: "Visakhapatnam నుంచి దూరం", value: "40–45 కి.మీ, NH-16పై రోడ్డు మార్గంలో సుమారు 1 గంట" },
+    { label: "రన్‌వే", value: "3,800 మీ, Code 4E, CAT I ILS మరియు పూర్తి పొడవు సమాంతర టాక్సీవే" },
+    { label: "టెర్మినల్ & సామర్థ్యం", value: "78,000 చ.మీ టెర్మినల్, ఫేజ్ 1లో సంవత్సరానికి 60 లక్షల ప్రయాణికులు" },
+    { label: "డెవలపర్", value: "GMR Visakhapatnam International Airport Limited (GVIAL), DBFOT పద్ధతిలో PPP" },
+    { label: "ప్రాజెక్ట్ వ్యయం", value: "₹5,640 కోట్లు" },
+  ],
+  page: {
+    crumb: "తరచు అడిగే ప్రశ్నలు",
+    eyebrow: "మార్కెటింగ్ కాదు, సమాధానాలు",
+    title: "Bhogapuram & ASR విమానాశ్రయ FAQ",
+    description:
+      "Bhogapuram, Alluri Sitarama Raju International Airport గురించి నలభై ప్రశ్నలకు సూటి సమాధానాలు — పౌర విమానయాన మంత్రిత్వ శాఖ నోటిఫికేషన్లు, స్థిరపడిన జాతీయ పత్రికల ఆధారాలతో.",
+    badges: [
+      "40 ప్రశ్నలకు సమాధానాలు",
+      "31 జూలై 2026న నవీకరణ",
+      "విమానాశ్రయం · విమానాలు · హోటళ్లు · ఆస్తి",
+    ],
+    quickQuestion: "Bhogapuram విమానాశ్రయం అంటే ఏమిటి, విమానాలు ఎప్పుడు మొదలవుతాయి?",
+    quickAnswer:
+      "ఆంధ్రప్రదేశ్‌లోని Vizianagaram జిల్లా Bhogapuramలో ఉన్న Alluri Sitarama Raju International Airport (ASR అంతర్జాతీయ విమానాశ్రయం, IATA: VTZ)ను ప్రధానమంత్రి నరేంద్ర మోదీ శనివారం, 1 ఆగస్టు 2026న ప్రారంభించారు; షెడ్యూల్డ్ వాణిజ్య విమానాలు ఆదివారం, 17 ఆగస్టు 2026న మొదలవుతాయి. ఇది Visakhapatnam నుంచి 40 నుంచి 45 కి.మీ దూరంలో ఉంది; GMR ₹5,640 కోట్లతో నిర్మించింది; 3,800 మీటర్ల రన్‌వే, సంవత్సరానికి 60 లక్షల ప్రయాణికుల సామర్థ్యం ఉన్నాయి.",
+    introStart:
+      "Bhogapuram గురించి ప్రజలు నిజంగా అడిగే ప్రశ్నలను ఈ పేజీ ఒకచోట చేర్చింది — విమానాశ్రయం, విమానాలు, హోటళ్లు, భూమి ధరలు, ప్రాంతం. ప్రతి సమాధానాన్నీ విడిగా చదివినా పూర్తిగా అర్థమయ్యేలా రాశాం. ఒక అంశానికి మరింత వివరణ అవసరమైతే పూర్తి గైడ్‌కు లింక్ ఇస్తాం:",
+    airportLink: "ASR అంతర్జాతీయ విమానాశ్రయ గైడ్",
+    afterAirportLink: ",",
+    realEstateLink: "Bhogapuram రియల్ ఎస్టేట్ కేంద్రం",
+    afterRealEstateLink: ", మా",
+    hotelsLink: "హోటళ్లు మరియు బస డైరెక్టరీ",
+    beforeTouristLink: "మరియు",
+    touristLink: "పర్యాటక ప్రదేశాల సమగ్ర జాబితా",
+    sourcesStart:
+      "విమానాశ్రయ వివరాలు పౌర విమానయాన మంత్రిత్వ శాఖ నోటిఫికేషన్లు, జాతీయ పత్రికా కథనాల నుంచి వస్తాయి. ఆస్తి ధరలు మార్కెట్ అంచనాలు మాత్రమే, అధికారిక రేట్లు కావు — నిర్ణయం తీసుకునే ముందు నిర్ధారించండి. పాతబడిన సమాచారం కనిపించిందా?",
+    tellUs: "మాకు చెప్పండి",
+    sourcesEnd: "మేము సరిచేస్తాం.",
+    factsCaption: "Bhogapuram విమానాశ్రయం ఒక చూపులో",
+    navAria: "FAQ అంశానికి వెళ్లండి",
+    jumpTo: "ఒక అంశానికి వెళ్లండి",
+    ctaTitle: "Bhogapuram గురించి ఇంకా ప్రశ్న ఉందా?",
+    ctaDescription:
+      "మమ్మల్ని నేరుగా అడగండి లేదా పాతబడిన సమాచారం కనిపిస్తే సవరణ పంపండి. ప్రతిదాన్నీ చదివి పేజీని నవీకరిస్తాం.",
+    ctaPrimary: "మమ్మల్ని సంప్రదించండి",
+    ctaSecondary: "విమానాశ్రయ గైడ్ చదవండి",
+  },
+};
 
 const proseLink =
   "font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary";
 
-function FurtherReading({ links }: { links: { label: string; href: string }[] }) {
+function FurtherReading({
+  links,
+  label,
+}: {
+  links: { label: string; href: string }[];
+  label: string;
+}) {
   return (
     <div className="flex flex-wrap items-center gap-2 rounded-2xl border bg-muted/40 px-4 py-3.5">
-      <span className="pr-1 text-sm font-semibold text-foreground">Go deeper:</span>
+      <span className="pr-1 text-sm font-semibold text-foreground">{label}</span>
       {links.map((link) => (
         <Link
           key={link.href}
@@ -378,79 +747,69 @@ function FurtherReading({ links }: { links: { label: string; href: string }[] })
   );
 }
 
-export default function FaqPage() {
+export default async function FaqPage() {
+  const locale = await getLocale();
+  const dict = await getDictionary(locale);
+  const copy = pickCopy(locale, enCopy, teCopy);
+  const { faqGroups, fastFacts, page } = copy;
+  const allFaqItems = faqGroups.flatMap((group) => group.items);
   const crumbs = [
-    { name: "Home", href: "/" },
-    { name: "FAQ", href: "/faq" },
+    { name: dict.common.home, href: "/" },
+    { name: page.crumb, href: "/faq" },
   ];
 
   return (
     <>
       <PageHeader
-        eyebrow="Answers, not marketing"
-        title="Bhogapuram & ASR Airport FAQ"
-        description="Forty questions about Bhogapuram and Alluri Sitarama Raju International Airport, answered plainly and sourced from Ministry of Civil Aviation notifications and established national press."
+        eyebrow={page.eyebrow}
+        title={page.title}
+        description={page.description}
         crumbs={crumbs}
-        badges={[
-          "40 questions answered",
-          "Updated 31 July 2026",
-          "Airport · Flights · Hotels · Property",
-        ]}
+        badges={page.badges}
       />
 
       <Section>
         <div className="container-page flex flex-col gap-10">
-          <QuickAnswer question="What is Bhogapuram airport, and when does it start flying?">
-            <p>
-              Alluri Sitarama Raju International Airport (ASR International Airport, IATA: VTZ) at
-              Bhogapuram in Vizianagaram district, Andhra Pradesh, was inaugurated by Prime Minister
-              Narendra Modi on Saturday, 1 August 2026, and scheduled commercial flights begin on
-              Sunday, 17 August 2026. It is 40 to 45 km from Visakhapatnam, built by GMR for ₹5,640
-              crore, and has a 3,800 m runway and capacity for 6 million passengers a year.
-            </p>
+          <QuickAnswer question={page.quickQuestion} label={dict.common.quickAnswer}>
+            <p>{page.quickAnswer}</p>
           </QuickAnswer>
 
           <Stagger className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
             <div className="flex flex-col gap-4">
               <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-                This page collects the questions people actually ask about Bhogapuram — the airport,
-                the flights, the hotels, the land prices and the region itself. Every answer is
-                written to stand on its own, so you can read a single one and stop. Where a topic
-                deserves more room, we link to the full guide: the{" "}
+                {page.introStart}{" "}
                 <Link href="/airport" className={proseLink}>
-                  ASR International Airport guide
+                  {page.airportLink}
                 </Link>
-                , the{" "}
+                {page.afterAirportLink}{" "}
                 <Link href="/real-estate" className={proseLink}>
-                  Bhogapuram real estate hub
+                  {page.realEstateLink}
                 </Link>
-                , our{" "}
+                {page.afterRealEstateLink}{" "}
                 <Link href="/hotels" className={proseLink}>
-                  hotels and stays directory
+                  {page.hotelsLink}
                 </Link>{" "}
-                and the{" "}
+                {page.beforeTouristLink}{" "}
                 <Link href="/tourist-places" className={proseLink}>
-                  tourist places round-up
+                  {page.touristLink}
                 </Link>
                 .
               </p>
               <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Airport facts come from Ministry of Civil Aviation notifications and national press
-                reporting. Property prices are market estimates, not official rates — please verify
-                them before you make a decision. Spotted something out of date?{" "}
+                {page.sourcesStart}{" "}
                 <Link href="/contact" className={proseLink}>
-                  Tell us
+                  {page.tellUs}
                 </Link>{" "}
-                and we will correct it.
+                {page.sourcesEnd}
               </p>
             </div>
 
-            <KeyFacts caption="Bhogapuram airport at a glance" rows={fastFacts} />
+            <KeyFacts caption={page.factsCaption} rows={fastFacts} />
           </Stagger>
 
-          <nav aria-label="Jump to an FAQ topic" className="rounded-2xl border bg-card p-5 sm:p-6">
+          <nav aria-label={page.navAria} className="rounded-2xl border bg-card p-5 sm:p-6">
             <p className="pb-3 text-xs font-bold tracking-[0.14em] text-muted-foreground uppercase">
-              Jump to a topic
+              {page.jumpTo}
             </p>
             <ul className="flex flex-wrap gap-2">
               {faqGroups.map((group) => (
@@ -479,15 +838,15 @@ export default function FaqPage() {
                 description={group.description}
                 headingId={group.id}
               />
-              <FurtherReading links={group.further} />
+              <FurtherReading links={group.further} label={dict.common.goDeeper} />
             </div>
           ))}
 
           <CtaBand
-            title="Still have a question about Bhogapuram?"
-            description="Ask us directly, or send a correction if you spot something out of date. We read everything and update the page."
-            primary={{ label: "Contact us", href: "/contact" }}
-            secondary={{ label: "Read the airport guide", href: "/airport" }}
+            title={page.ctaTitle}
+            description={page.ctaDescription}
+            primary={{ label: page.ctaPrimary, href: "/contact" }}
+            secondary={{ label: page.ctaSecondary, href: "/airport" }}
           />
         </div>
       </Section>

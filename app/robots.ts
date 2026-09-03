@@ -45,7 +45,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/admin/", "/api/"],
       },
       // AdSense needs to fetch pages it serves ads on to classify them.
       { userAgent: "Mediapartners-Google", allow: "/" },

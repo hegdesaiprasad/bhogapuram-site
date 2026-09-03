@@ -25,7 +25,7 @@ export const siteConfig = {
   publisher: "Bhogaapuram.com",
   email: "bhogaapuram@gmail.com",
   /** Display form, used in visible copy. */
-  phone: "+91 85009 93937",
+  phone: "+91 8500993937",
   /** E.164, used for `tel:` links and `telephone` in structured data. */
   phoneE164: "+918500993937",
   twitter: "@bhogapuram",

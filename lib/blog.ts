@@ -53,8 +53,8 @@ export function allFaqs(): { question: string; answer: string; source: string }[
   );
 }
 
-export function formatPostDate(date: string): string {
-  return new Date(date).toLocaleDateString("en-IN", {
+export function formatPostDate(date: string, locale: "en" | "te" = "en"): string {
+  return new Date(date).toLocaleDateString(locale === "te" ? "te-IN" : "en-IN", {
     day: "numeric",
     month: "long",
     year: "numeric",

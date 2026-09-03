@@ -126,11 +126,12 @@ export function organizationSchema(): Json {
     telephone: siteConfig.phoneE164,
     contactPoint: {
       "@type": "ContactPoint",
-      contactType: "customer support",
+      contactType: "Editorial, listings and advertising",
       email: siteConfig.email,
       telephone: siteConfig.phoneE164,
-      areaServed: "IN",
-      availableLanguage: ["en", "te"],
+      url: absoluteUrl("/contact"),
+      areaServed: "IN-AP",
+      availableLanguage: ["English", "Telugu"],
     },
     sameAs: Object.values(siteConfig.socials),
     areaServed: [
