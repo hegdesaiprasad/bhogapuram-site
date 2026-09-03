@@ -4,11 +4,8 @@ import { useActionState, useEffect, useId, useState } from "react";
 import { CircleAlertIcon, CircleCheckIcon, LoaderCircleIcon, SendIcon } from "lucide-react";
 import { toast } from "sonner";
 
-import {
-  initialLeadFormState,
-  submitLead,
-  type EnquiryType,
-} from "@/app/contact/actions";
+import { submitLead } from "@/app/contact/actions";
+import { initialLeadFormState, type EnquiryType } from "@/lib/contact-form";
 import { Button } from "@/components/ui/button";
 import {
   Field,

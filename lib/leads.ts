@@ -1,14 +1,14 @@
+import { enquiryTypes, type EnquiryType } from "@/lib/contact-form";
 import { requireAdmin } from "@/lib/supabase/require-admin";
 
-export const leadTypes = [
-  "property",
-  "hotel",
-  "advertising",
-  "news-tip",
-  "general",
-] as const;
+/**
+ * A lead's type is whatever the public form can submit, so both sides read the
+ * same list — it also has to stay in step with the `enquiry_type` check
+ * constraint on the `leads` table.
+ */
+export const leadTypes = enquiryTypes;
 
-export type LeadType = (typeof leadTypes)[number];
+export type LeadType = EnquiryType;
 
 export type Lead = {
   id: string;

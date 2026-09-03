@@ -2,36 +2,11 @@
 
 import { headers } from "next/headers";
 
+import { isEnquiryType, type LeadFormState } from "@/lib/contact-form";
 import { createServiceClient } from "@/lib/supabase/admin";
-
-export const enquiryTypes = [
-  "property",
-  "hotel",
-  "advertising",
-  "news-tip",
-  "general",
-] as const;
-
-export type EnquiryType = (typeof enquiryTypes)[number];
-
-export type LeadFormState = {
-  status: "idle" | "success" | "error";
-  message: string;
-  name?: string;
-  email?: string;
-};
-
-export const initialLeadFormState: LeadFormState = {
-  status: "idle",
-  message: "",
-};
 
 function text(formData: FormData, key: string, maxLength: number) {
   return String(formData.get(key) ?? "").trim().slice(0, maxLength);
-}
-
-function isEnquiryType(value: string): value is EnquiryType {
-  return enquiryTypes.some((type) => type === value);
 }
 
 function safeSource(value: string) {

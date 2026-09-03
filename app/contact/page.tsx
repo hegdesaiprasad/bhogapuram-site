@@ -11,7 +11,7 @@ import {
   TrendingUpIcon,
 } from "lucide-react";
 
-import type { EnquiryType } from "@/app/contact/actions";
+import type { EnquiryType } from "@/lib/contact-form";
 import { ContactForm } from "@/components/contact-form";
 import { CtaBand, QuickAnswer, Section, SectionHeading } from "@/components/content-blocks";
 import { JsonLd } from "@/components/json-ld";
