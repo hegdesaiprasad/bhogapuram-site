@@ -6,6 +6,7 @@ import {
   MailIcon,
   MapPinnedIcon,
   MegaphoneIcon,
+  PhoneIcon,
   ShieldCheckIcon,
   TrendingUpIcon,
 } from "lucide-react";
@@ -107,7 +108,8 @@ export default function ContactPage() {
         <div className="container-page flex flex-col gap-10">
           <QuickAnswer question="How do I contact Bhogaapuram.com?">
             <p>
-              Write to <strong>{siteConfig.email}</strong> or use the form on this page. We cover
+              Write to <strong>{siteConfig.email}</strong>, call{" "}
+              <strong>{siteConfig.phone}</strong>, or use the form on this page. We cover
               Bhogapuram, Alluri Sitarama Raju International Airport and the wider North Andhra
               region — Visakhapatnam, Vizianagaram and Srikakulam districts. General enquiries are
               answered within two working days; property and hotel listing enquiries take three to
@@ -150,6 +152,23 @@ export default function ContactPage() {
                       <span className="text-sm font-medium text-foreground">Email</span>
                       <a href={`mailto:${siteConfig.email}`} className={cn("text-sm", proseLink)}>
                         {siteConfig.email}
+                      </a>
+                    </div>
+                  </div>
+
+                  <Separator />
+
+                  <div className="flex items-start gap-3">
+                    <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                      <PhoneIcon className="size-4" />
+                    </span>
+                    <div className="flex flex-col gap-0.5">
+                      <span className="text-sm font-medium text-foreground">Phone</span>
+                      <a
+                        href={`tel:${siteConfig.phoneE164}`}
+                        className={cn("text-sm", proseLink)}
+                      >
+                        {siteConfig.phone}
                       </a>
                     </div>
                   </div>
@@ -313,6 +332,7 @@ export default function ContactPage() {
             "@id": `${siteConfig.url}/contact#contactpoint`,
             contactType: "Editorial, listings and advertising",
             email: siteConfig.email,
+            telephone: siteConfig.phoneE164,
             url: absoluteUrl("/contact"),
             areaServed: [
               { "@type": "Place", name: "Bhogapuram, Vizianagaram District, Andhra Pradesh" },

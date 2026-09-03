@@ -123,6 +123,15 @@ export function organizationSchema(): Json {
     image: absoluteUrl("/brand/logo.png"),
     description: siteConfig.description,
     email: siteConfig.email,
+    telephone: siteConfig.phoneE164,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      email: siteConfig.email,
+      telephone: siteConfig.phoneE164,
+      areaServed: "IN",
+      availableLanguage: ["en", "te"],
+    },
     sameAs: Object.values(siteConfig.socials),
     areaServed: [
       { "@type": "Place", name: "Bhogapuram, Andhra Pradesh" },
