@@ -107,38 +107,59 @@ export const te: Dictionary = {
       blog: "బ్లాగ్",
     },
     searches: [
-      { label: "భోగాపురం విమానాశ్రయం ప్రారంభ తేది", href: "/airport" },
       {
-        label: "భోగాపురం విమానాశ్రయ విమానాలు",
-        href: "/blog/bhogapuram-airport-flights-vtz-code-shift",
+        label: "భోగాపురం విమానాశ్రయం నుంచి విమానాలు",
+        href: "/blog/flights-from-bhogapuram-airport",
       },
+      { label: "భోగాపురం విమానాశ్రయ కోడ్", href: "/blog/bhogapuram-airport-code" },
+      {
+        label: "భోగాపురం విమానాశ్రయం నుంచి విశాఖ దూరం",
+        href: "/blog/bhogapuram-airport-to-vizag-distance",
+      },
+      {
+        label: "భోగాపురం విమానాశ్రయం ప్రారంభ తేది",
+        href: "/blog/bhogapuram-airport-opening-date",
+      },
+      {
+        label: "భోగాపురం విమానాశ్రయం ఏ సంవత్సరంలో ప్రారంభమైంది",
+        href: "/blog/bhogapuram-airport-started-in-which-year",
+      },
+      {
+        label: "భోగాపురం విమానాశ్రయం ప్రారంభమైందా?",
+        href: "/blog/is-bhogapuram-airport-started",
+      },
+      {
+        label: "భోగాపురం విమానాశ్రయం ఏ జిల్లాలో ఉంది",
+        href: "/blog/bhogapuram-airport-which-district",
+      },
+      {
+        label: "భోగాపురం విమానాశ్రయం ఎక్కడ ఉంది?",
+        href: "/blog/where-is-bhogapuram-airport-situated",
+      },
+      {
+        label: "భోగాపురం విమానాశ్రయానికి దగ్గరి నగరం ఏది?",
+        href: "/blog/which-city-is-near-to-bhogapuram-airport",
+      },
+      {
+        label: "భోగాపురం నుంచి ఏ విమానయాన సంస్థలు నడుపుతున్నాయి?",
+        href: "/blog/which-airlines-offer-flights-from-bhogapuram-airport",
+      },
+      {
+        label: "భోగాపురం విమానాశ్రయం వికీపీడియా",
+        href: "/blog/bhogapuram-airport-wikipedia",
+      },
+      { label: "భోగాపురం విమానాశ్రయం దూరం", href: "/blog/bhogapuram-airport-distance" },
       { label: "భోగాపురం విమానాశ్రయం దగ్గర హోటళ్లు", href: "/hotels" },
-      { label: "భోగాపురం విమానాశ్రయం దగ్గర OYO", href: "/hotels" },
-      { label: "భోగాపురం దగ్గర Airbnb", href: "/hotels" },
       {
         label: "భోగాపురం చదరపు గజం భూమి ధర",
         href: "/blog/bhogapuram-land-plot-prices-investment-guide",
       },
       { label: "భోగాపురంలో అమ్మకానికి ప్లాట్లు", href: "/real-estate" },
-      { label: "భోగాపురం రియల్ ఎస్టేట్", href: "/real-estate" },
-      {
-        label: "విశాఖపట్నం నుంచి భోగాపురం విమానాశ్రయం దూరం",
-        href: "/blog/how-to-reach-bhogapuram-airport-from-visakhapatnam",
-      },
       { label: "భోగాపురం దగ్గర పర్యాటక ప్రదేశాలు", href: "/tourist-places" },
-      { label: "భోగాపురం పరిసరాలు", href: "/tourist-places" },
-      {
-        label: "VTZ విమానాశ్రయ కోడ్",
-        href: "/blog/bhogapuram-airport-flights-vtz-code-shift",
-      },
-      { label: "GMR భోగాపురం విమానాశ్రయం", href: "/airport" },
+      { label: "VTZ విమానాశ్రయ కోడ్", href: "/blog/bhogapuram-airport-code" },
       {
         label: "అల్లూరి సీతారామరాజు విమానాశ్రయం",
         href: "/blog/who-was-alluri-sitarama-raju",
-      },
-      {
-        label: "భోగాపురం ఉద్యోగాలు",
-        href: "/blog/bhogapuram-aerotropolis-jobs-economic-impact",
       },
     ],
   },
