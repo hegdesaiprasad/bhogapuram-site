@@ -23,6 +23,7 @@ export const siteConfig = {
   description:
     "Bhogaapuram.com is the complete guide to Bhogapuram, Andhra Pradesh — Alluri Sitarama Raju (ASR) International Airport news, flight updates, real estate and land prices, hotels and stays near the airport, tourist places and investment opportunities.",
   publisher: "Bhogaapuram.com",
+  /** Public inbox. Do not publish hello@bhogaapuram.com — that mailbox is not in use. */
   email: "bhogaapuram@gmail.com",
   /** Display form, used in visible copy. */
   phone: "+91 8500993937",

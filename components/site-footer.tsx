@@ -48,7 +48,7 @@ export async function SiteFooter() {
                 {siteConfig.email}
               </a>
               <a
-                href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
+                href={`tel:${siteConfig.phoneE164}`}
                 className="inline-flex w-fit items-center gap-2 text-ink-foreground/75 transition-colors hover:text-gold"
               >
                 <PhoneIcon className="size-4 text-gold" />

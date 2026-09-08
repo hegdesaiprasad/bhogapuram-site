@@ -148,7 +148,7 @@ function ContactFormFields({
               autoComplete="tel"
               inputMode="tel"
               maxLength={40}
-              placeholder="+91 98480 00000"
+              placeholder="Your 10-digit mobile"
             />
             <FieldDescription>{t.phoneHint}</FieldDescription>
           </Field>
