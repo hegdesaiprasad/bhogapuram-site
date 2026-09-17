@@ -83,8 +83,8 @@ inventory.
   publisher ID stays out of the repository.
 - **While the variable is unset the route returns 404 on purpose.** A file naming the wrong
   publisher is an authorisation *error* in Google's eyes; a missing file is only a warning.
-- The same ID is emitted as the `google-adsense-account` meta tag, which is what AdSense
-  checks during site review.
+- The same ID is emitted as the Auto Ads loader in the document head (`adsbygoogle.js?client=ca-pub-…`)
+  and as the `google-adsense-account` meta tag, which is what AdSense checks during site review.
 - `robots.ts` allows `Mediapartners-Google` and `AdsBot-Google` so AdSense can crawl pages to
   classify them for ad targeting.
 - Serve `ads.txt` from the **canonical apex/www host** that AdSense has on file. If you ever

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Noto_Sans_Telugu, Plus_Jakarta_Sans } from "next/font/google";
 
+import { AdSenseScript } from "@/components/ads/adsense-script";
 import { JsonLd } from "@/components/json-ld";
 import {
   MotionProvider,
@@ -134,6 +135,7 @@ export default async function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: motionBootstrapScript }} />
+        <AdSenseScript />
       </head>
       <body className="flex min-h-full flex-col">
         <LocaleProvider locale={locale} dictionary={dictionary}>

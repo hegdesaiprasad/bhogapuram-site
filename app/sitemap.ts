@@ -16,7 +16,7 @@ const staticRoutes: { path: string; priority: number; changeFrequency: Entry["ch
   { path: "/blog", priority: 0.8, changeFrequency: "daily" },
   { path: "/about", priority: 0.5, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.5, changeFrequency: "monthly" },
-  { path: "/privacy", priority: 0.2, changeFrequency: "yearly" },
+  { path: "/privacy", priority: 0.35, changeFrequency: "monthly" },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
