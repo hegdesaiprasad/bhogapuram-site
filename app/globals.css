@@ -321,6 +321,15 @@
 .article img {
   @apply my-6 rounded-xl border border-border;
 }
+.article figure {
+  @apply my-8;
+}
+.article figure img {
+  @apply my-0 rounded-none border-0;
+}
+.article figcaption {
+  @apply mt-0;
+}
 
 /* ==========================================================================
    Motion system

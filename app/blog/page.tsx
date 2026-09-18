@@ -7,6 +7,7 @@ import { LeadPanel } from "@/components/lead-panel";
 import { PageHeader } from "@/components/page-header";
 import { PostCard } from "@/components/post-card";
 import { Separator } from "@/components/ui/separator";
+import type { Post } from "@/lib/blog-types";
 import { allCategories } from "@/lib/blog";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
@@ -29,7 +30,12 @@ export const dynamic = "force-dynamic";
 export default async function BlogIndexPage() {
   const locale = await getLocale();
   const dict = await getDictionary(locale);
-  const posts = localizePosts(await getMergedPosts(), locale);
+  let posts: Post[] = [];
+  try {
+    posts = localizePosts(await getMergedPosts(), locale);
+  } catch (error) {
+    console.error("[blog-index] getMergedPosts failed", error);
+  }
   const [lead, ...rest] = posts;
   const crumbs = [
     { name: dict.common.home, href: "/" },

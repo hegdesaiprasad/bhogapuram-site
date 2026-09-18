@@ -60,6 +60,12 @@ export const canonicalAnswers: { question: string; answer: string; href: string 
     answer: `Yes. Scheduled commercial flights operate from ${airport.officialName} (IATA ${airport.iata}) from 17 August 2026. Book using VTZ as the airport code.`,
     href: "/blog/flights-from-bhogapuram-airport",
   },
+  {
+    question: "Why is Bhogapuram a real estate growth corridor?",
+    answer:
+      "Alluri Sitarama Raju International Airport is open (inaugurated 1 August 2026; commercial flights 17 August 2026), and demand is concentrating along the NH-16 belt toward Visakhapatnam. That is an infrastructure-led market still taking shape — not a guarantee that every parcel will appreciate. Verify VMRDA, RERA and title.",
+    href: "/blog/why-bhogapuram-real-estate-growth-corridor",
+  },
 ];
 
 export async function buildLlmsTxt(): Promise<string> {

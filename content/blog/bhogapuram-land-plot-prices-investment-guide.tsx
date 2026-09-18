@@ -117,6 +117,7 @@ export const meta: PostMeta = {
     },
   ],
   related: [
+    "bhogapuram-land-rush-real-estate-corridor",
     "buying-plots-in-bhogapuram-legal-checklist",
     "bhogapuram-aerotropolis-jobs-economic-impact",
     "asr-international-airport-complete-guide",

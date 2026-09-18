@@ -26,6 +26,9 @@ function cmsToMeta(post: CmsPost): PostMeta {
     sources: post.sources,
     related: post.related_slugs,
     tone: (post.tone as PostMeta["tone"]) ?? "azure",
+    coverImage: post.cover_image_url
+      ? { src: post.cover_image_url, alt: post.title }
+      : undefined,
   };
 }
 

@@ -263,7 +263,12 @@ export function articleSchema(opts: {
   keywords?: string[];
   section?: string;
   wordCount?: number;
+  image?: string;
 }): Json {
+  const images = [
+    ...(opts.image ? [absoluteUrl(opts.image)] : []),
+    absoluteUrl(`${opts.path}/opengraph-image`),
+  ];
   return {
     "@type": "BlogPosting",
     "@id": `${absoluteUrl(opts.path)}#article`,
@@ -279,7 +284,7 @@ export function articleSchema(opts: {
       url: siteConfig.url,
     },
     publisher: { "@id": ORG_ID },
-    image: [absoluteUrl(`${opts.path}/opengraph-image`)],
+    image: images,
     inLanguage: "en-IN",
     isAccessibleForFree: true,
     ...(opts.keywords?.length ? { keywords: opts.keywords.join(", ") } : {}),

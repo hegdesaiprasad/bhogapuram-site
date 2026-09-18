@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { CalendarDaysIcon, ClockIcon, ExternalLinkIcon, TagIcon } from "lucide-react";
 
+import { ArticleFigure } from "@/components/article-figure";
 import { CtaBand, KeyTakeaways, QuickAnswer } from "@/components/content-blocks";
 import { ContentBlocks } from "@/components/content-blocks-render";
 import { FaqSection } from "@/components/faq-section";
@@ -48,7 +49,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     path: `/blog/${post.slug}`,
     keywords: post.keywords,
     absoluteTitle: true,
-    image: absoluteUrl(`/blog/${post.slug}/opengraph-image`),
+    image: post.coverImage
+      ? absoluteUrl(post.coverImage.src)
+      : absoluteUrl(`/blog/${post.slug}/opengraph-image`),
     type: "article",
     publishedTime: post.datePublished,
     modifiedTime: post.dateModified ?? post.datePublished,
@@ -107,7 +110,20 @@ export default async function BlogPostPage({ params }: Params) {
       <article className="container-page py-12 sm:py-16">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_260px]">
           <div className="min-w-0">
-            <QuickAnswer className="mb-8" label={dict.common.inShort}>
+            {post.coverImage ? (
+              <ArticleFigure
+                src={post.coverImage.src}
+                alt={post.coverImage.alt}
+                caption={post.coverImage.caption}
+                width={post.coverImage.width ?? 1280}
+                height={post.coverImage.height ?? 720}
+                priority
+                branded
+                creative={post.coverImage.creative}
+              />
+            ) : null}
+
+            <QuickAnswer className={post.coverImage ? "mb-8 mt-8" : "mb-8"} label={dict.common.inShort}>
               <p>{post.quickAnswer}</p>
             </QuickAnswer>
 
@@ -243,6 +259,7 @@ export default async function BlogPostPage({ params }: Params) {
             dateModified: post.dateModified,
             keywords: post.keywords,
             section: post.category,
+            image: post.coverImage?.src,
           }),
           breadcrumbSchema(crumbs),
           ...(post.faqs.length ? [faqSchema(post.faqs)] : []),

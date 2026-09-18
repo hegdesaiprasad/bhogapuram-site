@@ -19,6 +19,15 @@ export type PostFaq = {
   answer: string;
 };
 
+/** Overlay for pointing-presenter photographs. */
+export type ArticleCreative = {
+  kicker?: string;
+  headline: string;
+  lines?: string[];
+  /** card = navy plate on white; strip = type on a navy side panel; bars = labels on stacked colour blocks. */
+  variant?: "card" | "strip" | "bars";
+};
+
 export type PostMeta = {
   /** URL segment — must match the file name in content/blog. */
   slug: string;
@@ -51,6 +60,16 @@ export type PostMeta = {
   /** Slugs of related posts for internal linking. */
   related?: string[];
   tone?: "azure" | "gold" | "sea" | "ink";
+  /** Optional lead / listing / OG photograph. */
+  coverImage?: {
+    src: string;
+    alt: string;
+    caption?: string;
+    width?: number;
+    height?: number;
+    /** Copy placed in the empty space the studio presenter is pointing at. */
+    creative?: ArticleCreative;
+  };
 };
 
 export type Post = PostMeta & {

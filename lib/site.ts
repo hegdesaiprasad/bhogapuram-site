@@ -205,6 +205,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
     items: [
       { title: "Bhogapuram Real Estate", href: "/real-estate" },
       { title: "Land & Plot Prices", href: "/blog/bhogapuram-land-plot-prices-investment-guide" },
+      { title: "Why Bhogapuram", href: "/blog/why-bhogapuram-real-estate-growth-corridor" },
       { title: "Legal Checklist", href: "/blog/buying-plots-in-bhogapuram-legal-checklist" },
       { title: "Aerotropolis & Jobs", href: "/blog/bhogapuram-aerotropolis-jobs-economic-impact" },
     ],

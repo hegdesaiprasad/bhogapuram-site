@@ -113,6 +113,7 @@ export const meta: PostMeta = {
     },
   ],
   related: [
+    "connecting-bhogapuram-north-andhra-transit-network",
     "hotels-near-bhogapuram-airport",
     "tourist-places-near-bhogapuram-airport",
     "bhogapuram-airport-flights-vtz-code-shift",

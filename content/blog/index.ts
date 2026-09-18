@@ -1,5 +1,8 @@
 import type { Post } from "@/lib/blog-types";
 
+import * as whyBhogapuram from "./why-bhogapuram-real-estate-growth-corridor";
+import * as landRush from "./bhogapuram-land-rush-real-estate-corridor";
+import * as connectingBhogapuram from "./connecting-bhogapuram-north-andhra-transit-network";
 import * as inauguration from "./bhogapuram-airport-inauguration-pm-modi";
 import * as airportGuide from "./asr-international-airport-complete-guide";
 import * as flights from "./bhogapuram-airport-flights-vtz-code-shift";
@@ -29,6 +32,9 @@ import * as firstFlight from "./bhogapuram-airport-first-flight";
 import * as pinCode from "./bhogapuram-airport-pin-code-address";
 
 const modules = [
+  whyBhogapuram,
+  landRush,
+  connectingBhogapuram,
   flightsFrom,
   airportCode,
   vizagDistance,

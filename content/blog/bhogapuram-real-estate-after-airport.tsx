@@ -93,6 +93,8 @@ export const meta: PostMeta = {
     },
   ],
   related: [
+    "why-bhogapuram-real-estate-growth-corridor",
+    "bhogapuram-land-rush-real-estate-corridor",
     "bhogapuram-real-estate-before-airport",
     "bhogapuram-land-plot-prices-investment-guide",
     "buying-plots-in-bhogapuram-legal-checklist",

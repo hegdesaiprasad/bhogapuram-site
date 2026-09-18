@@ -116,6 +116,7 @@ export const meta: PostMeta = {
     },
   ],
   related: [
+    "why-bhogapuram-real-estate-growth-corridor",
     "bhogapuram-land-plot-prices-investment-guide",
     "asr-international-airport-complete-guide",
     "who-was-alluri-sitarama-raju",

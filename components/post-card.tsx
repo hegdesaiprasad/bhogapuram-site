@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRightIcon, ClockIcon } from "lucide-react";
 
@@ -38,24 +39,51 @@ export async function PostCard({
         className,
       )}
     >
-      <div
-        aria-hidden
-        className={cn(
-          "bg-grid relative h-2 bg-gradient-to-r text-white transition-all duration-300 group-hover:h-3",
-          toneClass[post.tone ?? "azure"],
-          featured && "h-28 group-hover:h-28",
-        )}
-      >
-        {featured ? (
-          <span className="absolute bottom-3 left-5 font-heading text-xs font-bold tracking-[0.2em] text-white/80 uppercase">
+      {post.coverImage ? (
+        <div className={cn("relative overflow-hidden", featured ? "h-44 sm:h-56" : "h-36 sm:h-40")}>
+          {post.coverImage.src.startsWith("http://") ||
+          post.coverImage.src.startsWith("https://") ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={post.coverImage.src}
+              alt=""
+              className="size-full object-cover object-left transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          ) : (
+            <Image
+              src={post.coverImage.src}
+              alt=""
+              fill
+              priority={featured}
+              sizes={featured ? "(max-width: 768px) 100vw, 960px" : "(max-width: 640px) 100vw, 400px"}
+              className="object-cover object-left transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent" />
+          <span className="absolute bottom-3 left-5 font-heading text-xs font-bold tracking-[0.2em] text-white/90 uppercase">
             {category}
           </span>
-        ) : null}
-      </div>
+        </div>
+      ) : (
+        <div
+          aria-hidden
+          className={cn(
+            "bg-grid relative h-2 bg-gradient-to-r text-white transition-all duration-300 group-hover:h-3",
+            toneClass[post.tone ?? "azure"],
+            featured && "h-28 group-hover:h-28",
+          )}
+        >
+          {featured ? (
+            <span className="absolute bottom-3 left-5 font-heading text-xs font-bold tracking-[0.2em] text-white/80 uppercase">
+              {category}
+            </span>
+          ) : null}
+        </div>
+      )}
 
       <CardHeader className="gap-2">
         <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-          {!featured ? <Badge variant="secondary">{category}</Badge> : null}
+          {!featured && !post.coverImage ? <Badge variant="secondary">{category}</Badge> : null}
           <time dateTime={post.datePublished}>{formatPostDate(post.datePublished, locale)}</time>
           <span aria-hidden>·</span>
           <span className="inline-flex items-center gap-1">
