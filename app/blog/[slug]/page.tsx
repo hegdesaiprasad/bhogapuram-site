@@ -12,6 +12,7 @@ import { PageHeader } from "@/components/page-header";
 import { PostCard } from "@/components/post-card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { WhatsAppShare } from "@/components/whatsapp-share";
 import { allPosts, formatPostDate, getRelatedPosts } from "@/lib/blog";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
@@ -91,19 +92,30 @@ export default async function BlogPostPage({ params }: Params) {
         crumbs={crumbs}
         description={post.description}
       >
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-foreground/70">
-          <span className="inline-flex items-center gap-1.5">
-            <CalendarDaysIcon className="size-4" />
-            <time dateTime={post.datePublished}>{formatPostDate(post.datePublished, locale)}</time>
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <ClockIcon className="size-4" />
-            {post.readingMinutes} {dict.common.minRead}
-          </span>
-          <span className="inline-flex flex-wrap items-center gap-1.5">
-            <TagIcon className="size-4" />
-            {post.tags.slice(0, 4).join(" · ")}
-          </span>
+        <div className="flex flex-col gap-5">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-foreground/70">
+            <span className="inline-flex items-center gap-1.5">
+              <CalendarDaysIcon className="size-4" />
+              <time dateTime={post.datePublished}>{formatPostDate(post.datePublished, locale)}</time>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <ClockIcon className="size-4" />
+              {post.readingMinutes} {dict.common.minRead}
+            </span>
+            <span className="inline-flex flex-wrap items-center gap-1.5">
+              <TagIcon className="size-4" />
+              {post.tags.slice(0, 4).join(" · ")}
+            </span>
+          </div>
+          <WhatsAppShare
+            title={post.title}
+            description={post.excerpt}
+            path={`/blog/${post.slug}`}
+            shareLabel={dict.blogPost.share}
+            buttonLabel={dict.blogPost.shareOnWhatsApp}
+            ariaLabel={dict.blogPost.shareOnWhatsAppAria}
+            tone="onDark"
+          />
         </div>
       </PageHeader>
 
@@ -140,6 +152,16 @@ export default async function BlogPostPage({ params }: Params) {
                 </div>
               )}
             </div>
+
+            <WhatsAppShare
+              title={post.title}
+              description={post.excerpt}
+              path={`/blog/${post.slug}`}
+              shareLabel={dict.blogPost.share}
+              buttonLabel={dict.blogPost.shareOnWhatsApp}
+              ariaLabel={dict.blogPost.shareOnWhatsAppAria}
+              className="mt-10"
+            />
 
             {post.sources?.length ? (
               <section aria-labelledby="sources" className="mt-12 rounded-2xl border bg-muted/40 p-5 sm:p-6">

@@ -362,6 +362,9 @@ export const te: Dictionary = {
     getInTouch: "సంప్రదించండి",
     browseGuides: "గైడ్‌లన్నీ చూడండి",
     articleNotFound: "వ్యాసం కనబడలేదు",
+    share: "పంపండి",
+    shareOnWhatsApp: "వాట్సాప్",
+    shareOnWhatsAppAria: "ఈ వ్యాసాన్ని వాట్సాప్‌లో పంపండి",
   },
   contactForm: {
     enquiryTypes: [

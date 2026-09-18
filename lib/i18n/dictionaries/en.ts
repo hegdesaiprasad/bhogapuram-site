@@ -354,6 +354,9 @@ export const en = {
     getInTouch: "Get in touch",
     browseGuides: "Browse all guides",
     articleNotFound: "Article not found",
+    share: "Share",
+    shareOnWhatsApp: "WhatsApp",
+    shareOnWhatsAppAria: "Share this article on WhatsApp",
   },
   contactForm: {
     enquiryTypes: [
