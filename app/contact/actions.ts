@@ -3,7 +3,7 @@
 import { headers } from "next/headers";
 
 import { isEnquiryType, type LeadFormState } from "@/lib/contact-form";
-import { createServiceClient } from "@/lib/supabase/admin";
+import { createServiceClient, isLeadsConfigured } from "@/lib/supabase/admin";
 
 function text(formData: FormData, key: string, maxLength: number) {
   return String(formData.get(key) ?? "").trim().slice(0, maxLength);
@@ -42,6 +42,13 @@ export async function submitLead(
   }
   if (message.length < 10) {
     return { status: "error", message: "Please add a little more detail to your message." };
+  }
+
+  if (!isLeadsConfigured()) {
+    return {
+      status: "error",
+      message: "The enquiry service is being configured. Please email us directly for now.",
+    };
   }
 
   try {

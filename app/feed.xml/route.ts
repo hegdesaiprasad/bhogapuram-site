@@ -1,7 +1,7 @@
-import { allPosts } from "@/lib/blog";
+import { getMergedPosts } from "@/lib/posts";
 import { siteConfig } from "@/lib/site";
 
-export const dynamic = "force-static";
+export const dynamic = "force-dynamic";
 
 function escapeXml(value: string): string {
   return value
@@ -12,8 +12,14 @@ function escapeXml(value: string): string {
     .replace(/'/g, "&apos;");
 }
 
-export function GET() {
-  const items = allPosts
+export async function GET() {
+  const posts = await getMergedPosts();
+  const latest = posts[0];
+  const lastBuild = latest
+    ? new Date(latest.dateModified ?? latest.datePublished)
+    : new Date();
+
+  const items = posts
     .map((post) => {
       const url = `${siteConfig.url}/blog/${post.slug}`;
       return `    <item>
@@ -34,7 +40,7 @@ export function GET() {
     <link>${siteConfig.url}</link>
     <description>${escapeXml(siteConfig.description)}</description>
     <language>en-in</language>
-    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+    <lastBuildDate>${lastBuild.toUTCString()}</lastBuildDate>
     <atom:link href="${siteConfig.url}/feed.xml" rel="self" type="application/rss+xml" />
 ${items}
   </channel>
@@ -43,7 +49,7 @@ ${items}
   return new Response(xml, {
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control": "public, max-age=3600, s-maxage=3600",
+      "Cache-Control": "public, max-age=0, s-maxage=60, stale-while-revalidate=86400",
     },
   });
 }

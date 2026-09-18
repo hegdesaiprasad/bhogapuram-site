@@ -11,8 +11,8 @@ import { cn } from "@/lib/utils";
  */
 export const BRAND_DISPLAY = "BhogAApuram";
 
-/** Single attached brand logo — used only in the site header and footer. */
-export const brandLogo = "/brand/logo.png";
+/** Full lockup — header, footer, mobile sheet and structured data. */
+export const brandLogo = "/hero/logo.jpeg";
 
 type BrandWordmarkProps = {
   className?: string;
@@ -36,12 +36,12 @@ export function BrandWordmark({
       <Image
         src={brandLogo}
         alt="Bhogaapuram.com — Visakhapatnam, Andhra Pradesh. New runways. Bigger dreams."
-        width={480}
-        height={281}
-        sizes="(max-width: 640px) 248px, 320px"
+        width={1536}
+        height={1024}
+        sizes="(max-width: 640px) 280px, 360px"
         priority={priority}
         className={cn(
-          "h-auto w-full max-w-[17.5rem] sm:max-w-[20rem]",
+          "h-auto w-full max-w-[18rem] sm:max-w-[22.5rem]",
           className,
         )}
       />
@@ -49,11 +49,11 @@ export function BrandWordmark({
       <Image
         src={brandLogo}
         alt="Bhogaapuram.com"
-        width={220}
-        height={128}
+        width={1536}
+        height={1024}
         priority={priority}
         className={cn(
-          "h-11 w-auto max-w-[min(100%,9.5rem)] object-contain object-left sm:h-12 sm:max-w-[11rem]",
+          "h-14 w-auto max-w-[min(100%,9.25rem)] object-contain object-left sm:h-16 sm:max-w-[12.5rem] lg:h-[4.25rem] lg:max-w-[15rem]",
           className,
         )}
       />

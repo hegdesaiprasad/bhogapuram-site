@@ -20,6 +20,7 @@ import {
 import { FaqSection } from "@/components/faq-section";
 import { Hero } from "@/components/hero";
 import { JsonLd } from "@/components/json-ld";
+import { LeadPanel } from "@/components/lead-panel";
 import { Reveal, Stagger } from "@/components/motion/reveal";
 import { PostCard } from "@/components/post-card";
 import { AdSlot } from "@/components/ads/ad-slot";
@@ -333,7 +334,8 @@ export default async function HomePage() {
       <AdSlot slotKey="home_cta" />
 
       <Section className="pt-0">
-        <div className="container-page">
+        <div className="container-page flex flex-col gap-10">
+          <LeadPanel enquiryType="property" source="/" />
           <CtaBand
             title={h.ctaTitle}
             description={h.ctaDesc}

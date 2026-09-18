@@ -1,11 +1,20 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 
-import { setLocale } from "@/lib/i18n/actions";
-import { localeLabels, type Locale } from "@/lib/i18n/config";
+import {
+  isLocale,
+  LOCALE_COOKIE,
+  LOCALE_COOKIE_MAX_AGE,
+  localeLabels,
+  type Locale,
+} from "@/lib/i18n/config";
 import { cn } from "@/lib/utils";
+
+function persistLocaleCookie(locale: Locale) {
+  document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=${LOCALE_COOKIE_MAX_AGE}; samesite=lax`;
+}
 
 export function LanguageSwitcher({
   locale,
@@ -18,11 +27,17 @@ export function LanguageSwitcher({
 }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
+  const [selected, setSelected] = useState(locale);
+
+  useEffect(() => {
+    setSelected(locale);
+  }, [locale]);
 
   function choose(next: Locale) {
-    if (next === locale) return;
-    startTransition(async () => {
-      await setLocale(next);
+    if (next === selected || !isLocale(next)) return;
+    setSelected(next);
+    persistLocaleCookie(next);
+    startTransition(() => {
       router.refresh();
     });
   }
@@ -32,7 +47,7 @@ export function LanguageSwitcher({
   return (
     <div
       role="group"
-      aria-label={locale === "te" ? "భాష" : "Language"}
+      aria-label={selected === "te" ? "భాష" : "Language"}
       className={cn(
         "inline-flex items-center rounded-full border p-0.5 text-xs font-semibold",
         dark ? "border-white/20 bg-white/8" : "border-border bg-background",
@@ -41,7 +56,7 @@ export function LanguageSwitcher({
       )}
     >
       {(["en", "te"] as const).map((code) => {
-        const active = locale === code;
+        const active = selected === code;
         return (
           <button
             key={code}

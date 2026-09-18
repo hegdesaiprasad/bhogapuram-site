@@ -23,10 +23,12 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useI18n } from "@/lib/i18n/context";
+import { cn } from "@/lib/utils";
 
 type ContactFormProps = {
   defaultEnquiryType?: EnquiryType;
   source?: string;
+  variant?: "full" | "compact";
 };
 
 export function ContactForm(props: ContactFormProps) {
@@ -44,8 +46,10 @@ export function ContactForm(props: ContactFormProps) {
 function ContactFormFields({
   defaultEnquiryType = "general",
   source = "/contact",
+  variant = "full",
   onReset,
 }: ContactFormProps & { onReset: () => void }) {
+  const compact = variant === "compact";
   const uid = useId();
   const { dictionary } = useI18n();
   const t = dictionary.contactForm;
@@ -76,7 +80,10 @@ function ContactFormFields({
       <div
         role="status"
         aria-live="polite"
-        className="flex flex-col items-start gap-4 rounded-2xl border border-gold/40 bg-accent/50 p-6"
+        className={cn(
+          "flex flex-col items-start gap-4 rounded-2xl border border-gold/40 bg-accent/50 p-6",
+          compact && "p-5",
+        )}
       >
         <span className="flex size-10 items-center justify-center rounded-xl bg-gold text-gold-foreground">
           <CircleCheckIcon className="size-5" />
@@ -147,25 +154,29 @@ function ContactFormFields({
               type="tel"
               autoComplete="tel"
               inputMode="tel"
+              required={compact}
               maxLength={40}
-              placeholder="Your 10-digit mobile"
+              placeholder="8500993937"
             />
-            <FieldDescription>{t.phoneHint}</FieldDescription>
+            {compact ? null : <FieldDescription>{t.phoneHint}</FieldDescription>}
           </Field>
 
-          <Field>
-            <FieldLabel htmlFor={cityId}>{t.city}</FieldLabel>
-            <Input
-              id={cityId}
-              name="city"
-              autoComplete="address-level2"
-              maxLength={120}
-              placeholder="Visakhapatnam"
-            />
-            <FieldDescription>{t.cityHint}</FieldDescription>
-          </Field>
+          {compact ? null : (
+            <Field>
+              <FieldLabel htmlFor={cityId}>{t.city}</FieldLabel>
+              <Input
+                id={cityId}
+                name="city"
+                autoComplete="address-level2"
+                maxLength={120}
+                placeholder="Visakhapatnam"
+              />
+              <FieldDescription>{t.cityHint}</FieldDescription>
+            </Field>
+          )}
         </div>
 
+        {compact ? null : (
         <Field>
           <FieldLabel htmlFor={typeId} id={typeLabelId}>
             {t.enquiryType}
@@ -202,6 +213,7 @@ function ContactFormFields({
           </Select>
           <FieldDescription>{t.typeHint}</FieldDescription>
         </Field>
+        )}
 
         <Field>
           <FieldLabel htmlFor={messageId}>{t.message}</FieldLabel>
@@ -211,11 +223,11 @@ function ContactFormFields({
             required
             minLength={10}
             maxLength={5000}
-            rows={6}
-            className="min-h-32"
-            placeholder={t.messagePlaceholder}
+            rows={compact ? 4 : 6}
+            className={compact ? "min-h-24" : "min-h-32"}
+            placeholder={compact ? t.compactPlaceholder : t.messagePlaceholder}
           />
-          <FieldDescription>{t.messageHint}</FieldDescription>
+          {compact ? null : <FieldDescription>{t.messageHint}</FieldDescription>}
         </Field>
       </FieldGroup>
 
@@ -237,7 +249,7 @@ function ContactFormFields({
           ) : (
             <SendIcon data-icon="inline-start" />
           )}
-          {pending ? t.sending : t.send}
+          {pending ? t.sending : compact ? t.sendCompact : t.send}
         </Button>
         <p className="text-sm text-muted-foreground">{t.replyNote}</p>
       </div>

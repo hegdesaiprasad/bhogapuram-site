@@ -6,6 +6,7 @@ import { CtaBand, KeyTakeaways, QuickAnswer } from "@/components/content-blocks"
 import { ContentBlocks } from "@/components/content-blocks-render";
 import { FaqSection } from "@/components/faq-section";
 import { JsonLd } from "@/components/json-ld";
+import { LeadPanel } from "@/components/lead-panel";
 import { PageHeader } from "@/components/page-header";
 import { PostCard } from "@/components/post-card";
 import { Badge } from "@/components/ui/badge";
@@ -16,6 +17,7 @@ import { getLocale } from "@/lib/i18n/get-locale";
 import { localizePost, localizePosts } from "@/lib/i18n/localize-post";
 import { translateCategory } from "@/lib/i18n/nav";
 import { cmsToPost, getMergedPosts, resolvePost } from "@/lib/posts";
+import { enquiryTypeForPostCategory } from "@/lib/contact-form";
 import {
   absoluteUrl,
   articleSchema,
@@ -69,6 +71,8 @@ export default async function BlogPostPage({ params }: Params) {
           .filter((p) => p.slug !== post.slug && p.category === post.category)
           .slice(0, 3);
   const related = localizePosts(relatedRaw, locale);
+  const enquiryType = enquiryTypeForPostCategory(post.category);
+  const source = `/blog/${post.slug}`;
 
   const crumbs = [
     { name: dict.common.home, href: "/" },
@@ -215,11 +219,15 @@ export default async function BlogPostPage({ params }: Params) {
           </section>
         ) : null}
 
-        <div className="mt-16">
+        <div className="mt-16 flex flex-col gap-10">
+          <LeadPanel enquiryType={enquiryType} source={source} />
           <CtaBand
             title={dict.blogPost.ctaTitle}
             description={dict.blogPost.ctaDesc}
-            primary={{ label: dict.blogPost.getInTouch, href: "/contact" }}
+            primary={{
+              label: dict.blogPost.getInTouch,
+              href: `/contact?type=${enquiryType}&source=${encodeURIComponent(source)}`,
+            }}
             secondary={{ label: dict.blogPost.browseGuides, href: "/blog" }}
           />
         </div>

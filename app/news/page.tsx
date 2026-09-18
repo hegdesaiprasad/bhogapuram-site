@@ -21,6 +21,7 @@ import {
 import { FaqSection } from "@/components/faq-section";
 import { Stagger } from "@/components/motion/reveal";
 import { JsonLd } from "@/components/json-ld";
+import { LeadPanel } from "@/components/lead-panel";
 import { PageHeader } from "@/components/page-header";
 import { PostCard } from "@/components/post-card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -811,6 +812,8 @@ export default async function NewsPage() {
             description={copy.faqDescription}
             headingId="news-faq"
           />
+
+          <LeadPanel enquiryType="news-tip" source="/news" />
 
           <CtaBand
             title={copy.cta.title}

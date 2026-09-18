@@ -6,9 +6,11 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import {
   FacebookIcon,
   InstagramIcon,
+  WhatsappIcon,
   XIcon,
   YoutubeIcon,
 } from "@/components/social-icons";
+import { WhatsAppLink } from "@/components/whatsapp-link";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { Separator } from "@/components/ui/separator";
 import { getDictionary } from "@/lib/i18n/dictionary";
@@ -54,6 +56,13 @@ export async function SiteFooter() {
                 <PhoneIcon className="size-4 text-gold" />
                 {siteConfig.phone}
               </a>
+              <WhatsAppLink
+                aria-label={`${dict.header.whatsappAria} ${siteConfig.phone}`}
+                className="inline-flex w-fit items-center gap-2 text-ink-foreground/75 transition-colors hover:text-gold"
+              >
+                <WhatsappIcon className="size-4 text-gold" />
+                {dict.header.whatsapp} · {siteConfig.phone}
+              </WhatsAppLink>
             </div>
             <div className="flex flex-col gap-2">
               <p className="text-xs font-semibold tracking-widest text-gold uppercase">

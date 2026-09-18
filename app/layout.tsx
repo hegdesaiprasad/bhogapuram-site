@@ -7,6 +7,7 @@ import {
   MotionProvider,
   motionBootstrapScript,
 } from "@/components/motion/motion-provider";
+import { MobileCtaBar } from "@/components/mobile-cta-bar";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Toaster } from "@/components/ui/sonner";
@@ -116,6 +117,7 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: dark)", color: "#0b1526" },
   ],
   colorScheme: "light",
+  viewportFit: "cover",
 };
 
 export default async function RootLayout({
@@ -150,6 +152,7 @@ export default async function RootLayout({
             {children}
           </main>
           <SiteFooter />
+          <MobileCtaBar />
           <MotionProvider />
           <Toaster />
           <JsonLd

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { allPosts } from "@/lib/blog";
+import { getMergedPosts } from "@/lib/posts";
 import { siteConfig } from "@/lib/site";
 
 type Entry = MetadataRoute.Sitemap[number];
@@ -19,8 +19,9 @@ const staticRoutes: { path: string; priority: number; changeFrequency: Entry["ch
   { path: "/privacy", priority: 0.35, changeFrequency: "monthly" },
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
+  const published = await getMergedPosts();
 
   const pages: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
     url: `${siteConfig.url}${route.path === "/" ? "" : route.path}`,
@@ -29,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route.priority,
   }));
 
-  const posts: MetadataRoute.Sitemap = allPosts.map((post) => ({
+  const posts: MetadataRoute.Sitemap = published.map((post) => ({
     url: `${siteConfig.url}/blog/${post.slug}`,
     lastModified: new Date(post.dateModified ?? post.datePublished),
     changeFrequency: "weekly",

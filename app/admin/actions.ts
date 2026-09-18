@@ -3,6 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
+import { revalidatePublicContent } from "@/lib/content-revalidate";
+
 import type { ContentBlock } from "@/lib/cms-types";
 import { isAdminEmail } from "@/lib/supabase/env";
 import { requireAdmin } from "@/lib/supabase/require-admin";
@@ -98,9 +100,7 @@ export async function savePost(formData: FormData) {
     savedId = data.id as string;
   }
 
-  revalidatePath("/");
-  revalidatePath("/blog");
-  revalidatePath(`/blog/${slug}`);
+  revalidatePublicContent(slug);
   revalidatePath("/admin");
   revalidatePath("/admin/posts");
   redirect(`/admin/posts/${savedId}`);
@@ -112,8 +112,7 @@ export async function deletePost(formData: FormData) {
   const slug = String(formData.get("slug") ?? "");
   const { error } = await admin.from("posts").delete().eq("id", id);
   if (error) throw new Error(error.message);
-  revalidatePath("/blog");
-  if (slug) revalidatePath(`/blog/${slug}`);
+  revalidatePublicContent(slug || undefined);
   revalidatePath("/admin/posts");
   redirect("/admin/posts");
 }

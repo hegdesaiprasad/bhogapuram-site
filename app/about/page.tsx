@@ -16,6 +16,7 @@ import {
 import { CtaBand, QuickAnswer, Section, SectionHeading, StatGrid } from "@/components/content-blocks";
 import { Stagger } from "@/components/motion/reveal";
 import { JsonLd } from "@/components/json-ld";
+import { LeadPanel } from "@/components/lead-panel";
 import { PageHeader } from "@/components/page-header";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -528,11 +529,12 @@ export default async function AboutPage() {
       </Section>
 
       <Section>
-        <div className="container-page">
+        <div className="container-page flex flex-col gap-10">
+          <LeadPanel enquiryType="general" source="/about" />
           <CtaBand
             title={page.ctaTitle}
             description={page.ctaDescription}
-            primary={{ label: page.ctaPrimary, href: "/contact" }}
+            primary={{ label: page.ctaPrimary, href: "/contact?type=general&source=%2Fabout" }}
             secondary={{ label: page.ctaSecondary, href: "/faq" }}
           />
         </div>

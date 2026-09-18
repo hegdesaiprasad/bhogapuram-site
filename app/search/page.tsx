@@ -3,10 +3,10 @@ import type { Metadata } from "next";
 import { Section } from "@/components/content-blocks";
 import { PageHeader } from "@/components/page-header";
 import { SearchClient, type SearchDoc } from "@/components/search-client";
-import { allPosts } from "@/lib/blog";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { localizePosts } from "@/lib/i18n/localize-post";
+import { getMergedPosts } from "@/lib/posts";
 import { getMainNav, translateCategory } from "@/lib/i18n/nav";
 import { buildMetadata } from "@/lib/seo";
 
@@ -27,7 +27,7 @@ export default async function SearchPage({
   const locale = await getLocale();
   const dict = await getDictionary(locale);
   const nav = getMainNav(dict);
-  const posts = localizePosts(allPosts, locale);
+  const posts = localizePosts(await getMergedPosts(), locale);
 
   const staticDocs: SearchDoc[] = [
     {

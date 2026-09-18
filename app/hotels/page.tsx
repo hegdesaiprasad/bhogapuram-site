@@ -28,6 +28,7 @@ import {
 import { FaqSection } from "@/components/faq-section";
 import { Stagger } from "@/components/motion/reveal";
 import { JsonLd } from "@/components/json-ld";
+import { LeadPanel } from "@/components/lead-panel";
 import { PageHeader } from "@/components/page-header";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -1164,7 +1165,8 @@ export default async function HotelsPage() {
       />
 
       <Section className="pt-0">
-        <div className="container-page">
+        <div className="container-page flex flex-col gap-10">
+          <LeadPanel enquiryType="hotel" source="/hotels" />
           <CtaBand
             title={copy.cta.title}
             description={copy.cta.description}

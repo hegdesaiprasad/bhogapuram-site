@@ -1,7 +1,6 @@
 "use server";
 
 import { cookies } from "next/headers";
-import { revalidatePath } from "next/cache";
 
 import {
   DEFAULT_LOCALE,
@@ -19,5 +18,4 @@ export async function setLocale(locale: Locale) {
     maxAge: LOCALE_COOKIE_MAX_AGE,
     sameSite: "lax",
   });
-  revalidatePath("/", "layout");
 }

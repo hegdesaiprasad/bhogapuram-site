@@ -23,6 +23,7 @@ import {
 import { FaqSection } from "@/components/faq-section";
 import { Stagger } from "@/components/motion/reveal";
 import { JsonLd } from "@/components/json-ld";
+import { LeadPanel } from "@/components/lead-panel";
 import { PageHeader } from "@/components/page-header";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -1387,6 +1388,8 @@ export default async function TouristPlacesPage() {
             description={page.faqDescription}
             headingId="tourist-faq"
           />
+
+          <LeadPanel enquiryType="general" source="/tourist-places" />
 
           <CtaBand
             title={page.ctaTitle}

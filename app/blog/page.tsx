@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { CtaBand, Section } from "@/components/content-blocks";
 import { Stagger } from "@/components/motion/reveal";
 import { JsonLd } from "@/components/json-ld";
+import { LeadPanel } from "@/components/lead-panel";
 import { PageHeader } from "@/components/page-header";
 import { PostCard } from "@/components/post-card";
 import { Separator } from "@/components/ui/separator";
@@ -60,11 +61,15 @@ export default async function BlogIndexPage() {
             ))}
           </Stagger>
 
-          <div className="mt-16">
+          <div className="mt-16 flex flex-col gap-10">
+            <LeadPanel enquiryType="general" source="/blog" />
             <CtaBand
               title={dict.blogIndex.ctaTitle}
               description={dict.blogIndex.ctaDesc}
-              primary={{ label: dict.blogIndex.contactUs, href: "/contact" }}
+              primary={{
+                label: dict.blogIndex.contactUs,
+                href: "/contact?type=general&source=%2Fblog",
+              }}
               secondary={{ label: dict.blogIndex.readAirport, href: "/airport" }}
             />
           </div>

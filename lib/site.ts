@@ -29,6 +29,8 @@ export const siteConfig = {
   phone: "+91 8500993937",
   /** E.164, used for `tel:` links and `telephone` in structured data. */
   phoneE164: "+918500993937",
+  /** WhatsApp chat link for the same public number. */
+  whatsAppUrl: "https://wa.me/918500993937",
   twitter: "@bhogapuram",
   socials: {
     facebook: "https://www.facebook.com/bhogapuram",

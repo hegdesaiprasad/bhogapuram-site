@@ -1,4 +1,4 @@
-import { allPosts } from "@/lib/blog";
+import { getMergedPosts } from "@/lib/posts";
 import { airport, geo, siteConfig } from "@/lib/site";
 
 /**
@@ -62,8 +62,9 @@ export const canonicalAnswers: { question: string; answer: string; href: string 
   },
 ];
 
-export function buildLlmsTxt(): string {
-  const posts = allPosts
+export async function buildLlmsTxt(): Promise<string> {
+  const published = await getMergedPosts();
+  const posts = published
     .map((post) => `- [${post.title}](${siteConfig.url}/blog/${post.slug}): ${post.description}`)
     .join("\n");
 
@@ -138,11 +139,11 @@ llm.txt: ${siteConfig.url}/llm.txt
 `;
 }
 
-export function llmsTxtResponse(): Response {
-  return new Response(buildLlmsTxt(), {
+export async function llmsTxtResponse(): Promise<Response> {
+  return new Response(await buildLlmsTxt(), {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "public, max-age=3600, s-maxage=3600",
+      "Cache-Control": "public, max-age=0, s-maxage=60, stale-while-revalidate=86400",
     },
   });
 }

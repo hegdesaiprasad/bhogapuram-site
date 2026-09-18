@@ -19,9 +19,11 @@ import { PageHeader } from "@/components/page-header";
 import {
   FacebookIcon,
   InstagramIcon,
+  WhatsappIcon,
   XIcon,
   YoutubeIcon,
 } from "@/components/social-icons";
+import { WhatsAppLink } from "@/components/whatsapp-link";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -110,9 +112,10 @@ const enCopy = {
     privacyLink: "privacy policy",
     privacyEnd: "for how enquiries are stored and how long we keep them.",
     detailsTitle: "Contact details",
-    detailsDescription: "Email us or call for listing and advertising enquiries.",
+    detailsDescription: "Email us, call, or message on WhatsApp for listing and advertising enquiries.",
     email: "Email",
     phone: "Phone",
+    whatsapp: "WhatsApp",
     serviceArea: "Service area",
     serviceAreaBody:
       "Bhogapuram and Vizianagaram district, Visakhapatnam and Srikakulam — the three districts of North Andhra, plus the airport corridor along NH-16.",
@@ -201,9 +204,10 @@ const teCopy: typeof enCopy = {
     privacyLink: "గోప్యతా విధానంలో",
     privacyEnd: "చూడండి.",
     detailsTitle: "సంప్రదింపు వివరాలు",
-    detailsDescription: "లిస్టింగ్, ప్రకటన విచారణల కోసం ఇమెయిల్ చేయండి లేదా కాల్ చేయండి.",
+    detailsDescription: "లిస్టింగ్, ప్రకటన విచారణల కోసం ఇమెయిల్, కాల్ లేదా వాట్సాప్.",
     email: "ఇమెయిల్",
     phone: "ఫోన్",
+    whatsapp: "వాట్సాప్",
     serviceArea: "సేవా ప్రాంతం",
     serviceAreaBody:
       "Bhogapuram మరియు Vizianagaram జిల్లా, Visakhapatnam, Srikakulam — ఉత్తరాంధ్రలోని మూడు జిల్లాలు, అలాగే NH-16 వెంబడి విమానాశ్రయ కారిడార్.",
@@ -278,7 +282,14 @@ export default async function ContactPage({
               <a href={`tel:${siteConfig.phoneE164}`} className={proseLink}>
                 <strong>{siteConfig.phone}</strong>
               </a>{" "}
-              {page.quickEnd}
+              (
+              <WhatsAppLink
+                aria-label={`${dict.header.whatsappAria} ${siteConfig.phone}`}
+                className={proseLink}
+              >
+                {page.whatsapp}
+              </WhatsAppLink>
+              ) {page.quickEnd}
             </p>
           </QuickAnswer>
 
@@ -331,6 +342,23 @@ export default async function ContactPage({
                       >
                         {siteConfig.phone}
                       </a>
+                    </div>
+                  </div>
+
+                  <Separator />
+
+                  <div className="flex items-start gap-3">
+                    <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                      <WhatsappIcon className="size-4" />
+                    </span>
+                    <div className="flex flex-col gap-0.5">
+                      <span className="text-sm font-medium text-foreground">{page.whatsapp}</span>
+                      <WhatsAppLink
+                        aria-label={`${dict.header.whatsappAria} ${siteConfig.phone}`}
+                        className={cn("text-sm", proseLink)}
+                      >
+                        {siteConfig.phone}
+                      </WhatsAppLink>
                     </div>
                   </div>
 

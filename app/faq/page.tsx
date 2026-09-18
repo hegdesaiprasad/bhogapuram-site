@@ -5,6 +5,7 @@ import { CtaBand, KeyFacts, QuickAnswer, Section } from "@/components/content-bl
 import { Stagger } from "@/components/motion/reveal";
 import { FaqSection } from "@/components/faq-section";
 import { JsonLd } from "@/components/json-ld";
+import { LeadPanel } from "@/components/lead-panel";
 import { PageHeader } from "@/components/page-header";
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -842,10 +843,12 @@ export default async function FaqPage() {
             </div>
           ))}
 
+          <LeadPanel enquiryType="general" source="/faq" />
+
           <CtaBand
             title={page.ctaTitle}
             description={page.ctaDescription}
-            primary={{ label: page.ctaPrimary, href: "/contact" }}
+            primary={{ label: page.ctaPrimary, href: "/contact?type=general&source=%2Ffaq" }}
             secondary={{ label: page.ctaSecondary, href: "/airport" }}
           />
         </div>

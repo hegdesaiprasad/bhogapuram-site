@@ -23,6 +23,7 @@ import {
 } from "@/components/content-blocks";
 import { FaqSection } from "@/components/faq-section";
 import { JsonLd } from "@/components/json-ld";
+import { LeadPanel } from "@/components/lead-panel";
 import { PageHeader } from "@/components/page-header";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -991,6 +992,8 @@ export default async function AirportPage() {
           />
 
           <Separator className="my-14" />
+
+          <LeadPanel enquiryType="general" source="/airport" className="mb-10" />
 
           <CtaBand
             title={copy.cta.title}
