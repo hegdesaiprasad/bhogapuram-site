@@ -47,6 +47,16 @@ const nextConfig: NextConfig = {
       { source: "/tourism", destination: "/tourist-places", permanent: true },
       { source: "/faqs", destination: "/faq", permanent: true },
       { source: "/llms-full.txt", destination: "/llms.txt", permanent: false },
+      // Apex → www for every path except ads.txt (and app-ads.txt). AdSense
+      // fetches /ads.txt on the root domain and often will not follow a 308
+      // to www. This rule only runs if the request reaches Next.js — the
+      // apex host must not use Vercel's all-paths domain redirect.
+      {
+        source: "/:path((?!ads\\.txt$|app-ads\\.txt$).*)",
+        has: [{ type: "host", value: "bhogaapuram.com" }],
+        destination: "https://www.bhogaapuram.com/:path*",
+        permanent: true,
+      },
     ];
   },
 };

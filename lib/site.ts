@@ -47,11 +47,10 @@ export const siteConfig = {
   bingSiteVerification: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ?? "",
   /**
    * AdSense publisher ID, e.g. `pub-1234567890123456`, from AdSense → Account →
-   * Settings → Account information. Drives `/ads.txt`, the Auto Ads loader
-   * script, and the `google-adsense-account` verification tag. Left empty, none
-   * of those are emitted: an ads.txt containing a placeholder ID is worse than
-   * no ads.txt, because Google reads it as an authorisation record and flags
-   * the file as invalid.
+   * Settings → Account information. Drives the Auto Ads loader script and the
+   * `google-adsense-account` verification tag. `/ads.txt` is always served
+   * from `public/ads.txt` so AdSense can crawl it even when this is unset.
+   * Left empty, the script and meta tag are omitted.
    */
   adsensePublisherId: normalisePublisherId(
     process.env.NEXT_PUBLIC_ADSENSE_PUBLISHER_ID

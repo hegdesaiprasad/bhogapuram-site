@@ -44,13 +44,14 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        allow: ["/", "/ads.txt"],
         disallow: ["/admin/", "/api/"],
       },
-      // AdSense needs to fetch pages it serves ads on to classify them.
-      { userAgent: "Mediapartners-Google", allow: "/" },
-      { userAgent: "AdsBot-Google", allow: "/" },
-      { userAgent: "AdsBot-Google-Mobile", allow: "/" },
+      // AdSense needs to fetch pages it serves ads on to classify them,
+      // and must be able to read /ads.txt on the root domain.
+      { userAgent: "Mediapartners-Google", allow: ["/", "/ads.txt"] },
+      { userAgent: "AdsBot-Google", allow: ["/", "/ads.txt"] },
+      { userAgent: "AdsBot-Google-Mobile", allow: ["/", "/ads.txt"] },
       ...AI_CRAWLERS.map((userAgent) => ({ userAgent, allow: "/" })),
     ],
     sitemap: `${siteConfig.url}/sitemap.xml`,
